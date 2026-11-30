@@ -6409,10 +6409,9 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
         });
 
         // ACCOUNT CONFIGURATION
-        // Replace OWNER_EMAIL with the email of the AERIX owner account.
-        // Firebase Authentication + Firestore rules are required for real security.
-        const OWNER_EMAIL = "adrien.utzinger@gmail.com";
-        // Aucun mot de passe administrateur n'est stocké dans le code source.
+        // Le rôle Owner est lu depuis le document Firestore du compte connecté.
+        // La véritable autorisation reste imposée côté serveur par les règles Firestore.
+        // Aucun e-mail Owner ni mot de passe administrateur n'est embarqué dans ce HTML.
 // Le mot de passe utilisé pour confirmer l'accès admin est celui du compte Firebase connecté.
         let currentUser = null;
         let currentAccount = null;
@@ -9133,7 +9132,11 @@ function checkAdminSessionTimeout() {
             return escapeHtml(country || '🌍');
         }
         function isOwner() {
-            return !!currentUser && OWNER_EMAIL !== 'OWNER_EMAIL_HERE' && (currentUser.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase();
+            // Indicateur d'interface uniquement : Firestore vérifie indépendamment
+            // l'identité Owner avec le jeton Firebase côté serveur.
+            return !!currentUser && !!currentAccount
+                && currentAccount.status === 'active'
+                && getAccountRoles().includes('owner');
         }
         function getAccountRoles(account = currentAccount) {
             const values = Array.isArray(account?.roles) ? account.roles : [account?.role || 'user'];
@@ -10048,39 +10051,6 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
             document.querySelectorAll('.account-menu').forEach(m => m.classList.add('hidden'));
             openAdminLogin();
         }
-        // Bootstrap réel du compte Owner dans Firestore.
-        // Si l'utilisateur connecté correspond à OWNER_EMAIL mais que son document
-        // accounts/{uid} n'existe pas encore, on le crée ici (pas un simple objet local).
-        // Les Firestore Rules autorisent explicitement le Owner à créer ce document
-        // (voir la fonction owner() côté rules) : ce n'est donc pas un backdoor client,
-        // le serveur applique la même vérification d'email.
-        async function ensureOwnerAccountDoc(user) {
-            const ref = db.collection('accounts').doc(user.uid);
-            const snap = await ref.get();
-            if (snap.exists) {
-                // Le document existe déjà : on s'assure simplement que le rôle owner
-                // n'a pas été altéré (les rules empêchent de toute façon quiconque
-                // d'autre que le Owner de le modifier).
-                if (snap.data().role !== 'owner' || snap.data().status !== 'active') {
-                    await ref.set({ role: 'owner', status: 'active' }, { merge: true });
-                    return (await ref.get()).data();
-                }
-                return snap.data();
-            }
-            const ownerDoc = {
-                uid: user.uid,
-                email: user.email,
-                username: user.email?.split('@')[0] || 'Owner',
-                role: 'owner',
-                status: 'active',
-                avatar: null,
-                createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            };
-            await ref.set(ownerDoc);
-            const created = await ref.get();
-            return created.data();
-        }
-
         // Ne démarre l'écoute qu'une fois la persistance locale configurée.
         // Cela évite qu'un état initial 'null' transitoire soit interprété comme une déconnexion.
         // LOCAL est déjà la persistance par défaut sur le web : inutile d'attendre
@@ -10102,19 +10072,17 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
                 }
 
                 try {
-                    if (isOwner()) {
-                        currentAccount = await ensureOwnerAccountDoc(user);
-                    } else {
-                        const snap = await db.collection('accounts').doc(user.uid).get();
-                        currentAccount = snap.exists ? snap.data() : null;
-                        // Nettoyage des anciennes photos de profil des comptes utilisateurs.
-                        if (snap.exists && Object.prototype.hasOwnProperty.call(snap.data(), 'avatar')) {
-                            try {
-                                await db.collection('accounts').doc(user.uid).update({ avatar: firebase.firestore.FieldValue.delete() });
-                                if (currentAccount) delete currentAccount.avatar;
-                            } catch (cleanupError) {
-                                console.warn('Impossible de supprimer l’ancienne photo de profil:', cleanupError);
-                            }
+                    // Le rôle est toujours chargé depuis Firestore, jamais depuis le cache local.
+                    // Un compte Owner existant conserve ses droits ; aucun rôle n'est créé côté client.
+                    const snap = await db.collection('accounts').doc(user.uid).get();
+                    currentAccount = snap.exists ? snap.data() : null;
+                    // Nettoyage des anciennes photos de profil des comptes utilisateurs.
+                    if (snap.exists && Object.prototype.hasOwnProperty.call(snap.data(), 'avatar')) {
+                        try {
+                            await db.collection('accounts').doc(user.uid).update({ avatar: firebase.firestore.FieldValue.delete() });
+                            if (currentAccount) delete currentAccount.avatar;
+                        } catch (cleanupError) {
+                            console.warn('Impossible de supprimer l’ancienne photo de profil:', cleanupError);
                         }
                     }
                     if (currentAccount) setAccountCache(currentAccount);
@@ -10144,7 +10112,7 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
                 usersEl.innerHTML = globalAccounts.length ? globalAccounts.map(u => {
                     const roles = getAccountRoles(u);
                     const roleLabels = roles.map(r => ({user:currentLang==='en'?'User':'Utilisateur',admin:'ADMIN',pilot:'PILOTE',staff:'STAFF',owner:'OWNER'}[r] || r.toUpperCase()));
-                    const isSelfOwner = (u.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase();
+                    const isSelfOwner = !!currentUser && u.id === currentUser.uid && isOwner();
                     const menu = isOwner() && !isSelfOwner ? `<div class="relative"><button onclick="toggleRoleMenu('${u.id}', event)" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-aerix-purple/20 hover:border-aerix-purple/40 transition text-lg" aria-label="Gérer les rôles">⋯</button><div id="role-menu-${u.id}" class="role-menu hidden absolute right-0 top-11 z-[500] w-52 glass-panel-no-hover rounded-xl p-2 border border-white/10 shadow-2xl pointer-events-auto"><div class="px-2 pb-2 mb-1 text-[9px] uppercase tracking-widest text-gray-400 border-b border-white/10">Rôles cumulables</div>${['admin','pilot','staff'].map(r=>`<label class="flex items-center gap-2 px-2 py-2 text-xs text-white hover:bg-white/10 rounded-lg cursor-pointer"><input type="checkbox" ${roles.includes(r)?'checked':''} onchange="setAccountRole('${u.id}','${r}',this.checked)" class="accent-violet-500">${r==='admin'?'ADMIN':r.toUpperCase()}</label>`).join('')}<button type="button" onclick="event.stopPropagation(); setAccountRole('${u.id}','user',true)" class="w-full text-left px-2 py-2 mt-1 text-[10px] text-gray-400 hover:bg-white/10 rounded-lg">Retirer les rôles (Utilisateur seul)</button></div></div>` : '';
                     return `<div class="glass-panel glass-panel-form p-4 rounded-xl flex items-center justify-between gap-3"><div class="min-w-0"><div class="text-white font-bold text-sm truncate">${escapeHtml(u.username || '—')}</div><div class="text-xs text-gray-500 mt-1 truncate">${escapeHtml(u.email || '—')}</div><div class="flex flex-wrap gap-1 mt-2">${roleLabels.map(label=>`<span class="text-[9px] text-aerix-purple bg-aerix-purple/10 border border-aerix-purple/20 px-2 py-1 rounded-full uppercase tracking-wider">${escapeHtml(label)}</span>`).join('')}</div></div>${menu}</div>`;
                 }).join('') : `<p class="text-gray-500 text-sm italic">${currentLang==='en'?'No registered accounts.':'Aucun compte enregistré.'}</p>`;
