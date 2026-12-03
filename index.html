@@ -4692,6 +4692,135 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
 #page-palmares #palmares-view-toggle{display:flex;width:fit-content;margin:0 auto 1.75rem}
 #page-palmares #filters-palmares{margin-top:.25rem}
 </style>
+<style id="aerix-xmas-2026">
+/* ===== AERIX CHRISTMAS EVENT 2026 — thème unique, additif (aucune règle existante modifiée) ===== */
+:root{--xm-night:#08102b;--xm-night-2:#0e1b4a;--xm-red:#c8102e;--xm-red-2:#e53935;--xm-gold:#f2c14e;--xm-gold-2:#b8862b;--xm-ice:#dbe8ff}
+body.theme-xmas{--xm-glow:0 0 22px rgba(242,193,78,.28)}
+#xm-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse 60% 38% at 12% -6%,rgba(200,16,46,.26),transparent 70%),
+ radial-gradient(ellipse 55% 40% at 92% 4%,rgba(242,193,78,.14),transparent 72%),
+ linear-gradient(to bottom,rgba(8,16,43,.42),rgba(8,16,43,.18) 40%,rgba(8,16,43,.5))}
+#xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#xm-lights{position:fixed;top:0;left:0;right:0;height:10px;z-index:130;pointer-events:none;
+ background:radial-gradient(circle at 10px 4px,var(--xm-red-2) 0 2.6px,transparent 3.2px) 0 0/44px 10px repeat-x,
+ radial-gradient(circle at 32px 4px,var(--xm-gold) 0 2.6px,transparent 3.2px) 0 0/44px 10px repeat-x;animation:xmTwinkle 3.4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(242,193,78,.7))}
+#xm-lights::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 21px 4px,#7fb2ff 0 2.6px,transparent 3.2px) 0 0/44px 10px repeat-x;animation:xmTwinkle 3.4s ease-in-out infinite reverse}
+@keyframes xmTwinkle{0%,100%{opacity:1}50%{opacity:.35}}
+body.theme-xmas #nav-pill,body.theme-xmas #admin-tab-pill{background:rgba(200,16,46,.2)!important;border-color:rgba(242,193,78,.55)!important}
+body.theme-xmas .text-aerix-purple{color:var(--xm-gold)!important}
+body.theme-xmas .page-view h3.text-white,body.theme-xmas .page-view h2.text-white{text-shadow:0 0 28px rgba(242,193,78,.18)}
+#xm-chip{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;
+ background:linear-gradient(135deg,rgba(200,16,46,.92),rgba(120,8,28,.95));border:1px solid rgba(242,193,78,.6);color:#fff;font-weight:800;font-size:13px;cursor:pointer;
+ box-shadow:0 8px 28px rgba(200,16,46,.35),0 0 18px rgba(242,193,78,.25);transition:transform .25s ease,box-shadow .25s ease;animation:xmChipIn .7s cubic-bezier(.2,.8,.2,1) both}
+#xm-chip:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(200,16,46,.45),0 0 24px rgba(242,193,78,.4)}
+#xm-chip:focus-visible,.xm-door:focus-visible,.xm-btn:focus-visible{outline:2px solid var(--xm-gold);outline-offset:3px}
+#xm-chip .xm-chip-n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;background:var(--xm-gold);color:#3b0710;font-size:13px;font-weight:900}
+#xm-chip.hidden{display:none}
+@keyframes xmChipIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:640px){#xm-chip{left:10px;bottom:10px;padding:9px 10px}#xm-chip .xm-chip-t{display:none}}
+
+/* En-tête de page */
+.xm-head{text-align:center;margin:0 auto 38px;max-width:760px}
+.xm-head h3{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;font-weight:900;color:#fff;letter-spacing:-.01em}
+.xm-head p{color:var(--xm-ice);opacity:.8;margin-top:14px;line-height:1.6}
+.xm-count{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 18px;border-radius:999px;background:rgba(8,16,43,.7);border:1px solid rgba(242,193,78,.35);color:#fff;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.xm-count b{color:var(--xm-gold)}
+
+/* Calendrier */
+.xm-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;perspective:1100px;margin-bottom:60px}
+@media(max-width:1100px){.xm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.xm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+.xm-door{position:relative;aspect-ratio:1/1.08;border:0;padding:0;background:transparent;cursor:pointer;border-radius:16px;color:#fff;-webkit-tap-highlight-color:transparent}
+.xm-door-in{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ background:radial-gradient(circle at 50% 60%,rgba(242,193,78,.5),rgba(200,16,46,.28) 55%,rgba(8,16,43,.95) 100%);border:1px solid rgba(242,193,78,.25)}
+.xm-door-in span{font-size:26px;filter:drop-shadow(0 0 8px rgba(242,193,78,.6))}
+.xm-door-panel{position:absolute;inset:0;border-radius:16px;transform-origin:0 50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ background:linear-gradient(155deg,#16296b 0%,#0b1538 60%,#081030 100%);border:1px solid rgba(242,193,78,.32);backface-visibility:hidden;
+ transition:transform .6s cubic-bezier(.3,.7,.2,1),box-shadow .3s ease,border-color .3s ease;box-shadow:inset 0 0 0 5px rgba(8,16,43,.55),inset 0 0 0 6px rgba(242,193,78,.12)}
+.xm-door-panel b{font-size:clamp(1.7rem,4.2vw,2.8rem);font-weight:900;line-height:1;color:var(--xm-gold);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.xm-door-panel small{font-size:11px;color:var(--xm-ice);opacity:.7;font-weight:600;text-align:center;padding:0 6px}
+.xm-door.is-ready .xm-door-panel{background:linear-gradient(155deg,#d0142f,#7d0b1f 70%,#4a0613);border-color:var(--xm-gold);box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 6px rgba(242,193,78,.45),0 0 22px rgba(200,16,46,.45);animation:xmPulse 2.6s ease-in-out infinite}
+.xm-door.is-ready .xm-door-panel small{color:#fff;opacity:.95}
+.xm-door.is-ready:hover .xm-door-panel{transform:rotateY(-16deg)}
+.xm-door.is-locked .xm-door-panel{filter:saturate(.55) brightness(.8);cursor:not-allowed}
+.xm-door.is-soon .xm-door-panel{filter:saturate(.7) brightness(.9)}
+.xm-door.is-opened .xm-door-panel{transform:rotateY(-24deg);box-shadow:inset 0 0 0 6px rgba(242,193,78,.18)}
+.xm-door.is-opened .xm-door-panel b{color:var(--xm-ice)}
+.xm-door.is-opening .xm-door-panel{transform:rotateY(-112deg)!important;animation:none}
+.xm-door.is-opening .xm-door-in{box-shadow:0 0 36px rgba(242,193,78,.7)}
+.xm-door.is-shake{animation:xmShake .45s ease}
+@keyframes xmPulse{0%,100%{box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 6px rgba(242,193,78,.45),0 0 14px rgba(200,16,46,.35)}50%{box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 6px rgba(242,193,78,.7),0 0 30px rgba(242,193,78,.45)}}
+@keyframes xmShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.xm-skel{aspect-ratio:1/1.08;border-radius:16px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 70%) 0 0/200% 100%;animation:xmShim 1.4s linear infinite}
+@keyframes xmShim{to{background-position:-200% 0}}
+.xm-error{grid-column:1/-1;text-align:center;padding:34px 18px;border-radius:18px;background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.4);color:#fff}
+
+/* Modales */
+.xm-modal{position:fixed;inset:0;z-index:170;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,20,.86);backdrop-filter:blur(10px)}
+.xm-modal.is-open{display:flex;animation:xmFade .25s ease both}
+.xm-card{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px;padding:28px;color:#fff;background:linear-gradient(160deg,#10205a,#08102b 65%);border:1px solid rgba(242,193,78,.4);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(242,193,78,.12);animation:xmPop .4s cubic-bezier(.2,.9,.25,1.1) both}
+.xm-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--xm-red),var(--xm-gold),var(--xm-red))}
+.xm-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.xm-x:hover{background:rgba(255,255,255,.14)}
+.xm-daybadge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--xm-gold)}
+.xm-daybadge i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.4);font-size:16px}
+.xm-card h4{font-size:1.7rem;line-height:1.15;font-weight:900;margin:14px 0 12px;padding-right:30px}
+.xm-card img.xm-img{width:100%;max-height:320px;object-fit:cover;border-radius:16px;margin:6px 0 14px;border:1px solid rgba(255,255,255,.1)}
+.xm-body{white-space:pre-wrap;word-break:break-word;color:var(--xm-ice);line-height:1.65}
+.xm-code{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(242,193,78,.1);border:1px dashed rgba(242,193,78,.6);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:var(--xm-gold);word-break:break-all}
+.xm-preview-tag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:rgba(127,178,255,.18);border:1px solid rgba(127,178,255,.5);font-size:11px;font-weight:800}
+.xm-conf{position:fixed;z-index:180;width:8px;height:12px;pointer-events:none;border-radius:2px;animation:xmConf 1.3s ease-out forwards}
+@keyframes xmConf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@keyframes xmFade{from{opacity:0}to{opacity:1}}
+@keyframes xmPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+
+/* Boutons / formulaires */
+.xm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:800;font-size:13px;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.xm-btn:hover:not(:disabled){transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.xm-btn:disabled{opacity:.5;cursor:not-allowed}
+.xm-btn.is-red{background:linear-gradient(135deg,#d0142f,#8e0c22);border-color:rgba(242,193,78,.6);box-shadow:0 6px 20px rgba(200,16,46,.35)}
+.xm-btn.is-gold{background:linear-gradient(135deg,#f6cf6b,#c8962e);color:#2a1604;border-color:transparent}
+.xm-btn.is-danger{border-color:rgba(239,68,68,.6);color:#fecaca}
+.xm-in{width:100%;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;color:#fff;font-size:14px}
+.xm-in:focus{outline:none;border-color:var(--xm-gold)}
+.xm-lbl{display:block;font-size:12px;font-weight:700;color:#aab6d6;margin:12px 0 5px}
+
+/* Giveaways */
+.xm-gw-list{display:grid;gap:22px;margin-bottom:60px}
+.xm-gw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:24px;overflow:hidden;background:linear-gradient(160deg,rgba(16,32,90,.75),rgba(8,16,43,.9));border:1px solid rgba(242,193,78,.28);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.xm-gw:hover{transform:translateY(-4px);border-color:rgba(242,193,78,.6);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 26px rgba(242,193,78,.14)}
+.xm-gw-img{min-height:220px;background:radial-gradient(circle at 50% 40%,rgba(242,193,78,.25),rgba(8,16,43,1) 70%) center/cover no-repeat;display:grid;place-items:center;font-size:56px}
+.xm-gw-body{padding:26px;display:flex;flex-direction:column;gap:12px}
+.xm-gw-body h4{font-size:1.5rem;font-weight:900;color:#fff;line-height:1.2}
+.xm-gw-body p{color:var(--xm-ice);opacity:.85;line-height:1.55;font-size:14px}
+.xm-gw-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:#aab6d6}
+.xm-gw-meta b{color:#fff}
+.xm-badge{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.02em}
+.xm-badge.s-active{background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.5)}
+.xm-badge.s-upcoming{background:rgba(127,178,255,.16);color:#bcd6ff;border:1px solid rgba(127,178,255,.5)}
+.xm-badge.s-ended{background:rgba(255,255,255,.08);color:#cbd5e1;border:1px solid rgba(255,255,255,.2)}
+.xm-badge.s-draft{background:rgba(242,193,78,.14);color:var(--xm-gold);border:1px solid rgba(242,193,78,.5)}
+.xm-winner{padding:12px 14px;border-radius:14px;background:rgba(242,193,78,.1);border:1px solid rgba(242,193,78,.5);color:#fff;font-size:14px}
+.xm-ok{color:#86efac;font-weight:800;font-size:14px}
+.xm-empty{text-align:center;padding:50px 18px;border-radius:22px;background:rgba(8,16,43,.55);border:1px dashed rgba(242,193,78,.35);color:var(--xm-ice)}
+@media(max-width:760px){.xm-gw{grid-template-columns:1fr}.xm-gw-img{min-height:170px}}
+
+/* Admin */
+#admin-tab-xmas .xm-box{border-radius:18px;padding:20px;background:rgba(8,16,43,.55);border:1px solid rgba(242,193,78,.25)}
+#admin-tab-xmas h4{font-weight:900;color:#fff;font-size:1.1rem;margin-bottom:12px}
+.xm-pick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+@media(max-width:640px){.xm-pick{grid-template-columns:repeat(6,1fr)}}
+.xm-pick button{padding:8px 0;border-radius:10px;font-weight:800;font-size:12px;color:#aab6d6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:pointer}
+.xm-pick button.is-pub{border-color:rgba(34,197,94,.6);color:#86efac}
+.xm-pick button.is-sel{background:rgba(242,193,78,.2);color:#fff;border-color:var(--xm-gold)}
+.xm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.xm-grid2{grid-template-columns:1fr}}
+.xm-adm-item{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.xm-list{max-height:260px;overflow:auto;font-size:13px;color:#cbd5e1}
+
+@media(prefers-reduced-motion:reduce){#xm-lights,#xm-lights::after,.xm-door.is-ready .xm-door-panel,#xm-chip,.xm-skel{animation:none!important}.xm-door-panel,.xm-gw{transition:none!important}.xm-card{animation:none!important}}
+</style>
 </head>
 <body class="antialiased selection:bg-purple-500 selection:text-white min-h-screen flex flex-col relative">
 <div id="aerix-staff-preview-banner" role="status" aria-live="polite">
@@ -4760,12 +4889,14 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
                 <button id="nav-performance" data-site-nav-label="performance" onclick="navigate('performance')" class="nav-btn hover:text-white" data-i18n="nav_performance">Performance</button>
                 <button id="nav-partenaires" data-site-nav-label="partenaires" onclick="navigate('partenaires')" class="nav-btn hover:text-white" data-i18n="nav_partenaires">Partenaires</button>
                 <button id="nav-boutique" data-site-nav-label="boutique" onclick="navigate('boutique')" class="nav-btn hover:text-white" data-i18n="nav_boutique">Boutique</button>
+                <button id="nav-avent" onclick="navigate('avent')" class="nav-btn hover:text-white"><span data-xm-label="avent">🎄 Avent</span></button>
                 <button id="nav-coaching" data-site-nav-label="coaching" onclick="openCoachingModal()" class="nav-btn hover:text-white" data-i18n="nav_coaching">Coaching</button>
                 <button id="nav-more" type="button" onclick="toggleMoreMenu(event)" class="nav-btn hover:text-white flex items-center gap-1" aria-haspopup="true" aria-expanded="false"><span>Plus</span><span class="text-[10px]">▾</span></button>
             </div>
             <div id="nav-more-menu" class="hidden absolute left-1/2 -translate-x-1/2 top-[calc(100%+10px)] w-64 glass-panel-no-hover rounded-2xl p-2 border border-white/10 shadow-2xl z-[70]">
                 <button onclick="navigate('annonces'); closeMoreMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-gray-300 hover:text-white hover:bg-white/10 transition" data-i18n="nav_annonces" data-page-id="annonces" data-site-nav-label="annonces">Annonces</button>
                 <button onclick="navigate('media'); closeMoreMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-gray-300 hover:text-white hover:bg-white/10 transition" data-i18n="nav_media" data-page-id="media" data-site-nav-label="media">Média</button>
+                <button onclick="navigate('giveaway'); closeMoreMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-gray-300 hover:text-white hover:bg-white/10 transition" data-page-id="giveaway"><span data-xm-label="giveaway">🎁 Giveaway</span></button>
                 <button onclick="openRecruitmentModal(); closeMoreMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-gray-300 hover:text-white hover:bg-white/10 transition" data-i18n="nav_recruit">Rejoindre</button>
             </div>
 
@@ -4815,6 +4946,8 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
             <button onclick="navigate('performance'); closeMobileMenu();" data-site-nav-label="performance" class="text-left py-3 px-4 rounded-xl text-sm font-bold text-gray-300 hover:text-white bg-white/5 border border-white/5 transition" data-i18n="nav_performance">Performance</button>
             <button onclick="navigate('partenaires'); closeMobileMenu();" data-site-nav-label="partenaires" class="text-left py-3 px-4 rounded-xl text-sm font-bold text-gray-300 hover:text-white bg-white/5 border border-white/5 transition" data-i18n="nav_partenaires">Partenaires</button>
             <button onclick="navigate('boutique'); closeMobileMenu();" data-site-nav-label="boutique" class="text-left py-3 px-4 rounded-xl text-sm font-bold text-gray-300 hover:text-white bg-white/5 border border-white/5 transition" data-i18n="nav_boutique">Boutique</button>
+            <button onclick="navigate('avent'); closeMobileMenu();" data-page-id="avent" class="text-left py-3 px-4 rounded-xl text-sm font-bold text-gray-300 hover:text-white bg-white/5 border border-white/5 transition"><span data-xm-label="avent">🎄 Avent</span></button>
+            <button onclick="navigate('giveaway'); closeMobileMenu();" data-page-id="giveaway" class="text-left py-3 px-4 rounded-xl text-sm font-bold text-gray-300 hover:text-white bg-white/5 border border-white/5 transition"><span data-xm-label="giveaway">🎁 Giveaway</span></button>
             <button onclick="openCoachingModal(); closeMobileMenu();" data-site-nav-label="coaching" class="text-left py-3 px-4 rounded-xl text-sm font-bold text-gray-300 hover:text-white bg-white/5 border border-white/5 transition" data-i18n="nav_coaching">Coaching</button>
             <div class="border-t border-white/10 pt-3 mt-1 text-[10px] uppercase tracking-widest text-gray-500 font-bold">Plus</div>
             <button onclick="navigate('annonces'); closeMobileMenu();" data-page-id="annonces" data-site-nav-label="annonces" class="text-left py-3 px-4 rounded-xl text-sm font-bold text-gray-300 hover:text-white bg-white/5 border border-white/5 transition" data-i18n="nav_annonces">Annonces</button>
@@ -5111,6 +5244,25 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
             </div>
             <div id="aerix-notif-page" data-translate-src="1"></div>
         </main>
+
+<!-- ===== AERIX CHRISTMAS EVENT 2026 : CALENDRIER DE L'AVENT ===== -->
+<main id="page-avent" class="page-view px-6 max-w-7xl mx-auto">
+    <header class="xm-head animate-fade-up">
+        <h3 id="xm-avent-title">Le calendrier de l’Avent AERIX</h3>
+        <p id="xm-avent-sub">24 cases, une par jour du 1er au 24 décembre 2026. Chaque case s’ouvre à minuit, heure de Paris.</p>
+        <div class="xm-count" id="xm-count" aria-live="polite"></div>
+    </header>
+    <div id="xm-grid" class="xm-grid" aria-label="Calendrier de l’Avent"></div>
+</main>
+
+<!-- ===== AERIX CHRISTMAS EVENT 2026 : GIVEAWAYS ===== -->
+<main id="page-giveaway" class="page-view px-6 max-w-5xl mx-auto">
+    <header class="xm-head animate-fade-up">
+        <h3 id="xm-gw-title">Giveaways AERIX</h3>
+        <p id="xm-gw-sub">Connecte-toi à ton compte AERIX pour participer. Une seule participation par compte et par giveaway.</p>
+    </header>
+    <div id="xm-gw-list" class="xm-gw-list"></div>
+</main>
 
         <main id="page-annonces" class="page-view px-6 max-w-4xl mx-auto">
             <div class="mb-14 text-center animate-fade-up">
@@ -5612,6 +5764,7 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
                 <button type="button" draggable="true" ondragstart="dragTab(event)" ondrop="dropTab(event)" ondragover="allowDropTab(event)" ondragend="dragEndTab(event)" onclick="switchAdminTab('contact')" id="tab-btn-contact" class="admin-tab-btn flex-1 min-w-[100px] py-3 text-xs font-bold rounded-xl text-gray-400 hover:text-white transition cursor-pointer relative z-10" data-i18n="contact_form">Contact</button>
                 <button type="button" draggable="true" ondragstart="dragTab(event)" ondrop="dropTab(event)" ondragover="allowDropTab(event)" ondragend="dragEndTab(event)" onclick="switchAdminTab('coaching')" id="tab-btn-coaching" class="admin-tab-btn flex-1 min-w-[100px] py-3 text-xs font-bold rounded-xl text-gray-400 hover:text-white transition cursor-pointer relative z-10" data-i18n="nav_coaching">Coaching</button>
                 <button type="button" draggable="true" ondragstart="dragTab(event)" ondrop="dropTab(event)" ondragover="allowDropTab(event)" ondragend="dragEndTab(event)" onclick="switchAdminTab('avis')" id="tab-btn-avis" class="admin-tab-btn flex-1 min-w-[100px] py-3 text-xs font-bold rounded-xl text-gray-400 hover:text-white transition cursor-pointer relative z-10" data-i18n="nav_review">Avis</button>
+                <button type="button" draggable="true" ondragstart="dragTab(event)" ondrop="dropTab(event)" ondragover="allowDropTab(event)" ondragend="dragEndTab(event)" onclick="switchAdminTab('xmas')" id="tab-btn-xmas" class="admin-tab-btn hidden flex-1 min-w-[100px] py-3 text-xs font-bold rounded-xl text-gray-400 hover:text-white transition cursor-pointer relative z-10">🎄 Christmas Event</button>
                 <button type="button" onclick="switchAdminTab('site')" id="tab-btn-site" class="admin-tab-btn flex-1 min-w-[120px] py-3 text-xs font-bold rounded-xl text-gray-400 hover:text-white transition cursor-pointer relative z-10">Réglages du site</button>
             </div>
 
@@ -6015,6 +6168,61 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
             </div>
 
             <!-- TAB: ÉVÉNEMENTS À VENIR -->
+<div id="admin-tab-xmas" class="admin-tab hidden space-y-8">
+    <div id="xm-adm-cal" class="xm-box hidden">
+        <div class="xm-row" style="justify-content:space-between;margin-bottom:12px">
+            <h4 style="margin:0">Calendrier de l’Avent</h4>
+            <button type="button" class="xm-btn" onclick="xmAdmInitDays()">Créer les 24 cases manquantes</button>
+        </div>
+        <div id="xm-adm-pick" class="xm-pick" style="margin-bottom:16px"></div>
+        <div class="xm-grid2">
+            <div><label class="xm-lbl" for="xm-f-type">Type de contenu</label>
+                <select id="xm-f-type" class="xm-in"><option value="text">Texte</option><option value="image">Image</option><option value="announcement">Annonce</option><option value="surprise">Surprise</option><option value="reward">Récompense</option></select></div>
+            <div><label class="xm-lbl" for="xm-f-open">Ouverture (heure de Paris)</label>
+                <input id="xm-f-open" type="datetime-local" class="xm-in"></div>
+        </div>
+        <label class="xm-lbl" for="xm-f-title">Titre</label><input id="xm-f-title" class="xm-in" maxlength="120">
+        <label class="xm-lbl" for="xm-f-body">Texte</label><textarea id="xm-f-body" class="xm-in" rows="5" maxlength="4000"></textarea>
+        <label class="xm-lbl" for="xm-f-reward">Code / récompense (type « Récompense »)</label><input id="xm-f-reward" class="xm-in" maxlength="120">
+        <label class="xm-lbl">Image</label>
+        <div class="xm-row"><input id="xm-f-file" type="file" accept="image/*" class="xm-in" style="max-width:320px"><button type="button" class="xm-btn" onclick="xmAdmClearImg()">Retirer l’image</button><img id="xm-f-prev" alt="" style="height:54px;border-radius:8px;display:none"></div>
+        <label class="xm-row" style="margin-top:14px;gap:8px"><input id="xm-f-pub" type="checkbox"> <span style="font-size:13px;color:#fff;font-weight:700">Publiée (visible dès l’heure d’ouverture)</span></label>
+        <div class="xm-row" style="margin-top:16px">
+            <button type="button" class="xm-btn is-gold" id="xm-f-save" onclick="xmAdmSaveDay()">Enregistrer la case</button>
+            <button type="button" class="xm-btn" onclick="xmAdmPreviewDay()">Prévisualiser</button>
+            <button type="button" class="xm-btn" onclick="xmAdmResetDate()">Date par défaut (minuit Paris)</button>
+        </div>
+    </div>
+
+    <div class="xm-box">
+        <div class="xm-row" style="justify-content:space-between;margin-bottom:12px"><h4 style="margin:0">Giveaways et lots</h4><button type="button" class="xm-btn is-red" onclick="xmAdmNewGw()">+ Nouveau giveaway</button></div>
+        <div id="xm-gw-form" class="hidden xm-adm-item" style="margin-bottom:16px">
+            <div class="xm-grid2">
+                <div><label class="xm-lbl" for="xm-g-title">Titre</label><input id="xm-g-title" class="xm-in" maxlength="120"></div>
+                <div><label class="xm-lbl" for="xm-g-prize">Lot</label><input id="xm-g-prize" class="xm-in" maxlength="200"></div>
+                <div><label class="xm-lbl" for="xm-g-start">Début (heure de Paris)</label><input id="xm-g-start" type="datetime-local" class="xm-in"></div>
+                <div><label class="xm-lbl" for="xm-g-end">Fin (heure de Paris)</label><input id="xm-g-end" type="datetime-local" class="xm-in"></div>
+            </div>
+            <label class="xm-lbl" for="xm-g-desc">Description</label><textarea id="xm-g-desc" class="xm-in" rows="3" maxlength="2000"></textarea>
+            <label class="xm-lbl" for="xm-g-cond">Conditions de participation</label><textarea id="xm-g-cond" class="xm-in" rows="3" maxlength="1500"></textarea>
+            <div class="xm-grid2">
+                <div><label class="xm-lbl" for="xm-g-age">Ancienneté minimale du compte (heures, 0 = aucune)</label><input id="xm-g-age" type="number" min="0" max="720" value="0" class="xm-in"></div>
+                <div><label class="xm-lbl">Image du lot</label><input id="xm-g-file" type="file" accept="image/*" class="xm-in"></div>
+            </div>
+            <div class="xm-row" style="margin-top:8px"><img id="xm-g-prev" alt="" style="height:54px;border-radius:8px;display:none"><button type="button" class="xm-btn" onclick="xmAdmClearGwImg()">Retirer l’image</button></div>
+            <label class="xm-row" style="margin-top:12px;gap:8px"><input id="xm-g-pub" type="checkbox"> <span style="font-size:13px;color:#fff;font-weight:700">Publié (visible sur le site)</span></label>
+            <div class="xm-row" style="margin-top:14px"><button type="button" class="xm-btn is-gold" id="xm-g-save" onclick="xmAdmSaveGw()">Enregistrer</button><button type="button" class="xm-btn" onclick="xmAdmCloseGw()">Annuler</button></div>
+        </div>
+        <div id="xm-adm-gw-list" class="space-y-3"></div>
+        <div id="xm-adm-entries" class="xm-adm-item xm-list hidden" style="margin-top:14px"></div>
+    </div>
+
+    <div class="xm-box">
+        <h4>Gagnants et tirages</h4>
+        <div id="xm-adm-winners" class="space-y-3"></div>
+    </div>
+</div>
+
             <div id="admin-tab-evenements" class="admin-tab hidden space-y-8">
                 <div>
                     <h4 class="text-lg font-bold text-white mb-2">Prochains matchs & courses</h4>
@@ -6757,6 +6965,8 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
                 annonces: ["Actualités AERIX Esport | Annonces", "Retrouvez les actualités, annonces, recrutements et mises à jour d’AERIX Esport."],
                 media: ["Médias AERIX Esport | Photos & vidéos", "Retrouvez les photos, vidéos et contenus publiés par les équipes AERIX Esport."],
                 boutique: ["Boutique officielle AERIX Esport", "Découvrez les équipements et produits officiels AERIX Esport."],
+                avent: ["Calendrier de l’Avent AERIX | Christmas Event 2026", "Ouvre chaque jour une case du calendrier de l’Avent AERIX Esport du 1er au 24 décembre 2026."],
+                giveaway: ["Giveaways AERIX Esport | Christmas Event 2026", "Participe aux giveaways AERIX Esport avec ton compte AERIX et tente de gagner de superbes lots."],
                 notifications: ["Notifications | AERIX Esport", "Historique des notifications AERIX Esport : résultats, actualités, compétitions et annonces."]
             },
             en: {
@@ -6771,12 +6981,14 @@ body.theme-light #page-palmares #achievements-container > .pal-card,body.theme-w
                 annonces: ["AERIX Esport News | Announcements", "Read the latest AERIX Esport news, announcements, recruitment updates and releases."],
                 media: ["AERIX Esport Media | Photos & Videos", "Explore photos, videos and media published by AERIX Esport teams."],
                 boutique: ["AERIX Esport Official Shop", "Discover official AERIX Esport merchandise and products."],
+                avent: ["AERIX Advent Calendar | Christmas Event 2026", "Open a new door of the AERIX Esport Advent calendar every day from 1 to 24 December 2026."],
+                giveaway: ["AERIX Esport Giveaways | Christmas Event 2026", "Enter AERIX Esport giveaways with your AERIX account and try to win great prizes."],
                 notifications: ["Notifications | AERIX Esport", "AERIX Esport notification history: results, news, competitions and announcements."]
             }
         };
         const AERIX_ROUTE_SLUGS = {
-            fr: { home: "", effectifs: "equipes", palmares: "palmares", histoire: "histoire", competition: "competitions", tournoi: "tournois", performance: "performance", partenaires: "partenaires", annonces: "actualites", media: "medias", boutique: "boutique", notifications: "notifications" },
-            en: { home: "", effectifs: "teams", palmares: "achievements", histoire: "about", competition: "competitions", tournoi: "tournaments", performance: "performance", partenaires: "partners", annonces: "news", media: "media", boutique: "shop", notifications: "notifications" }
+            fr: { home: "", avent: "calendrier-avent", giveaway: "giveaway", effectifs: "equipes", palmares: "palmares", histoire: "histoire", competition: "competitions", tournoi: "tournois", performance: "performance", partenaires: "partenaires", annonces: "actualites", media: "medias", boutique: "boutique", notifications: "notifications" },
+            en: { home: "", avent: "advent-calendar", giveaway: "giveaway", effectifs: "teams", palmares: "achievements", histoire: "about", competition: "competitions", tournoi: "tournaments", performance: "performance", partenaires: "partners", annonces: "news", media: "media", boutique: "shop", notifications: "notifications" }
         };
         // GitHub Pages sert uniquement les fichiers/dossiers présents dans le dépôt.
         // Les routes en query string évitent donc les 404 sur /fr/ et /en/.
@@ -11138,7 +11350,7 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
         function refreshNavPill() { const active=document.querySelector('#nav-container .nav-btn.active'); if(!active) return; requestAnimationFrame(()=>requestAnimationFrame(()=>updateNavPill(active))); }
 
         function renderNavbar() {
-            const activePage=document.querySelector('.page-view.active'),activeId=activePage?activePage.id.replace('page-',''):'home',moreActive=['annonces','media'].includes(activeId);
+            const activePage=document.querySelector('.page-view.active'),activeId=activePage?activePage.id.replace('page-',''):'home',moreActive=['annonces','media','giveaway'].includes(activeId);
             document.querySelectorAll('#nav-container .nav-btn').forEach(btn=>btn.classList.toggle('active',btn.id==='nav-'+activeId||(btn.id==='nav-more'&&moreActive)));
             document.querySelectorAll('#nav-more-menu button[data-page-id],#mobile-menu button[data-page-id]').forEach(btn=>{const yes=btn.dataset.pageId===activeId;btn.classList.toggle('is-current',yes);btn.setAttribute('aria-current',yes?'page':'false');});
             const more=document.getElementById('nav-more');if(more)more.classList.toggle('active',moreActive);
@@ -11478,6 +11690,9 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
             if (pageId === 'competition') renderCompetitionPage();
             if (pageId === 'performance') renderPerformancePage();
             if (pageId === 'media') renderMediaPage();
+            if (pageId === 'avent' && window.renderAventPage) renderAventPage();
+            if (pageId === 'giveaway' && window.renderGiveawayPage) renderGiveawayPage();
+            if (window.aerixXmasRefreshChip) aerixXmasRefreshChip();
             if (pageId === 'partenaires') renderPartners();
             setTimeout(revealActiveElements, 20);
         }
@@ -12040,6 +12255,8 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
             const siteBtn = document.getElementById('tab-btn-site');
             const tournoisBtn = document.getElementById('tab-btn-tournois');
             if (tournoisBtn) tournoisBtn.classList.toggle('hidden', !hasAdminAccess());
+            const xmasBtn = document.getElementById('tab-btn-xmas');
+            if (xmasBtn) xmasBtn.classList.toggle('hidden', !hasAdminAccess());
             if (comptesBtn) comptesBtn.classList.toggle('hidden', !isOwner());
             if (contactBtn) contactBtn.classList.toggle('hidden', !hasAdminAccess());
             if (coachingBtn) coachingBtn.classList.toggle('hidden', !hasAdminAccess());
@@ -12081,6 +12298,7 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
 
         function switchAdminTab(tab) {
             if (tab === 'comptes' && !isOwner()) tab = 'effectifs';
+            if (tab === 'xmas' && !hasAdminAccess()) tab = 'effectifs';
             if ((tab === 'boutique' || tab === 'partenaires' || tab === 'site') && !isOwner()) tab = 'effectifs';
             if ((tab === 'evenements' || tab === 'contact' || tab === 'coaching' || tab === 'avis') && !hasAdminAccess()) tab = 'effectifs';
             if ((tab === 'performance' || tab === 'media' || tab === 'tournois') && !hasAdminAccess()) tab = 'effectifs';
@@ -12097,8 +12315,9 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
             if (tab === 'performance') renderAdminPerformance();
             if (tab === 'tournois') renderAdminTournament(true, true);
             if (tab === 'media') renderAdminLists();
+            if (tab === 'xmas' && window.renderXmasAdmin) renderXmasAdmin();
             if (tab === 'contact' || tab === 'coaching' || tab === 'avis') markAdminTicketsAsRead(tab);
-            ['comptes', 'boutique', 'effectifs', 'palmares', 'evenements', 'tournois', 'performance', 'media', 'partenaires', 'annonces', 'contact', 'coaching', 'avis', 'site'].forEach(t => {
+            ['comptes', 'boutique', 'effectifs', 'palmares', 'evenements', 'tournois', 'performance', 'media', 'partenaires', 'annonces', 'contact', 'coaching', 'avis', 'site', 'xmas'].forEach(t => {
                 const btn = document.getElementById('tab-btn-' + t);
                 if(btn) {
                     btn.classList.remove('active', 'text-white');
@@ -13308,6 +13527,524 @@ document.addEventListener('DOMContentLoaded',applyTheme);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+</script>
+<div id="xm-day-modal" class="xm-modal" role="dialog" aria-modal="true" aria-labelledby="xm-day-title"><div class="xm-card" id="xm-day-card"></div></div>
+<div id="xm-gw-modal" class="xm-modal" role="dialog" aria-modal="true" aria-labelledby="xm-gwm-title"><div class="xm-card" id="xm-gw-card"></div></div>
+<script id="aerix-xmas-2026-js">
+/* ===== AERIX CHRISTMAS EVENT 2026 — logique (thème, calendrier, giveaways, admin) ===== */
+(function () {
+  'use strict';
+  if (window.__aerixXmas) return; window.__aerixXmas = true;
+
+  const YEAR = 2026;
+  const THEME_END = Date.UTC(2027, 0, 7); // le thème s'éteint seul après les fêtes
+  const REGION = 'europe-west1';
+  const SEEN_KEY = 'aerixXmasSeen2026';
+  const $ = (id) => document.getElementById(id);
+  const isFr = () => (typeof currentLang === 'undefined' || currentLang !== 'en');
+  const L = (fr, en) => (isFr() ? fr : en);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeImg = (u) => (typeof u === 'string' && /^data:image\/(webp|png|jpeg|jpg|gif);base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : '');
+  const toast = (m, t) => { try { showToast(m, t || 'success'); } catch (e) { console.log(m); } };
+  const loc = () => (isFr() ? 'fr-FR' : 'en-GB');
+  const TYPES = {
+    text: ['Texte', 'Text', '📝'], image: ['Image', 'Image', '🖼️'], announcement: ['Annonce', 'Announcement', '📣'],
+    surprise: ['Surprise', 'Surprise', '🎁'], reward: ['Récompense', 'Reward', '🏆'],
+  };
+
+  /* ---------- Heure de Paris ---------- */
+  function parisParts(ms) {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      .formatToParts(new Date(ms)).reduce((a, x) => { a[x.type] = x.value; return a; }, {});
+    return { y: +p.year, mo: +p.month, d: +p.day, h: +p.hour, mi: +p.minute, s: +p.second };
+  }
+  function parisOffsetMin(ms) { const p = parisParts(ms); return Math.round((Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - Math.floor(ms / 1000) * 1000) / 60000); }
+  function parisToUtcMs(y, mo, d, h, mi) {
+    const guess = Date.UTC(y, mo - 1, d, h, mi);
+    const off = parisOffsetMin(guess - 3600000);
+    let t = guess - off * 60000;
+    const off2 = parisOffsetMin(t);
+    if (off2 !== off) t = guess - off2 * 60000;
+    return t;
+  }
+  const pad = (n) => String(n).padStart(2, '0');
+  function toInputValue(ms) { const p = parisParts(ms); return `${p.y}-${pad(p.mo)}-${pad(p.d)}T${pad(p.h)}:${pad(p.mi)}`; }
+  function fromInputValue(v) { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(v || ''); return m ? parisToUtcMs(+m[1], +m[2], +m[3], +m[4], +m[5]) : null; }
+  const fmtDate = (ms, withTime) => new Intl.DateTimeFormat(loc(), Object.assign({ timeZone: 'Europe/Paris', day: 'numeric', month: 'long', year: 'numeric' }, withTime ? { hour: '2-digit', minute: '2-digit' } : {})).format(new Date(ms));
+  const fmtShort = (ms) => new Intl.DateTimeFormat(loc(), { timeZone: 'Europe/Paris', day: 'numeric', month: 'short' }).format(new Date(ms));
+  const defaultOpen = (n) => parisToUtcMs(YEAR, 12, n, 0, 0);
+  const tsMs = (t) => (t && typeof t.toMillis === 'function' ? t.toMillis() : null);
+
+  const S = { days: {}, daysState: 'loading', content: new Map(), giveaways: [], gwState: 'loading', mine: {}, adminDay: 1, adminImg: '', gwImg: '', editGw: null, unsubGw: null, gwMode: null, countTimer: 0 };
+  let seen = new Set();
+  try { seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch (e) { /* stockage indisponible */ }
+  const saveSeen = () => { try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen])); } catch (e) { /* ignore */ } };
+  const fns = () => { try { return firebase.app().functions(REGION); } catch (e) { return null; } };
+  const callFn = async (name, data) => {
+    const f = fns();
+    if (!f) throw Object.assign(new Error(L('Service indisponible pour le moment.', 'Service currently unavailable.')), { code: 'offline' });
+    return (await f.httpsCallable(name)(data)).data;
+  };
+  const fnError = (e) => {
+    const c = String((e && e.code) || '');
+    const known = ['unauthenticated', 'permission-denied', 'failed-precondition', 'not-found', 'already-exists', 'invalid-argument'];
+    if (known.some((k) => c.endsWith(k)) && e.message) return e.message;
+    return L('Une erreur est survenue. Réessaie dans un instant.', 'Something went wrong. Please try again shortly.');
+  };
+
+  /* ---------- Thème (unique, animé) ---------- */
+  function startTheme() {
+    if (Date.now() >= THEME_END || document.body.classList.contains('theme-xmas')) return;
+    document.body.classList.add('theme-xmas');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#08102b');
+    const glow = document.createElement('div'); glow.id = 'xm-glow'; glow.setAttribute('aria-hidden', 'true'); document.body.appendChild(glow);
+    const lights = document.createElement('div'); lights.id = 'xm-lights'; lights.setAttribute('aria-hidden', 'true'); document.body.appendChild(lights);
+    const chip = document.createElement('button');
+    chip.id = 'xm-chip'; chip.type = 'button'; chip.onclick = () => navigate('avent');
+    document.body.appendChild(chip);
+    refreshChip();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) startSnow();
+  }
+  function refreshChip() {
+    const chip = $('xm-chip'); if (!chip) return;
+    const now = Date.now(), p = parisParts(now);
+    const day = p.y === YEAR && p.mo === 12 && p.d <= 24 ? p.d : 0;
+    chip.innerHTML = `<span class="xm-chip-n">${day || '🎄'}</span><span class="xm-chip-t">${L('Calendrier de l’Avent', 'Advent calendar')}</span>`;
+    chip.setAttribute('aria-label', L('Ouvrir le calendrier de l’Avent', 'Open the Advent calendar'));
+    const active = document.querySelector('.page-view.active');
+    chip.classList.toggle('hidden', !!active && active.id === 'page-avent');
+  }
+  function startSnow() {
+    const c = document.createElement('canvas'); c.id = 'xm-snow'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    const ctx = c.getContext('2d'); if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let w = 0, h = 0, flakes = [], last = 0, raf = 0;
+    const count = () => Math.round(Math.min(70, Math.max(22, window.innerWidth / 22)));
+    const mk = (top) => { const r = 0.7 + Math.random() * 1.9; return { x: Math.random() * w, y: top ? -10 : Math.random() * h, r, vy: 0.22 + r * 0.32, vx: (Math.random() - 0.5) * 0.25, ph: Math.random() * 6.28, a: 0.3 + Math.random() * 0.5 }; };
+    const size = () => { w = window.innerWidth; h = window.innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); flakes = Array.from({ length: count() }, () => mk(false)); };
+    const tick = (t) => {
+      raf = requestAnimationFrame(tick);
+      if (t - last < 33) return; last = t; // ~30 images/s : léger pour le processeur
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.ph += 0.012; f.y += f.vy; f.x += Math.sin(f.ph) * 0.35 + f.vx;
+        if (f.y > h + 6) Object.assign(f, mk(true)); if (f.x > w + 6) f.x = -6; if (f.x < -6) f.x = w + 6;
+        ctx.globalAlpha = f.a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+      }
+    };
+    size(); raf = requestAnimationFrame(tick);
+    let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 200); }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } });
+  }
+
+  /* ---------- Calendrier de l'Avent ---------- */
+  function subscribeDays() {
+    try {
+      db.collection('adventDays').onSnapshot((snap) => {
+        S.days = {}; snap.forEach((d) => { S.days[d.id] = d.data(); });
+        S.daysState = 'ok'; renderAvent(); if ($('xm-adm-pick')) renderAdmPick();
+      }, (err) => { console.error('adventDays', err); S.daysState = 'error'; renderAvent(); });
+    } catch (e) { S.daysState = 'error'; }
+  }
+  function dayInfo(n) {
+    const d = S.days[n];
+    return { n, openAt: d && tsMs(d.openAt) !== null ? tsMs(d.openAt) : defaultOpen(n), published: !!(d && d.published) };
+  }
+  function doorState(i) {
+    if (Date.now() < i.openAt) return 'locked';
+    if (!i.published) return 'soon';
+    return seen.has(i.n) ? 'opened' : 'ready';
+  }
+  function renderAvent() {
+    const grid = $('xm-grid'); if (!grid) return;
+    if (S.daysState === 'loading') { grid.innerHTML = Array.from({ length: 24 }, () => '<div class="xm-skel"></div>').join(''); return; }
+    if (S.daysState === 'error') {
+      grid.innerHTML = `<div class="xm-error"><p style="font-weight:800;margin-bottom:12px">${L('Impossible de charger le calendrier.', 'Unable to load the calendar.')}</p><button type="button" class="xm-btn is-red" onclick="xmRetryDays()">${L('Réessayer', 'Retry')}</button></div>`; return;
+    }
+    let html = '';
+    for (let n = 1; n <= 24; n++) {
+      const i = dayInfo(n), st = doorState(i);
+      const sub = st === 'locked' ? `🔒 ${fmtShort(i.openAt)}` : st === 'soon' ? L('Bientôt', 'Soon') : st === 'ready' ? L('À ouvrir !', 'Open me!') : L('Ouverte', 'Opened');
+      const lbl = `${L('Case', 'Door')} ${n} — ${st === 'locked' ? L('verrouillée jusqu’au ', 'locked until ') + fmtDate(i.openAt) : st === 'soon' ? L('bientôt disponible', 'coming soon') : L('disponible', 'available')}`;
+      html += `<button type="button" class="xm-door is-${st}" data-day="${n}" aria-label="${esc(lbl)}" aria-disabled="${st === 'locked' || st === 'soon'}">`
+        + `<div class="xm-door-in"><span>🎁</span></div><div class="xm-door-panel"><b>${n}</b><small>${esc(sub)}</small></div></button>`;
+    }
+    grid.innerHTML = html;
+    tickCountdown();
+  }
+  function tickCountdown() {
+    const el = $('xm-count'); if (!el) return;
+    const now = Date.now();
+    let next = null;
+    for (let n = 1; n <= 24; n++) { const i = dayInfo(n); if (i.openAt > now && (!next || i.openAt < next.openAt)) next = i; }
+    if (!next) { el.innerHTML = `<span>🎄</span> ${L('Les 24 cases sont ouvertes', 'All 24 doors are open')}`; return; }
+    const s = Math.max(0, Math.floor((next.openAt - now) / 1000));
+    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    el.innerHTML = `<span>⏳</span> ${L('Prochaine case', 'Next door')} (${next.n}) : <b>${d ? d + L(' j ', ' d ') : ''}${pad(h)}:${pad(m)}:${pad(sec)}</b>`;
+    if (s === 0) renderAvent();
+  }
+  function runCountdown() {
+    clearInterval(S.countTimer);
+    S.countTimer = setInterval(() => {
+      const active = document.querySelector('.page-view.active');
+      if (active && active.id === 'page-avent') tickCountdown();
+    }, 1000);
+  }
+  async function getContent(n) {
+    if (S.content.has(n)) return S.content.get(n);
+    const snap = await db.collection('adventContent').doc(String(n)).get();
+    const data = snap.exists ? snap.data() : null;
+    if (data) S.content.set(n, data);
+    return data;
+  }
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function openDoor(n, btn) {
+    const i = dayInfo(n), st = doorState(i);
+    if (st === 'soon') { shake(btn); toast(L('Cette case sera bientôt disponible.', 'This door will be available soon.'), 'error'); return; }
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      // Le serveur reste l'unique juge : même une case « verrouillée » localement est tentée (horloge du visiteur en retard).
+      const [data] = await Promise.all([getContent(n), st !== 'locked' && !reduce ? (btn.classList.add('is-opening'), sleep(520)) : Promise.resolve()]);
+      if (!data) { btn.classList.remove('is-opening'); toast(L('Le contenu de cette case est en préparation.', 'This door’s content is being prepared.'), 'error'); return; }
+      btn.classList.remove('is-ready', 'is-locked', 'is-soon'); btn.classList.add('is-opened');
+      seen.add(n); saveSeen();
+      showDayModal(n, data, false);
+      requestAnimationFrame(() => btn.classList.remove('is-opening'));
+    } catch (e) {
+      btn.classList.remove('is-opening');
+      if (e && e.code === 'permission-denied') { shake(btn); toast(L(`Patience ! Cette case s’ouvre le ${fmtDate(i.openAt)} à minuit.`, `Patience! This door opens on ${fmtDate(i.openAt)} at midnight.`), 'error'); }
+      else toast(L('Impossible d’ouvrir la case. Vérifie ta connexion et réessaie.', 'Could not open the door. Check your connection and retry.'), 'error');
+    }
+  }
+  function shake(btn) { if (!btn) return; btn.classList.remove('is-shake'); void btn.offsetWidth; btn.classList.add('is-shake'); }
+  function lockScroll(on) { document.documentElement.style.overflow = on ? 'hidden' : ''; }
+  function closeModals() { document.querySelectorAll('.xm-modal.is-open').forEach((m) => m.classList.remove('is-open')); lockScroll(false); }
+  function showDayModal(n, data, preview) {
+    const t = TYPES[data.type] || TYPES.text, img = safeImg(data.image);
+    const card = $('xm-day-card');
+    const surprise = data.type === 'surprise' && !preview;
+    const inner = `${data.image && img ? `<img class="xm-img" src="${img}" alt="">` : ''}${data.body ? `<div class="xm-body">${esc(data.body)}</div>` : ''}`
+      + (data.rewardCode ? `<div class="xm-code"><span>${esc(data.rewardCode)}</span><button type="button" class="xm-btn" data-xm-copy="${esc(data.rewardCode)}">${L('Copier', 'Copy')}</button></div>` : '');
+    card.innerHTML = `<button type="button" class="xm-x" data-xm-close aria-label="${L('Fermer', 'Close')}">✕</button>`
+      + `${preview ? `<span class="xm-preview-tag">${L('Prévisualisation', 'Preview')}</span><br>` : ''}`
+      + `<span class="xm-daybadge"><i>${t[2]}</i>${L('Case', 'Door')} ${n} · ${esc(isFr() ? t[0] : t[1])}</span>`
+      + `<h4 id="xm-day-title">${esc(data.title)}</h4>`
+      + (surprise ? `<div id="xm-reveal"><p class="xm-body" style="margin-bottom:16px">${L('Une surprise t’attend…', 'A surprise awaits…')}</p><button type="button" class="xm-btn is-gold" data-xm-reveal>${L('Révéler la surprise', 'Reveal the surprise')}</button></div><div id="xm-revealed" class="hidden">${inner}</div>` : inner);
+    $('xm-day-modal').classList.add('is-open'); lockScroll(true);
+    card.querySelector('[data-xm-close]').focus();
+  }
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = ['#c8102e', '#f2c14e', '#7fb2ff', '#fff'], cx = innerWidth / 2, cy = innerHeight / 2.4;
+    for (let k = 0; k < 34; k++) {
+      const s = document.createElement('span'); s.className = 'xm-conf';
+      s.style.left = cx + 'px'; s.style.top = cy + 'px'; s.style.background = cols[k % 4];
+      s.style.setProperty('--dx', (Math.random() - 0.5) * 520 + 'px'); s.style.setProperty('--dy', 120 + Math.random() * 320 + 'px'); s.style.setProperty('--r', Math.random() * 720 + 'deg');
+      document.body.appendChild(s); setTimeout(() => s.remove(), 1400);
+    }
+  }
+  window.xmRetryDays = () => { S.daysState = 'loading'; renderAvent(); subscribeDays(); };
+
+  /* ---------- Giveaways ---------- */
+  function gwStatus(g) {
+    const now = Date.now(), s = tsMs(g.startAt), e = tsMs(g.endAt);
+    if (g.drawn === true) return 'ended';
+    if (s !== null && now < s) return 'upcoming';
+    if (e !== null && now < e) return 'active';
+    return 'ended';
+  }
+  function whenAccountReady() {
+    return new Promise((res) => { let k = 0; const t = setInterval(() => { if (typeof currentAccount === 'undefined' || currentAccount || !auth.currentUser || ++k > 25) { clearInterval(t); res(); } }, 200); });
+  }
+  async function subscribeGiveaways() {
+    if (S.unsubGw) { S.unsubGw(); S.unsubGw = null; }
+    await whenAccountReady();
+    const staff = typeof hasAdminAccess === 'function' && hasAdminAccess();
+    S.gwMode = staff ? 'staff' : 'public';
+    try {
+      const q = staff ? db.collection('giveaways') : db.collection('giveaways').where('published', '==', true);
+      S.unsubGw = q.onSnapshot((snap) => {
+        S.giveaways = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => (tsMs(b.startAt) || 0) - (tsMs(a.startAt) || 0));
+        S.gwState = 'ok'; loadMine(); renderGiveaways(); renderAdmGw();
+      }, (err) => { console.error('giveaways', err); S.gwState = 'error'; renderGiveaways(); });
+    } catch (e) { S.gwState = 'error'; renderGiveaways(); }
+  }
+  async function loadMine() {
+    const u = auth.currentUser; if (!u) { S.mine = {}; return; }
+    await Promise.all(S.giveaways.filter((g) => gwStatus(g) === 'active' && S.mine[g.id] === undefined).map(async (g) => {
+      try { S.mine[g.id] = (await db.collection('giveaways').doc(g.id).collection('entries').doc(u.uid).get()).exists; } catch (e) { S.mine[g.id] = undefined; }
+    }));
+    renderGiveaways();
+  }
+  function renderGiveaways() {
+    const box = $('xm-gw-list'); if (!box) return;
+    if (S.gwState === 'loading') { box.innerHTML = '<div class="xm-skel" style="aspect-ratio:3/1"></div>'; return; }
+    if (S.gwState === 'error') { box.innerHTML = `<div class="xm-error"><p style="font-weight:800;margin-bottom:12px">${L('Impossible de charger les giveaways.', 'Unable to load giveaways.')}</p><button type="button" class="xm-btn is-red" onclick="xmRetryGw()">${L('Réessayer', 'Retry')}</button></div>`; return; }
+    if (!S.giveaways.length) { box.innerHTML = `<div class="xm-empty"><p style="font-size:34px">🎁</p><p style="font-weight:800;color:#fff;margin-top:8px">${L('Aucun giveaway pour le moment', 'No giveaway right now')}</p><p style="opacity:.8;margin-top:6px">${L('Reviens bientôt, de belles surprises arrivent.', 'Come back soon, great surprises are on the way.')}</p></div>`; return; }
+    const u = auth.currentUser;
+    box.innerHTML = S.giveaways.map((g) => {
+      const st = gwStatus(g), img = safeImg(g.image);
+      const badge = !g.published ? `<span class="xm-badge s-draft">${L('Brouillon', 'Draft')}</span>` : `<span class="xm-badge s-${st}">${st === 'active' ? L('Actif', 'Active') : st === 'upcoming' ? L('À venir', 'Upcoming') : L('Terminé', 'Ended')}</span>`;
+      let action = '';
+      if (st === 'upcoming') action = `<button class="xm-btn" disabled>${L('Bientôt disponible', 'Coming soon')}</button>`;
+      else if (st === 'active') {
+        if (!u) action = `<button class="xm-btn is-red" data-xm-gw="login" data-id="${g.id}">${L('Se connecter', 'Sign in')}</button>`;
+        else if (S.mine[g.id]) action = `<span class="xm-ok">✓ ${L('Tu participes à ce giveaway', 'You are entered')}</span>`;
+        else action = `<button class="xm-btn is-gold" data-xm-gw="enter" data-id="${g.id}">${L('Participer', 'Enter')}</button>`;
+      } else if (g.drawn === true) action = `<div class="xm-winner">🏆 ${L('Gagnant', 'Winner')} : <b>${esc(g.winnerName || '—')}</b>${tsMs(g.drawnAt) ? ` · ${L('tirage le', 'drawn on')} ${fmtDate(tsMs(g.drawnAt))}` : ''}</div>`;
+      else action = `<span style="color:#aab6d6;font-size:13px">${L('Tirage au sort à venir', 'Draw coming up')}</span>`;
+      return `<article class="xm-gw"><div class="xm-gw-img" ${img ? `style="background-image:url('${img}')"` : ''}>${img ? '' : '🎁'}</div>`
+        + `<div class="xm-gw-body">${badge}<h4>${esc(g.title)}</h4>${g.prize ? `<p><b style="color:#f2c14e">${L('Lot', 'Prize')} :</b> ${esc(g.prize)}</p>` : ''}<p>${esc(g.description)}</p>`
+        + `<div class="xm-gw-meta"><span>📅 <b>${tsMs(g.startAt) ? fmtDate(tsMs(g.startAt), true) : '—'}</b> → <b>${tsMs(g.endAt) ? fmtDate(tsMs(g.endAt), true) : '—'}</b></span><span>👥 <b>${Number(g.participantCount) || 0}</b> ${L('participant(s)', 'participant(s)')}</span></div>`
+        + `<div style="margin-top:auto">${action}</div></div></article>`;
+    }).join('');
+  }
+  window.xmRetryGw = () => { S.gwState = 'loading'; renderGiveaways(); subscribeGiveaways(); };
+  function askLogin(id) {
+    try { sessionStorage.setItem('xmGwPending', id); } catch (e) { /* ignore */ }
+    if (typeof openAccountModal === 'function') { openAccountModal(); if (typeof showAccountLogin === 'function') showAccountLogin(); }
+  }
+  function openEnterModal(g) {
+    const card = $('xm-gw-card');
+    const cond = g.conditions && g.conditions.trim() ? esc(g.conditions) : L('Une seule participation par compte AERIX. Le gagnant est tiré au sort parmi les participations valides.', 'One entry per AERIX account. The winner is drawn at random among valid entries.');
+    card.innerHTML = `<button type="button" class="xm-x" data-xm-close aria-label="${L('Fermer', 'Close')}">✕</button>`
+      + `<span class="xm-daybadge"><i>🎁</i>${L('Participation', 'Entry')}</span><h4 id="xm-gwm-title">${esc(g.title)}</h4>`
+      + `<p class="xm-lbl" style="margin-top:0">${L('Conditions de participation', 'Entry conditions')}</p><div class="xm-body" style="margin-bottom:16px">${cond}</div>`
+      + `<label class="xm-row" style="gap:10px;margin-bottom:18px"><input type="checkbox" id="xm-gw-accept"><span style="font-size:13px">${L('J’ai lu et j’accepte les conditions.', 'I have read and accept the conditions.')}</span></label>`
+      + `<div id="xm-gw-msg" aria-live="polite" style="min-height:22px;margin-bottom:10px;font-size:13px"></div>`
+      + `<button type="button" class="xm-btn is-gold" id="xm-gw-go" data-id="${g.id}">${L('Confirmer ma participation', 'Confirm my entry')}</button>`;
+    $('xm-gw-modal').classList.add('is-open'); lockScroll(true);
+  }
+  async function confirmEnter(id, btn) {
+    const msg = $('xm-gw-msg');
+    if (!$('xm-gw-accept').checked) { msg.style.color = '#fecaca'; msg.textContent = L('Coche la case pour accepter les conditions.', 'Tick the box to accept the conditions.'); return; }
+    btn.disabled = true; msg.style.color = '#aab6d6'; msg.textContent = L('Enregistrement…', 'Saving…');
+    try {
+      const acc = typeof currentAccount !== 'undefined' ? currentAccount : null, u = auth.currentUser;
+      if (!u || !acc || !acc.username) throw new Error('no-account');
+      const gRef = db.collection('giveaways').doc(id), b = db.batch();
+      // Un seul batch atomique : participation + compteur +1, validés ensemble par les règles Firestore.
+      b.set(gRef.collection('entries').doc(u.uid), { uid: u.uid, username: acc.username, enteredAt: firebase.firestore.FieldValue.serverTimestamp() });
+      b.update(gRef, { participantCount: firebase.firestore.FieldValue.increment(1) });
+      await b.commit();
+      const r = { status: 'entered' };
+      S.mine[id] = true; renderGiveaways();
+      $('xm-gw-card').innerHTML = `<button type="button" class="xm-x" data-xm-close aria-label="${L('Fermer', 'Close')}">✕</button><div style="text-align:center;padding:14px 0"><p style="font-size:54px">🎉</p><h4 id="xm-gwm-title" style="padding:0">${r.status === 'already' ? L('Tu participes déjà !', 'You are already entered!') : L('Participation enregistrée !', 'Entry recorded!')}</h4><p class="xm-body">${L('Bonne chance, le tirage aura lieu après la clôture.', 'Good luck, the draw takes place after the closing date.')}</p></div>`;
+      confetti();
+    } catch (e) {
+      btn.disabled = false; msg.style.color = '#fecaca';
+      let already = false;
+      try { already = (await db.collection('giveaways').doc(id).collection('entries').doc(auth.currentUser.uid).get()).exists; } catch (x) { /* ignore */ }
+      if (already) { S.mine[id] = true; renderGiveaways(); msg.textContent = L('Tu participes déjà à ce giveaway.', 'You are already entered.'); }
+      else msg.textContent = L('Participation refusée : giveaway clos ou pas encore ouvert, compte inactif ou compte trop récent.', 'Entry refused: giveaway closed or not started, inactive account, or account too new.');
+    }
+  }
+  async function resumePending() {
+    let id = null; try { id = sessionStorage.getItem('xmGwPending'); } catch (e) { /* ignore */ }
+    if (!id || !auth.currentUser) return;
+    try { sessionStorage.removeItem('xmGwPending'); } catch (e) { /* ignore */ }
+    navigate('giveaway');
+    await whenAccountReady(); await loadMine();
+    const g = S.giveaways.find((x) => x.id === id);
+    if (g && gwStatus(g) === 'active' && !S.mine[id]) openEnterModal(g);
+  }
+
+  /* ---------- Administration ---------- */
+  const owner = () => typeof isOwner === 'function' && isOwner();
+  function renderAdmPick() {
+    const box = $('xm-adm-pick'); if (!box) return;
+    box.innerHTML = Array.from({ length: 24 }, (_, k) => k + 1).map((n) => `<button type="button" data-xm-day="${n}" class="${S.days[n] && S.days[n].published ? 'is-pub' : ''} ${S.adminDay === n ? 'is-sel' : ''}">${n}</button>`).join('');
+  }
+  async function loadAdmDay(n) {
+    S.adminDay = n; renderAdmPick();
+    const info = dayInfo(n); let d = null;
+    try { const s = await db.collection('adventContent').doc(String(n)).get(); d = s.exists ? s.data() : null; } catch (e) { toast(L('Lecture impossible (droits Owner requis).', 'Cannot read (Owner rights required).'), 'error'); }
+    $('xm-f-type').value = d && TYPES[d.type] ? d.type : 'text';
+    $('xm-f-open').value = toInputValue(d && tsMs(d.openAt) !== null ? tsMs(d.openAt) : info.openAt);
+    $('xm-f-title').value = d ? d.title || '' : ''; $('xm-f-body').value = d ? d.body || '' : ''; $('xm-f-reward').value = d ? d.rewardCode || '' : '';
+    $('xm-f-pub').checked = !!(d ? d.published : info.published);
+    S.adminImg = d && d.image ? d.image : ''; showAdmImg();
+  }
+  function showAdmImg() { const p = $('xm-f-prev'); const s = safeImg(S.adminImg); p.style.display = s ? 'block' : 'none'; if (s) p.src = s; }
+  function admDayData() {
+    const open = fromInputValue($('xm-f-open').value);
+    return { open, type: $('xm-f-type').value, title: $('xm-f-title').value.trim(), body: $('xm-f-body').value.trim(), rewardCode: $('xm-f-reward').value.trim(), image: S.adminImg, published: $('xm-f-pub').checked };
+  }
+  window.xmAdmClearImg = () => { S.adminImg = ''; showAdmImg(); };
+  window.xmAdmResetDate = () => { $('xm-f-open').value = toInputValue(defaultOpen(S.adminDay)); };
+  window.xmAdmPreviewDay = () => { const d = admDayData(); showDayModal(S.adminDay, { type: d.type, title: d.title || L('(sans titre)', '(untitled)'), body: d.body, rewardCode: d.rewardCode, image: d.image }, true); };
+  window.xmAdmSaveDay = async () => {
+    if (!owner()) return toast(L('Réservé à l’Owner.', 'Owner only.'), 'error');
+    const n = S.adminDay, d = admDayData();
+    if (!d.title) return toast(L('Le titre est obligatoire.', 'Title is required.'), 'error');
+    if (d.open === null) return toast(L('Date d’ouverture invalide.', 'Invalid opening date.'), 'error');
+    if (d.image && d.image.length > 520000) return toast(L('Image trop lourde.', 'Image too large.'), 'error');
+    const TS = firebase.firestore.Timestamp, SV = firebase.firestore.FieldValue.serverTimestamp(), uid = auth.currentUser.uid;
+    const content = { day: n, openAt: TS.fromMillis(d.open), published: d.published, type: d.type, title: d.title, updatedAt: SV, updatedBy: uid };
+    if (d.body) content.body = d.body; if (d.image) content.image = d.image; if (d.rewardCode) content.rewardCode = d.rewardCode;
+    const btn = $('xm-f-save'); btn.disabled = true;
+    try {
+      const b = db.batch();
+      b.set(db.collection('adventContent').doc(String(n)), content);
+      b.set(db.collection('adventDays').doc(String(n)), { day: n, openAt: TS.fromMillis(d.open), published: d.published, updatedAt: SV });
+      await b.commit(); S.content.delete(n); toast(L(`Case ${n} enregistrée.`, `Door ${n} saved.`));
+    } catch (e) { console.error(e); toast(e && e.code === 'permission-denied' ? L('Refusé par les règles Firestore (Owner requis).', 'Denied by Firestore rules (Owner required).') : L('Échec de l’enregistrement.', 'Save failed.'), 'error'); }
+    btn.disabled = false;
+  };
+  window.xmAdmInitDays = async () => {
+    if (!owner()) return toast(L('Réservé à l’Owner.', 'Owner only.'), 'error');
+    try {
+      const snap = await db.collection('adventDays').get(), have = new Set(snap.docs.map((x) => x.id)), b = db.batch(); let k = 0;
+      const TS = firebase.firestore.Timestamp, SV = firebase.firestore.FieldValue.serverTimestamp();
+      for (let n = 1; n <= 24; n++) if (!have.has(String(n))) { b.set(db.collection('adventDays').doc(String(n)), { day: n, openAt: TS.fromMillis(defaultOpen(n)), published: false, updatedAt: SV }); k++; }
+      if (k) await b.commit(); toast(k ? L(`${k} case(s) créée(s).`, `${k} door(s) created.`) : L('Les 24 cases existent déjà.', 'All 24 doors already exist.'));
+    } catch (e) { console.error(e); toast(L('Échec de la création.', 'Creation failed.'), 'error'); }
+  };
+
+  function showGwImg() { const p = $('xm-g-prev'); const s = safeImg(S.gwImg); p.style.display = s ? 'block' : 'none'; if (s) p.src = s; }
+  window.xmAdmClearGwImg = () => { S.gwImg = ''; showGwImg(); };
+  window.xmAdmCloseGw = () => { $('xm-gw-form').classList.add('hidden'); S.editGw = null; };
+  window.xmAdmNewGw = () => {
+    S.editGw = null; S.gwImg = ''; showGwImg();
+    const now = Date.now();
+    ['title', 'prize', 'desc', 'cond'].forEach((k) => { $('xm-g-' + k).value = ''; });
+    $('xm-g-age').value = 0; $('xm-g-pub').checked = false;
+    $('xm-g-start').value = toInputValue(now); $('xm-g-end').value = toInputValue(now + 7 * 86400000);
+    $('xm-gw-form').classList.remove('hidden');
+  };
+  function editGw(id) {
+    const g = S.giveaways.find((x) => x.id === id); if (!g) return;
+    S.editGw = id; S.gwImg = g.image || ''; showGwImg();
+    $('xm-g-title').value = g.title || ''; $('xm-g-prize').value = g.prize || ''; $('xm-g-desc').value = g.description || ''; $('xm-g-cond').value = g.conditions || '';
+    $('xm-g-age').value = g.minAccountAgeHours || 0; $('xm-g-pub').checked = !!g.published;
+    $('xm-g-start').value = toInputValue(tsMs(g.startAt)); $('xm-g-end').value = toInputValue(tsMs(g.endAt));
+    $('xm-gw-form').classList.remove('hidden'); $('xm-gw-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  window.xmAdmSaveGw = async () => {
+    if (!(typeof hasAdminAccess === 'function' && hasAdminAccess())) return toast(L('Accès refusé.', 'Access denied.'), 'error');
+    const start = fromInputValue($('xm-g-start').value), end = fromInputValue($('xm-g-end').value), title = $('xm-g-title').value.trim();
+    if (!title) return toast(L('Le titre est obligatoire.', 'Title is required.'), 'error');
+    if (start === null || end === null || end <= start) return toast(L('La date de fin doit suivre la date de début.', 'End date must be after start date.'), 'error');
+    const age = Math.max(0, Math.min(720, parseInt($('xm-g-age').value, 10) || 0));
+    const TS = firebase.firestore.Timestamp, FV = firebase.firestore.FieldValue, SV = FV.serverTimestamp(), uid = auth.currentUser.uid;
+    const base = { title, description: $('xm-g-desc').value.trim(), prize: $('xm-g-prize').value.trim(), conditions: $('xm-g-cond').value.trim(), startAt: TS.fromMillis(start), endAt: TS.fromMillis(end), published: $('xm-g-pub').checked, minAccountAgeHours: age, updatedAt: SV, updatedBy: uid };
+    const btn = $('xm-g-save'); btn.disabled = true;
+    try {
+      if (S.editGw) { await db.collection('giveaways').doc(S.editGw).update(Object.assign({}, base, { image: S.gwImg ? S.gwImg : FV.delete() })); }
+      else { const doc = Object.assign({}, base, { participantCount: 0, drawn: false, createdAt: SV, createdBy: uid }); if (S.gwImg) doc.image = S.gwImg; await db.collection('giveaways').add(doc); }
+      toast(L('Giveaway enregistré.', 'Giveaway saved.')); xmAdmCloseGw();
+    } catch (e) { console.error(e); toast(e && e.code === 'permission-denied' ? L('Refusé par les règles Firestore.', 'Denied by Firestore rules.') : L('Échec de l’enregistrement.', 'Save failed.'), 'error'); }
+    btn.disabled = false;
+  };
+  function renderAdmGw() {
+    const list = $('xm-adm-gw-list'); if (!list) return;
+    const isOwn = owner();
+    list.innerHTML = S.giveaways.length ? S.giveaways.map((g) => {
+      const st = gwStatus(g), ended = st === 'ended' && g.drawn !== true && tsMs(g.endAt) !== null && Date.now() >= tsMs(g.endAt);
+      return `<div class="xm-adm-item"><div class="xm-row" style="justify-content:space-between"><div><b style="color:#fff">${esc(g.title)}</b> <span class="xm-badge s-${g.published ? st : 'draft'}" style="margin-left:6px">${g.published ? (st === 'active' ? 'Actif' : st === 'upcoming' ? 'À venir' : 'Terminé') : 'Brouillon'}</span><div style="font-size:12px;color:#aab6d6;margin-top:4px">${tsMs(g.startAt) ? fmtDate(tsMs(g.startAt), true) : '—'} → ${tsMs(g.endAt) ? fmtDate(tsMs(g.endAt), true) : '—'} · ${Number(g.participantCount) || 0} participation(s)${g.prize ? ' · ' + esc(g.prize) : ''}</div></div>`
+        + `<div class="xm-row">${g.drawn !== true ? `<button type="button" class="xm-btn" data-xm-a="edit" data-id="${g.id}">Modifier</button>` : ''}<button type="button" class="xm-btn" data-xm-a="entries" data-id="${g.id}">Participants</button>`
+        + `${isOwn && ended ? `<button type="button" class="xm-btn is-gold" data-xm-a="draw" data-id="${g.id}">Tirage au sort</button>` : ''}${isOwn && g.drawn !== true ? `<button type="button" class="xm-btn is-danger" data-xm-a="del" data-id="${g.id}">Supprimer</button>` : ''}</div></div></div>`;
+    }).join('') : '<p style="color:#aab6d6;font-size:13px">Aucun giveaway.</p>';
+    renderAdmWinners();
+  }
+  async function renderAdmWinners() {
+    const box = $('xm-adm-winners'); if (!box) return;
+    const done = S.giveaways.filter((g) => g.drawn === true);
+    box.innerHTML = done.length ? done.map((g) => `<div class="xm-adm-item"><b style="color:#fff">${esc(g.title)}</b><div style="font-size:13px;color:#cbd5e1;margin-top:4px">🏆 ${esc(g.winnerName || '—')} · ${tsMs(g.drawnAt) ? fmtDate(tsMs(g.drawnAt), true) : ''}</div>${owner() ? `<div style="margin-top:8px"><button type="button" class="xm-btn" data-xm-a="trace" data-id="${g.id}">Voir la trace du tirage</button><span id="xm-trace-${g.id}" style="font-size:12px;color:#aab6d6;margin-left:8px"></span></div>` : ''}</div>`).join('') : '<p style="color:#aab6d6;font-size:13px">Aucun tirage effectué.</p>';
+  }
+  async function clientDraw(id) {
+    const gRef = db.collection('giveaways').doc(id);
+    const es = await gRef.collection('entries').get();
+    const valid = [];
+    for (let i = 0; i < es.docs.length; i += 25) { // participation valide = compte AERIX toujours actif
+      await Promise.all(es.docs.slice(i, i + 25).map(async (d) => {
+        try { const a = await db.collection('accounts').doc(d.id).get(); if (a.exists && a.data().status === 'active') valid.push({ uid: d.id, name: String(d.data().username || '') }); } catch (e) { /* compte illisible : ignoré */ }
+      }));
+    }
+    if (!valid.length) throw new Error('Aucune participation valide.');
+    valid.sort((x, y) => (x.uid < y.uid ? -1 : 1));
+    const n = valid.length, max = Math.floor(4294967296 / n) * n; let x;
+    do { x = crypto.getRandomValues(new Uint32Array(1))[0]; } while (x >= max); // tirage sans biais
+    const winner = valid[x % n];
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(valid.map((v) => v.uid).join('|')));
+    const fingerprint = [...new Uint8Array(hash)].map((c) => c.toString(16).padStart(2, '0')).join('');
+    const SV = firebase.firestore.FieldValue.serverTimestamp(), b = db.batch();
+    b.set(db.collection('giveawayDraws').doc(id), { giveawayId: id, winnerUid: winner.uid, winnerName: winner.name, totalEntries: es.size, validEntries: n, eligibleFingerprint: fingerprint, method: 'crypto.getRandomValues', drawnBy: auth.currentUser.uid, drawnAt: SV });
+    b.update(gRef, { drawn: true, winnerName: winner.name, drawnAt: SV });
+    await b.commit(); // atomique : trace + résultat, ou rien
+    return { winnerName: winner.name, validEntries: n };
+  }
+  async function admAction(a, id) {
+    if (a === 'edit') return editGw(id);
+    if (a === 'entries') {
+      const box = $('xm-adm-entries'); box.classList.remove('hidden'); box.textContent = 'Chargement…';
+      try {
+        const gg = S.giveaways.find((x) => x.id === id) || {};
+        const qs = await db.collection('giveaways').doc(id).collection('entries').orderBy('enteredAt', 'desc').limit(1000).get();
+        const r = { participantCount: gg.participantCount || 0, listed: qs.size, entries: qs.docs.map((d) => ({ username: d.data().username || '—', enteredAtMs: tsMs(d.data().enteredAt) })) };
+        box.innerHTML = `<b style="color:#fff">${r.participantCount} participation(s)</b>${r.listed < r.participantCount ? ` <span>(${r.listed} affichées)</span>` : ''}<ul style="margin-top:8px">${r.entries.map((e) => `<li>${esc(e.username)} — ${e.enteredAtMs ? fmtDate(e.enteredAtMs, true) : ''}</li>`).join('') || '<li>Aucune participation.</li>'}</ul>`;
+      } catch (e) { box.textContent = 'Lecture refusée (Admin ou Owner requis).'; }
+    } else if (a === 'draw') {
+      if (!owner()) return;
+      const g = S.giveaways.find((x) => x.id === id); if (!g) return;
+      if (!confirm(`Lancer le tirage au sort pour « ${g.title} » ?\nLe résultat est définitif et ne pourra pas être refait.`)) return;
+      try { const r = await clientDraw(id); toast(`Gagnant : ${r.winnerName} (${r.validEntries} participation(s) valides)`); }
+      catch (e) { console.error(e); toast(e && e.code === 'permission-denied' ? 'Tirage refusé par les règles (giveaway non terminé ou déjà tiré).' : 'Le tirage a échoué, rien n’a été enregistré.', 'error'); }
+    } else if (a === 'del') {
+      if (!owner() || !confirm('Supprimer ce giveaway ? Cette action est définitive.')) return;
+      try { await db.collection('giveaways').doc(id).delete(); toast('Giveaway supprimé.'); } catch (e) { toast('Suppression refusée.', 'error'); }
+    } else if (a === 'trace') {
+      const el = $('xm-trace-' + id); if (!el) return;
+      try { const s = await db.collection('giveawayDraws').doc(id).get(); const d = s.data(); el.textContent = d ? `${d.validEntries} valides / ${d.totalEntries} · empreinte ${String(d.eligibleFingerprint).slice(0, 12)}… · ${d.method}` : 'Introuvable'; } catch (e) { el.textContent = 'Lecture refusée.'; }
+    }
+  }
+  window.renderXmasAdmin = function () {
+    const cal = $('xm-adm-cal'); if (!cal) return;
+    cal.classList.toggle('hidden', !owner());
+    if (owner()) { renderAdmPick(); loadAdmDay(S.adminDay); }
+    renderAdmGw();
+  };
+
+  /* ---------- Évènements ---------- */
+  function bind() {
+    document.addEventListener('click', (ev) => {
+      const t = ev.target;
+      const door = t.closest && t.closest('.xm-door'); if (door) return void openDoor(+door.dataset.day, door);
+      if (t.closest('[data-xm-close]') || t.classList.contains('xm-modal')) return void closeModals();
+      const cp = t.closest('[data-xm-copy]'); if (cp) { try { navigator.clipboard.writeText(cp.dataset.xmCopy); toast(L('Code copié.', 'Code copied.')); } catch (e) { /* ignore */ } return; }
+      if (t.closest('[data-xm-reveal]')) { $('xm-reveal').classList.add('hidden'); $('xm-revealed').classList.remove('hidden'); confetti(); return; }
+      const gw = t.closest('[data-xm-gw]');
+      if (gw) { const g = S.giveaways.find((x) => x.id === gw.dataset.id); if (!g) return; return void (gw.dataset.xmGw === 'login' ? askLogin(g.id) : openEnterModal(g)); }
+      const go = t.closest('#xm-gw-go'); if (go) return void confirmEnter(go.dataset.id, go);
+      const pk = t.closest('[data-xm-day]'); if (pk) return void loadAdmDay(+pk.dataset.xmDay);
+      const ad = t.closest('[data-xm-a]'); if (ad) return void admAction(ad.dataset.xmA, ad.dataset.id);
+    });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && document.querySelector('.xm-modal.is-open')) closeModals(); });
+    const pick = (inputId, apply, maxDim) => { const el = $(inputId); if (!el) return; el.addEventListener('change', () => { const f = el.files && el.files[0]; el.value = ''; if (!f) return; if (typeof openCropper === 'function') openCropper(f, NaN, (b) => { apply(b); }, maxDim, 0.8); }); };
+    pick('xm-f-file', (b) => { S.adminImg = b; showAdmImg(); }, 1200);
+    pick('xm-g-file', (b) => { S.gwImg = b; showGwImg(); }, 1200);
+    auth.onAuthStateChanged(() => { S.mine = {}; subscribeGiveaways(); setTimeout(resumePending, 400); });
+    new MutationObserver(() => { refreshChip(); renderAvent(); renderGiveaways(); relabel(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+  function relabel() {
+    const set = (id, fr, en) => { const e = $(id); if (e) e.textContent = L(fr, en); };
+    set('xm-avent-title', 'Le calendrier de l’Avent AERIX', 'The AERIX Advent Calendar');
+    set('xm-avent-sub', '24 cases, une par jour du 1er au 24 décembre 2026. Chaque case s’ouvre à minuit, heure de Paris.', '24 doors, one per day from 1 to 24 December 2026. Each door opens at midnight, Paris time.');
+    set('xm-gw-title', 'Giveaways AERIX', 'AERIX Giveaways');
+    set('xm-gw-sub', 'Connecte-toi à ton compte AERIX pour participer. Une seule participation par compte et par giveaway.', 'Sign in to your AERIX account to enter. One entry per account and per giveaway.');
+    document.querySelectorAll('[data-xm-label]').forEach((e) => { const k = e.dataset.xmLabel; e.textContent = k === 'avent' ? L('🎄 Avent', '🎄 Advent') : L('🎁 Giveaway', '🎁 Giveaway'); });
+  }
+  window.renderAventPage = function () { renderAvent(); tickCountdown(); refreshChip(); };
+  window.renderGiveawayPage = function () { renderGiveaways(); refreshChip(); };
+  window.aerixXmasRefreshChip = refreshChip;
+
+  function start() {
+    startTheme(); relabel(); bind(); subscribeDays(); runCountdown(); renderAvent(); renderGiveaways();
+    setInterval(refreshChip, 60000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
 </script>
 </body>
 </html>
