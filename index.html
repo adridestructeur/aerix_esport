@@ -4911,28 +4911,22 @@ body[data-fx-glow="1"] .aerix-hero-custom-image{filter:drop-shadow(0 0 28px rgba
 @keyframes abHalo{0%,100%{filter:drop-shadow(0 0 22px rgba(var(--ab-accent),.24))}50%{filter:drop-shadow(0 0 40px rgba(var(--ab-accent),.42))}}
 body[data-fx-glow="1"] #nav-pill{box-shadow:0 0 0 1px rgba(var(--ab-accent),.35),0 0 22px rgba(var(--ab-accent),.28)}
 body[data-fx-glow="1"] #page-transition-overlay .transition-mark{box-shadow:0 0 34px rgba(var(--ab-accent),.45)}
-body[data-ambiance="competition"][data-fx-glow="1"]{--ab-accent:139,92,246}
 body[data-ambiance="hiver"]{--ab-accent:96,165,250}
 body[data-ambiance="noel"]{--ab-accent:242,193,78}
 
-/* ---------- Mouvement PC (écrans larges à pointeur précis) : le téléphone reste inchangé ---------- */
-@media (min-width:768px) and (hover:hover) and (pointer:fine){
- /* Transition de page plus fluide : opacité + translation uniquement (le flou plein écran saccadait sur grands écrans) */
- body:not(.ab-motion-off) .animate-tab-change{animation:abPageIn .55s cubic-bezier(.16,1,.3,1) both;will-change:opacity,transform}
- @keyframes abPageIn{from{opacity:0;transform:translate3d(0,26px,0) scale(.992)}60%{opacity:1}to{opacity:1;transform:none}}
- /* libère la couche GPU une fois l'élément révélé */
+/* ---------- Mouvement PC : mêmes animations que le téléphone (la transition de page est celle du site, inchangée) + cascade des cartes ---------- */
+@media (min-width:768px){
  .reveal.active{will-change:auto}
- /* apparition en cascade des cartes rendues dynamiquement */
  body:not(.ab-motion-off) .ab-in{animation:abCardIn .6s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--ab-i,0) * 55ms)}
  @keyframes abCardIn{from{opacity:0;transform:translate3d(0,22px,0) scale(.975)}to{opacity:1;transform:none}}
- /* reflet qui suit le curseur sur les cartes */
+}
+/* survols (souris uniquement : aucun effet « collé » après un tap) */
+@media (min-width:768px) and (hover:hover){
  body:not(.ab-motion-off) .ab-spot:hover{background-image:radial-gradient(280px circle at var(--ab-mx,50%) var(--ab-my,0%),rgba(255,255,255,.085),transparent 62%),linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.022))}
  body[data-fx-glow="1"]:not(.ab-motion-off) .ab-spot:hover{border-color:rgba(var(--ab-accent),.55);box-shadow:0 16px 42px rgba(0,0,0,.46),0 0 30px rgba(var(--ab-accent),.2),inset 0 1px 0 rgba(255,255,255,.2)}
- /* boutons principaux : halo discret et appui */
  body:not(.ab-motion-off) button.bg-aerix-purple,body:not(.ab-motion-off) a.bg-aerix-purple{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,filter .25s ease}
  body:not(.ab-motion-off) button.bg-aerix-purple:hover,body:not(.ab-motion-off) a.bg-aerix-purple:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(var(--ab-accent),.38);filter:brightness(1.06)}
  body:not(.ab-motion-off) button.bg-aerix-purple:active,body:not(.ab-motion-off) a.bg-aerix-purple:active{transform:translateY(0) scale(.98)}
- /* titres de section : fin trait lumineux qui se déploie */
  body[data-fx-glow="1"]:not(.ab-motion-off) main.page-view h2.text-white{text-shadow:0 0 30px rgba(var(--ab-accent),.22)}
 }
 
@@ -8832,7 +8826,7 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
         }
 
         function animatePalCounters(root) {
-            const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const reduce = window.matchMedia && (window.aerixMotionReduced ? window.aerixMotionReduced() : matchMedia('(prefers-reduced-motion: reduce)').matches);
             root.querySelectorAll('[data-count]').forEach(el => {
                 const to = Number(el.dataset.count) || 0;
                 if (reduce || to === 0) { el.textContent = to; return; }
@@ -13821,7 +13815,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
   async function openDoor(n, btn) {
     const i = dayInfo(n), st = doorState(i);
     if (st === 'soon') { shake(btn); toast(L('Cette case sera bientôt disponible.', 'This door will be available soon.'), 'error'); return; }
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = (window.aerixMotionReduced ? window.aerixMotionReduced() : matchMedia('(prefers-reduced-motion: reduce)').matches);
     try {
       // Le serveur reste l'unique juge : même une case « verrouillée » localement est tentée (horloge du visiteur en retard).
       const [data] = await Promise.all([getContent(n), st !== 'locked' && !reduce ? (btn.classList.add('is-opening'), sleep(520)) : Promise.resolve()]);
@@ -13854,7 +13848,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
     card.querySelector('[data-xm-close]').focus();
   }
   function confetti() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if ((window.aerixMotionReduced ? window.aerixMotionReduced() : matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     const cols = ['#c8102e', '#f2c14e', '#7fb2ff', '#fff'], cx = innerWidth / 2, cy = innerHeight / 2.4;
     for (let k = 0; k < 34; k++) {
       const s = document.createElement('span'); s.className = 'xm-conf';
@@ -14169,22 +14163,20 @@ document.addEventListener('DOMContentLoaded',applyTheme);
 <script id="aerix-appearance-js">
 /* ===== AERIX APPARENCE 2026 — logique =====
    Document Firestore : siteConfig/appearance (lecture publique, écriture OWNER via règles).
-   Image de fond : Firebase Storage (siteAppearance/…) — jamais en Base64 dans Firestore. */
+   Image de fond : simple URL https externe (aucun Firebase Storage, compatible forfait Spark). */
 (function () {
   'use strict';
   if (window.aerixAppearance) return;
 
-  /* Seau Storage : laisser vide pour détection automatique (essaie appspot.com puis firebasestorage.app). */
-  const STORAGE_BUCKET = '';
   const DOC_PATH = ['siteConfig', 'appearance'];
   const CACHE_KEY = 'aerixAppearanceCache';
-  const BUCKET_KEY = 'aerixAppearanceBucket';
   const XMAS_END = Date.UTC(2027, 0, 7);
-  const MAX_RAW = 25 * 1024 * 1024;        // fichier source accepté
-  const MAX_OUT = 2 * 1024 * 1024;         // taille finale envoyée à Storage
-  const MAX_EDGE = 2560;
   const $ = (id) => document.getElementById(id);
-  const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* Réduction des animations : le système la demande ET le OWNER n'a pas choisi de forcer les effets. */
+  let forceMotion = true;
+  const sysReduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduced = () => sysReduced() && !forceMotion;
+  window.aerixMotionReduced = reduced;
   const coarse = () => !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
   const clamp = (v, a, b, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d; };
   const toast = (m, t) => { try { showToast(m, t || 'success'); } catch (e) { console.log(m); } };
@@ -14205,25 +14197,26 @@ document.addEventListener('DOMContentLoaded',applyTheme);
     ['customBg', 'Fond personnalisé', 'Affiche l’image importée.'],
     ['seasonal', 'Effets saisonniers', 'Guirlandes, aurore givrée…'],
   ];
-  const BG_DEFAULT = { url: '', path: '', opacity: 100, blur: 0, dim: 25, posX: 50, posY: 50 };
-  const URL_OK = /^https:\/\/firebasestorage\.googleapis\.com\//;
-  const PATH_OK = /^siteAppearance\/[A-Za-z0-9._-]{1,120}$/;
+  const BG_DEFAULT = { url: '', opacity: 100, blur: 0, dim: 25, posX: 50, posY: 50 };
+  /* https uniquement, caractères d'URL courants seulement (liste blanche identique à firestore.rules) :
+     ni espace, ni guillemet, ni parenthèse, ni < > \ — impossible de sortir d'un url("…") CSS. */
+  const URL_OK = /^https:\/\/[A-Za-z0-9._~:/?#@!$&*+,;=%\[\]-]{4,480}$/;
 
   const defaultTheme = () => (Date.now() < XMAS_END ? 'noel' : 'classic');
   function defaults() {
     const a = defaultTheme();
-    return { ambiance: a, effects: { ...THEMES[a].fx }, snowIntensity: 100, bg: { ...BG_DEFAULT } };
+    return { ambiance: a, effects: { ...THEMES[a].fx, forceMotion: true }, snowIntensity: 100, bg: { ...BG_DEFAULT } };
   }
   function norm(raw) {
     const d = defaults(); if (!raw || typeof raw !== 'object') return d;
     const a = THEMES[raw.ambiance] ? raw.ambiance : d.ambiance;
     const fx = {}; for (const [k] of FX_LABELS) fx[k] = raw.effects && typeof raw.effects[k] === 'boolean' ? raw.effects[k] : THEMES[a].fx[k];
+    fx.forceMotion = raw.effects && typeof raw.effects.forceMotion === 'boolean' ? raw.effects.forceMotion : true;
     const b = raw.bg && typeof raw.bg === 'object' ? raw.bg : {};
-    const url = typeof b.url === 'string' && URL_OK.test(b.url) && b.url.length < 2000 ? b.url : '';
-    const path = url && typeof b.path === 'string' && PATH_OK.test(b.path) ? b.path : '';
+    const url = typeof b.url === 'string' && URL_OK.test(b.url) ? b.url : '';
     return {
       ambiance: a, effects: fx, snowIntensity: clamp(raw.snowIntensity, 30, 150, 100),
-      bg: { url, path, opacity: clamp(b.opacity, 0, 100, 100), blur: clamp(b.blur, 0, 20, 0), dim: clamp(b.dim, 0, 90, 25), posX: clamp(b.posX, 0, 100, 50), posY: clamp(b.posY, 0, 100, 50) },
+      bg: { url, opacity: clamp(b.opacity, 0, 100, 100), blur: clamp(b.blur, 0, 20, 0), dim: clamp(b.dim, 0, 90, 25), posX: clamp(b.posX, 0, 100, 50), posY: clamp(b.posY, 0, 100, 50) },
     };
   }
   const sig = (c) => JSON.stringify(c);
@@ -14235,7 +14228,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
   function createSnow(canvas, opt) {
     opt = Object.assign({ dprMax: 1.5, density: 1, tint: '#fff', wind: 0.4, size: null, perArea: 14000, min: 40, max: 220 }, opt || {});
     const ctx = canvas.getContext('2d'); if (!ctx) return null;
-    let W = 0, H = 0, dpr = 1, flakes = [], raf = 0, last = 0, running = false, quality = 1, ema = 16.7, slow = 0, spawn = 0, sprites = null, T0 = performance.now();
+    let W = 0, H = 0, dpr = 1, flakes = [], raf = 0, last = 0, running = false, quality = 1, ema = 16.7, slow = 0, fast = 0, spawn = 0, sprites = null, T0 = performance.now();
     const rnd = (a, b) => a + Math.random() * (b - a);
     const frac = (x) => x - Math.floor(x);
 
@@ -14263,9 +14256,12 @@ document.addEventListener('DOMContentLoaded',applyTheme);
         a: [rnd(0.45, 0.72), rnd(0.6, 0.9), rnd(0.3, 0.6)][z], k: [0.9, 1, 1][z] * rnd(0.85, 1.15), depth,
       };
     }
+    const tier = () => { const c = navigator.hardwareConcurrency || 4, m = navigator.deviceMemory || 4; return (c <= 2 || m <= 2) ? 0.6 : (c >= 8 && m >= 8) ? 1.15 : 1; };
     const target = () => {
-      const base = Math.round((W * H) / opt.perArea * opt.density * (coarse() ? 0.7 : 1));
-      return Math.max(opt.min, Math.min(opt.max, base));
+      if (opt.size) return Math.max(opt.min, Math.min(opt.max, Math.round((W * H) / opt.perArea * opt.density)));
+      // écran principal : plafonds distincts mobile / PC, réduits sur machines modestes
+      const mobile = coarse() || W < 768, per = mobile ? 12000 : 16000, lo = mobile ? 28 : 50, hi = mobile ? 75 : 170;
+      return Math.max(lo, Math.min(hi, Math.round((W * H) / per * opt.density * tier())));
     };
     function fit(force) {
       const w = opt.size ? opt.size().w : (document.documentElement.clientWidth || window.innerWidth);
@@ -14285,7 +14281,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
       const dtMs = now - last; if (dtMs < 15) return; last = now;
       const dt = Math.min(dtMs, 50) / 1000;
       ema = ema * 0.94 + dtMs * 0.06;
-      if (ema > 26) { if (++slow > 90) { quality = Math.max(0.4, quality * 0.8); slow = 0; ema = 16.7; } } else slow = 0;
+      if (ema > 26) { fast = 0; if (++slow > 90) { quality = Math.max(0.4, quality * 0.8); slow = 0; ema = 16.7; } } else { slow = 0; if (ema < 19 && quality < 1 && ++fast > 420) { quality = Math.min(1, quality + 0.1); fast = 0; } }
       const t = (now - T0) / 1000;
       const wind = opt.wind * (Math.sin(t / 7) * 0.55 + Math.sin(t / 2.3) * 0.2 + 0.25) * 30;
       const n = Math.round(flakes.length * quality);
@@ -14309,6 +14305,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
       stop() { if (!running) return; running = false; canvas.classList.remove('on'); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); setTimeout(() => { if (!running) { cancelAnimationFrame(raf); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); } }, 750); },
       set(o) { const tintChanged = o.tint && o.tint !== opt.tint; Object.assign(opt, o); if (running) { if (tintChanged) { flakes.length = 0; fit(true); } else { const n = target(); if (flakes.length > n) flakes.length = n; else for (let i = flakes.length; i < n; i++) flakes.push(make(i, n, true)); } } },
       get running() { return running; },
+      get count() { return Math.round(flakes.length * quality); },
     };
     return api;
   }
@@ -14316,7 +14313,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
   /* =====================================================================
      ÉTAT, CALQUES ET APPLICATION
      ===================================================================== */
-  let saved = null, draft = null, pendingBlob = null, pendingUrl = '', previewing = false, snowMain = null, snowPrev = null, ready = false;
+  let saved = null, draft = null, previewing = false, snowMain = null, snowPrev = null, ready = false;
   const body = () => document.body;
 
   function ensureLayers() {
@@ -14339,16 +14336,33 @@ document.addEventListener('DOMContentLoaded',applyTheme);
     const img = el.querySelector('.ab-img'); if (!img) return;
     if (!on || !url) { el.classList.remove('on'); return; }
     if (el.dataset.u === url) { el.classList.add('on'); return; }
-    const done = () => { if (el.dataset.want !== url) return; el.dataset.u = url; img.style.backgroundImage = `url("${url}")`; el.classList.add('on'); };
     el.dataset.want = url;
-    if (/^blob:/.test(url)) return void done();
-    const pre = new Image(); pre.onload = done; pre.src = url;
+    const pre = new Image(); pre.onload = () => { if (el.dataset.want !== url) return; el.dataset.u = url; img.style.backgroundImage = 'url("' + url + '")'; el.classList.add('on'); }; pre.src = url;
   }
-  function shownBgUrl(c) { return pendingUrl || c.bg.url; }
+  function shownBgUrl(c) { return c.bg.url; }
+
+  /* Les règles @media (prefers-reduced-motion: reduce) du site coupent les animations sur tout appareil dont le système
+     le demande (cas fréquent sous Windows : « Afficher les animations » désactivé). Si le OWNER force les effets,
+     ces blocs sont neutralisés ; sinon ils reprennent leur effet normal. */
+  let reduceRules = null, lastForce = null;
+  function collectReduce() {
+    const out = [];
+    const walk = (list) => { for (const r of list) { if (r.type === 4 && /prefers-reduced-motion\s*:\s*reduce/.test(r.media.mediaText)) out.push({ r, t: r.media.mediaText }); else if (r.cssRules && r.type !== 7) walk(r.cssRules); } };
+    for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (e) { continue; } if (rules) walk(rules); }
+    return out;
+  }
+  function applyForceMotion(force) {
+    forceMotion = !!force;
+    if (lastForce === forceMotion && reduceRules) return;
+    lastForce = forceMotion;
+    if (!reduceRules) reduceRules = collectReduce();
+    for (const x of reduceRules) { try { x.r.media.mediaText = forceMotion ? 'not all' : x.t; } catch (e) { /* ignoré */ } }
+  }
 
   function applyConfig(c) {
     ensureLayers(); const b = body(); if (!b) return;
     const T = THEMES[c.ambiance], fx = c.effects;
+    applyForceMotion(fx.forceMotion);
     b.dataset.ambiance = c.ambiance;
     for (const [k] of FX_LABELS) b.dataset['fx' + k.charAt(0).toUpperCase() + k.slice(1)] = fx[k] ? '1' : '0';
     b.classList.toggle('ab-motion-off', !fx.motion);
@@ -14391,7 +14405,8 @@ document.addEventListener('DOMContentLoaded',applyTheme);
      MOUVEMENT PC : cascade des sections/cartes et reflet suivant le curseur
      (téléphone : aucune de ces règles n'est active — voir la requête média du CSS)
      ===================================================================== */
-  const desktopFx = () => window.matchMedia && matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)').matches && !reduced();
+  const desktopFx = () => window.matchMedia && matchMedia('(min-width:768px)').matches && !reduced();
+  const hoverFx = () => desktopFx() && matchMedia('(hover:hover)').matches;
   const CARD_SEL = '.glass-panel,.effectif-player-card,.shop-product-card,.partner-card-tile,.news-card-animated';
   const SKIP_SEL = '.admin-tab,#page-admin,[id^="admin-"],.xm-modal,#aerix-assistant,#player-modal,[class*="modal"]';
   let pageStamp = 0;
@@ -14433,7 +14448,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
     // reflet qui suit le curseur (cartes de taille raisonnable uniquement)
     let cur = null, raf = 0, px = 0, py = 0;
     document.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || !desktopFx()) return;
+      if (e.pointerType !== 'mouse' || !hoverFx()) return;
       const card = e.target.closest ? e.target.closest('.glass-panel') : null;
       if (card !== cur) { cur = card; if (card && !card.classList.contains('ab-spot') && card.offsetWidth < 760 && card.offsetHeight < 640 && !card.closest(SKIP_SEL)) card.classList.add('ab-spot'); }
       if (!cur || !cur.classList.contains('ab-spot')) return;
@@ -14443,82 +14458,9 @@ document.addEventListener('DOMContentLoaded',applyTheme);
   }
 
   /* =====================================================================
-     STOCKAGE : traitement local de l'image + envoi Firebase Storage
-     ===================================================================== */
-  function loadBitmap(file) {
-    return new Promise((res, rej) => {
-      const u = URL.createObjectURL(file), im = new Image();
-      im.onload = () => { URL.revokeObjectURL(u); res(im); };
-      im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('decode')); };
-      im.src = u;
-    });
-  }
-  async function processImage(file) {
-    const im = await loadBitmap(file);
-    const k = Math.min(1, MAX_EDGE / Math.max(im.naturalWidth, im.naturalHeight));
-    const w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h);
-    const toBlob = (type, q) => new Promise((r) => c.toBlob(r, type, q));
-    let type = 'image/webp', blob = await toBlob(type, 0.84);
-    if (!blob || blob.type !== 'image/webp') { type = 'image/jpeg'; blob = await toBlob(type, 0.86); }
-    for (let q = 0.74; blob && blob.size > MAX_OUT && q > 0.4; q -= 0.1) blob = await toBlob(type, q);
-    if (!blob || blob.size > MAX_OUT) throw new Error('size');
-    return { blob, type, w, h };
-  }
-  function bucketCandidates() {
-    if (STORAGE_BUCKET) return [STORAGE_BUCKET];
-    let cached = ''; try { cached = localStorage.getItem(BUCKET_KEY) || ''; } catch (e) { /* ignore */ }
-    let pid = 'aerix-4172f'; try { pid = firebase.app().options.projectId || pid; } catch (e) { /* ignore */ }
-    let conf = ''; try { conf = firebase.app().options.storageBucket || ''; } catch (e) { /* ignore */ }
-    return [...new Set([conf, cached, pid + '.appspot.com', pid + '.firebasestorage.app'].filter(Boolean))];
-  }
-  function storageFor(bucket) { return firebase.app().storage('gs://' + bucket); }
-  async function uploadBlob(blob, ext, onProgress) {
-    if (typeof firebase === 'undefined' || typeof firebase.storage !== 'function') throw Object.assign(new Error('Firebase Storage n’est pas chargé.'), { code: 'sdk' });
-    const name = `bg-${Date.now()}.${ext}`, path = 'siteAppearance/' + name;
-    let lastErr = null;
-    for (const bucket of bucketCandidates()) {
-      try {
-        const ref = storageFor(bucket).ref(path);
-        const task = ref.put(blob, { contentType: blob.type, cacheControl: 'public,max-age=31536000,immutable' });
-        await new Promise((res, rej) => task.on('state_changed', (s) => onProgress && onProgress(s.bytesTransferred / s.totalBytes), rej, res));
-        const url = await ref.getDownloadURL();
-        try { localStorage.setItem(BUCKET_KEY, bucket); } catch (e) { /* ignore */ }
-        return { url, path, bucket };
-      } catch (e) {
-        lastErr = e; const c = String(e && e.code || '');
-        if (!/bucket-not-found|object-not-found|unknown|retry-limit|invalid-argument|project-not-found/.test(c) && !/404/.test(String(e && e.message))) break;
-      }
-    }
-    throw lastErr || new Error('upload');
-  }
-  async function deleteStored(path) {
-    if (!path || !PATH_OK.test(path)) return;
-    try { await ensureStorageSdk(); } catch (e) { return; }
-    for (const bucket of bucketCandidates()) { try { await storageFor(bucket).ref(path).delete(); return; } catch (e) { /* essai suivant ; suppression au mieux */ } }
-  }
-  let sdkPromise = null;
-  function ensureStorageSdk() {
-    if (typeof firebase !== 'undefined' && typeof firebase.storage === 'function') return Promise.resolve();
-    if (sdkPromise) return sdkPromise;
-    sdkPromise = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://www.gstatic.com/firebasejs/10.8.1/firebase-storage-compat.js'; s.onload = res; s.onerror = () => { sdkPromise = null; rej(new Error('sdk')); }; document.head.appendChild(s); });
-    return sdkPromise;
-  }
-  const storageMsg = (e) => {
-    const c = String(e && e.code || '');
-    if (c === 'storage/unauthorized' || c === 'storage/unauthenticated') return 'Envoi refusé par les règles Firebase Storage : publie storage.rules et vérifie que ton compte est bien OWNER.';
-    if (c === 'storage/bucket-not-found' || c === 'storage/project-not-found') return 'Firebase Storage n’est pas activé sur ce projet (ou le seau est introuvable).';
-    if (c === 'storage/quota-exceeded') return 'Quota Firebase Storage dépassé.';
-    if (c === 'storage/retry-limit-exceeded' || c === 'storage/canceled') return 'Envoi interrompu : vérifie la connexion et réessaie.';
-    if (c === 'sdk') return 'Impossible de charger Firebase Storage. Vérifie la connexion.';
-    return 'Échec de l’envoi de l’image. Réessaie dans un instant.';
-  };
-
-  /* =====================================================================
      ADMIN — « Apparence du site » (OWNER)
      ===================================================================== */
-  const isDirty = () => !!draft && (sig(draft) !== sig(saved || norm(null)) || !!pendingBlob);
+  const isDirty = () => !!draft && sig(draft) !== sig(saved || norm(null));
   let root = null, built = false, busy = false;
 
   function buildAdmin() {
@@ -14544,22 +14486,28 @@ document.addEventListener('DOMContentLoaded',applyTheme);
     </div>
     <div class="space-y-4 border-t border-white/10 pt-6">
       <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Fond du site</p>
-      <div class="flex flex-wrap gap-2 items-center">
-        <input id="ab-file" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">
-        <button type="button" class="ab-btn is-go" id="ab-pick">Importer une image</button>
+      <div class="space-y-2">
+        <label for="ab-url" class="block text-xs font-bold text-gray-300">Adresse (URL https) de l’image</label>
+        <div class="flex flex-wrap gap-2">
+          <input id="ab-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" maxlength="480" placeholder="https://aerix-esport.com/mon-fond.webp" class="flex-1 min-w-[220px] bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm" style="user-select:text">
+          <button type="button" class="ab-btn is-go" id="ab-url-go">Tester et utiliser</button>
+        </div>
+        <span id="ab-bg-info" class="block text-xs text-gray-500"></span>
+      </div>
+      <div class="flex flex-wrap gap-2">
         <button type="button" class="ab-btn" id="ab-remove">Supprimer le fond</button>
         <button type="button" class="ab-btn is-danger" id="ab-restore">Restaurer le fond original</button>
-        <span id="ab-bg-info" class="text-xs text-gray-500"></span>
       </div>
       <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4" id="ab-ranges"></div>
-      <p class="text-[11px] text-gray-500">PNG, JPG ou WebP · redimensionné à 2560 px max et compressé avant envoi · stocké dans Firebase Storage (pas dans Firestore).</p>
+      <p class="text-[11px] text-gray-500 leading-relaxed">Aucun envoi de fichier : l’image reste sur son hébergeur et seule son adresse est enregistrée (Firestore, forfait gratuit). Le plus fiable : place l’image (WebP ou JPG, 1920×1080, moins de 500 Ko) dans le dépôt du site et utilise <code>https://aerix-esport.com/nom-du-fichier.webp</code>. Évite les liens temporaires (Discord, Google Drive) qui finissent par expirer.</p>
     </div>
-    <div id="ab-progress" style="display:none"><div class="ab-bar"><i id="ab-bar-i"></i></div><p class="text-[11px] text-gray-400 mt-1" id="ab-prog-t">Envoi…</p></div>
+    <div class="space-y-2 border-t border-white/10 pt-5"><p class="text-xs font-bold uppercase tracking-widest text-gray-400">Accessibilité</p>
+      <label class="ab-switch"><span><span class="t">Forcer les effets malgré la réduction des animations</span><span class="d">Certains PC (Windows « Afficher les animations » désactivé, machines virtuelles…) demandent au navigateur de couper les animations : les effets disparaissent alors sur ordinateur. Activé, le site les affiche quand même. Désactive pour respecter ce réglage.</span></span><input type="checkbox" data-fx="forceMotion"><i></i></label></div>
     <div class="flex flex-wrap gap-2 border-t border-white/10 pt-5">
       <button type="button" class="ab-btn is-go" id="ab-apply">Appliquer et publier</button>
       <button type="button" class="ab-btn" id="ab-cancel">Annuler les modifications</button>
     </div>
-    <p class="text-[11px] text-gray-500">Écriture réservée au OWNER par les règles Firestore et Storage (fichiers <code>firestore.rules</code> / <code>storage.rules</code> fournis). La neige est désactivée automatiquement chez les visiteurs qui demandent une réduction des animations.</p>`;
+    <p class="text-[11px] text-gray-500">Écriture réservée au OWNER par les règles Firestore (fichier <code>firestore.rules</code> fourni).</p>`;
     const rng = [['opacity', 'Opacité', 0, 100, 1, '%'], ['blur', 'Flou', 0, 20, 1, ' px'], ['dim', 'Assombrissement', 0, 90, 1, '%'], ['posX', 'Position horizontale', 0, 100, 1, '%'], ['posY', 'Position verticale', 0, 100, 1, '%']];
     $('ab-ranges').innerHTML = rng.map(([k, l, a, b, s, u]) => `<div class="ab-range"><label for="ab-r-${k}">${l}</label><output id="ab-o-${k}"></output><input id="ab-r-${k}" data-k="${k}" data-u="${u}" type="range" min="${a}" max="${b}" step="${s}"></div>`).join('');
     $('ab-fx').innerHTML = FX_LABELS.map(([k, l, d]) => `<label class="ab-switch"><span><span class="t">${l}</span><span class="d">${d}</span></span><input type="checkbox" data-fx="${k}"><i></i></label>`).join('');
@@ -14567,7 +14515,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
 
     root.addEventListener('click', (e) => {
       const th = e.target.closest('[data-theme]'); if (th) return void pickTheme(th.dataset.theme);
-      if (e.target.closest('#ab-pick')) return void $('ab-file').click();
+      if (e.target.closest('#ab-url-go')) return void useUrl();
       if (e.target.closest('#ab-remove')) return void removeBg();
       if (e.target.closest('#ab-restore')) return void restoreOriginal();
       if (e.target.closest('#ab-apply')) return void publish();
@@ -14578,99 +14526,93 @@ document.addEventListener('DOMContentLoaded',applyTheme);
       if (t.dataset.k) { ensureDraft(); draft.bg[t.dataset.k] = clamp(t.value, +t.min, +t.max, 0); changed(); }
       else if (t.id === 'ab-snowi') { ensureDraft(); draft.snowIntensity = clamp(t.value, 30, 150, 100); changed(); }
     });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'ab-url') { e.preventDefault(); useUrl(); } });
     root.addEventListener('change', (e) => {
       const t = e.target; if (!(t instanceof HTMLInputElement)) return;
       if (t.dataset.fx) { ensureDraft(); draft.effects[t.dataset.fx] = t.checked; changed(); }
       else if (t.id === 'ab-live') { previewing = t.checked; applyConfig(effective()); }
-      else if (t.id === 'ab-file') { const f = t.files && t.files[0]; t.value = ''; if (f) onFile(f); }
     });
   }
   function ensureDraft() { if (!draft) draft = JSON.parse(sig(saved || norm(null))); }
   function changed() { renderAdmin(true); if (previewing) applyConfig(effective()); }
   function pickTheme(k) {
     if (!THEMES[k]) return; ensureDraft();
-    draft.ambiance = k; draft.effects = { ...THEMES[k].fx };
-    if (k === 'custom' && !(draft.bg.url || pendingUrl)) draft.effects.customBg = false;
+    draft.ambiance = k; draft.effects = { ...THEMES[k].fx, forceMotion: draft.effects.forceMotion };
+    if (k === 'custom' && !draft.bg.url) draft.effects.customBg = false;
     // « changement immédiat de thème » : le choix s'applique tout de suite sur l'écran du OWNER (non publié)
     previewing = true; const live = $('ab-live'); if (live) live.checked = true;
     applyConfig(effective()); renderAdmin(true);
   }
-  async function onFile(file) {
-    if (!owner()) return toast('Seul le Owner peut modifier le fond du site.', 'error');
-    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return toast('Format non pris en charge : utilise PNG, JPG ou WebP.', 'error');
-    if (file.size > MAX_RAW) return toast('Image trop lourde (25 Mo maximum).', 'error');
-    busy = true; setInfo('Traitement de l’image…');
-    try {
-      const r = await processImage(file);
-      if (pendingUrl) URL.revokeObjectURL(pendingUrl);
-      pendingBlob = r.blob; pendingUrl = URL.createObjectURL(r.blob);
-      ensureDraft(); draft.effects.customBg = true;
-      previewing = true; const live = $('ab-live'); if (live) live.checked = true;
-      applyConfig(effective()); renderAdmin(true); setInfo(`Prête : ${r.w}×${r.h}px · ${(r.blob.size / 1048576).toFixed(2)} Mo`);
-    } catch (e) { toast(e && e.message === 'size' ? 'Impossible de compresser cette image sous 2 Mo : choisis-en une plus simple.' : 'Image illisible. Essaie un autre fichier.', 'error'); setInfo(''); }
-    busy = false;
+  /* Valide l'adresse, vérifie que l'image se charge réellement, puis l'utilise en aperçu (publication ensuite). */
+  function testImage(url) {
+    return new Promise((res, rej) => {
+      const im = new Image(); let done = false;
+      const end = (ok, v) => { if (done) return; done = true; clearTimeout(t); ok ? res(v) : rej(v); };
+      const t = setTimeout(() => end(false, new Error('timeout')), 15000);
+      im.onload = () => end(true, { w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => end(false, new Error('load'));
+      im.referrerPolicy = 'no-referrer'; im.src = url;
+    });
   }
-  function discardPending() { if (pendingUrl) URL.revokeObjectURL(pendingUrl); pendingBlob = null; pendingUrl = ''; }
+  async function useUrl() {
+    if (!owner()) return toast('Seul le Owner peut modifier le fond du site.', 'error');
+    const inp = $('ab-url'); const url = (inp && inp.value || '').trim();
+    if (!url) return toast('Colle d’abord l’adresse (https://…) de ton image.', 'error');
+    if (!URL_OK.test(url)) return toast('Adresse invalide : elle doit commencer par https:// et ne contenir ni espace, ni guillemet, ni parenthèse.', 'error');
+    busy = true; setInfo('Test de l’image…'); renderAdmin(true);
+    try {
+      const r = await testImage(url);
+      ensureDraft(); draft.bg.url = url; draft.effects.customBg = true;
+      previewing = true; const live = $('ab-live'); if (live) live.checked = true;
+      applyConfig(effective()); setInfo(`Image chargée : ${r.w}×${r.h}px` + (r.w < 1280 ? ' — résolution faible, le fond risque d’être flou.' : '') + ' Vérifie l’aperçu puis publie.');
+    } catch (e) { setInfo(''); toast(e && e.message === 'timeout' ? 'L’image met trop de temps à répondre.' : 'Impossible de charger cette image : adresse incorrecte, lien expiré ou hébergeur qui bloque l’affichage externe.', 'error'); }
+    busy = false; renderAdmin(true);
+  }
   function removeBg() {
-    ensureDraft(); discardPending(); draft.bg.url = ''; draft.bg.path = ''; draft.effects.customBg = false;
+    ensureDraft(); draft.bg.url = ''; draft.effects.customBg = false; const u = $('ab-url'); if (u) u.value = '';
     previewing = true; applyConfig(effective()); renderAdmin(true); setInfo('Fond supprimé (non publié).');
   }
   function restoreOriginal() {
     if (!confirm('Restaurer le fond original AERIX ? L’image personnalisée sera supprimée et ses réglages remis à zéro (une fois publié).')) return;
-    ensureDraft(); discardPending(); draft.bg = { ...BG_DEFAULT }; draft.effects.customBg = false;
+    ensureDraft(); draft.bg = { ...BG_DEFAULT }; draft.effects.customBg = false; const u = $('ab-url'); if (u) u.value = '';
     previewing = true; applyConfig(effective()); renderAdmin(true); setInfo('Fond original rétabli (non publié).');
   }
   function revert() {
-    discardPending(); draft = null; previewing = false; const live = $('ab-live'); if (live) live.checked = false;
+    draft = null; previewing = false; const live = $('ab-live'); if (live) live.checked = false;
     applyConfig(effective()); renderAdmin(true); setInfo('');
   }
   function setInfo(t) { const e = $('ab-bg-info'); if (e) e.textContent = t || ''; }
-  function setProgress(p, txt) {
-    const box = $('ab-progress'); if (!box) return;
-    box.style.display = p === null ? 'none' : ''; if (p === null) return;
-    $('ab-bar-i').style.width = Math.round(p * 100) + '%'; if (txt) $('ab-prog-t').textContent = txt;
-  }
   async function publish() {
     if (busy) return;
     if (!owner()) return toast('Seul le Owner peut publier l’apparence du site.', 'error');
     ensureDraft(); busy = true; renderAdmin(true);
-    const before = saved ? saved.bg : null; let uploaded = null;
     try {
       const out = JSON.parse(sig(draft));
-      if (pendingBlob) {
-        setProgress(0, 'Envoi de l’image…'); await ensureStorageSdk();
-        uploaded = await uploadBlob(pendingBlob, pendingBlob.type === 'image/webp' ? 'webp' : 'jpg', (p) => setProgress(p, 'Envoi de l’image… ' + Math.round(p * 100) + ' %'));
-        out.bg.url = uploaded.url; out.bg.path = uploaded.path;
-      }
-      if (!out.bg.url) { out.bg.path = ''; out.effects.customBg = false; }
-      setProgress(1, 'Enregistrement…');
+      if (!out.bg.url) out.effects.customBg = false;
       const payload = norm(out);
       await db.collection(DOC_PATH[0]).doc(DOC_PATH[1]).set({ ...payload, version: 1, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: (auth.currentUser && auth.currentUser.uid) || '' });
-      // nettoyage de l'ancienne image devenue inutile
-      if (before && before.path && before.path !== payload.bg.path) deleteStored(before.path);
-      discardPending(); draft = null; previewing = false; saved = payload; persistCache(saved);
+      draft = null; previewing = false; saved = payload; persistCache(saved);
       const live = $('ab-live'); if (live) live.checked = false;
       applyConfig(effective()); toast('Apparence publiée sur tous les appareils.');
     } catch (e) {
       console.error('appearance publish', e);
-      if (uploaded) deleteStored(uploaded.path);
-      toast(e && e.code === 'permission-denied' ? 'Refusé par les règles Firestore (permission-denied) : règles non publiées ou compte non Owner.' : storageMsg(e), 'error');
+      toast(e && e.code === 'permission-denied' ? 'Refusé par les règles Firestore (permission-denied) : règles non publiées ou compte non Owner.' : 'Échec de l’enregistrement. Réessaie dans un instant.', 'error');
     }
-    setProgress(null); busy = false; renderAdmin(true);
+    busy = false; renderAdmin(true);
   }
 
   function renderAdmin(fromUser) {
     if (!built) return;
     const c = (draft || saved || norm(null)), live = saved || norm(null);
     document.querySelectorAll('#ab-themes .ab-theme').forEach((b) => { const on = b.dataset.theme === c.ambiance; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', String(on)); b.classList.toggle('is-saved', b.dataset.theme === live.ambiance); });
-    document.querySelectorAll('#ab-fx [data-fx]').forEach((i) => { i.checked = !!c.effects[i.dataset.fx]; });
+    document.querySelectorAll('[data-fx]').forEach((i) => { i.checked = !!c.effects[i.dataset.fx]; });
     document.querySelectorAll('#ab-ranges [data-k]').forEach((i) => { const k = i.dataset.k; if (document.activeElement !== i) i.value = c.bg[k]; $('ab-o-' + k).textContent = c.bg[k] + i.dataset.u; });
     const si = $('ab-snowi'); if (si) { if (document.activeElement !== si) si.value = c.snowIntensity; $('ab-snowi-o').textContent = c.snowIntensity + ' %'; si.disabled = !c.effects.snow; }
-    const hasImg = !!(pendingUrl || c.bg.url);
+    const hasImg = !!c.bg.url;
+    const ui = $('ab-url'); if (ui && document.activeElement !== ui && ui.value !== c.bg.url && !busy) ui.value = c.bg.url;
     ['ab-remove'].forEach((id) => { const e = $(id); if (e) e.disabled = !hasImg || busy; });
     const rs = $('ab-restore'); if (rs) rs.disabled = busy || (!hasImg && sig(c.bg) === sig(BG_DEFAULT));
     document.querySelectorAll('#ab-ranges input').forEach((i) => { i.disabled = !hasImg; });
-    const pk = $('ab-pick'); if (pk) { pk.textContent = hasImg ? 'Remplacer l’image' : 'Importer une image'; pk.disabled = busy; }
+    const ug = $('ab-url-go'); if (ug) { ug.textContent = hasImg ? 'Remplacer par cette URL' : 'Tester et utiliser'; ug.disabled = busy; }
     const dirty = isDirty(), d = $('ab-dirty');
     if (d) { d.textContent = dirty ? 'Modifications non publiées' : 'À jour'; d.classList.toggle('is-clean', !dirty); }
     const ap = $('ab-apply'), ca = $('ab-cancel'); if (ap) ap.disabled = !dirty || busy; if (ca) ca.disabled = !dirty || busy;
@@ -14678,7 +14620,7 @@ document.addEventListener('DOMContentLoaded',applyTheme);
   }
   function renderPreview(c) {
     const box = $('ab-prev'); if (!box) return;
-    const T = THEMES[c.ambiance], fx = c.effects, url = pendingUrl || c.bg.url;
+    const T = THEMES[c.ambiance], fx = c.effects, url = c.bg.url;
     const layer = $('ab-prev-bg'); setBgVars(layer, c.bg);
     const img = layer.querySelector('.ab-img'); const want = fx.customBg && url ? url : '';
     if (img.dataset.u !== want) { img.dataset.u = want; img.style.backgroundImage = want ? `url("${want}")` : ''; }
