@@ -1759,6 +1759,14 @@ body.theme-light {
     visibility: visible !important;
 }
 
+/* La piste reste immobile tant que les logos n'ont pas leurs dimensions finales. */
+.partners-marquee-wrap:not(.is-ready) .partners-marquee-track {
+    animation-play-state: paused !important;
+}
+.partners-marquee-wrap.is-ready .partners-marquee-track {
+    animation-play-state: running !important;
+}
+
 .site-main {
     padding-top: 0 !important;
 }
@@ -7340,6 +7348,9 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
                 return cached && typeof cached === 'object' ? { ...DEFAULT_SITE_SETTINGS, ...cached } : { ...DEFAULT_SITE_SETTINGS };
             } catch (_) { return { ...DEFAULT_SITE_SETTINGS }; }
         })();
+        // Le cache peut contenir l'ancienne couverture du hero. On attend la réponse
+        // Firestore avant de l'afficher afin d'éviter le flash de l'image obsolète.
+        let siteSettingsServerResolved = false;
         let siteHeroImageDraft = null;
         const SITE_SECTION_IDS = ['histoire','effectifs','palmares','competition','tournoi','performance','partenaires','boutique','annonces','media','coaching'];
         function applyHeroSize() {
@@ -7411,7 +7422,7 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
                 document.querySelectorAll(`[onclick*="navigate('${id}')"]`).forEach(el => el.classList.toggle('hidden', hidden.has(id)));
                 if (id === 'coaching') document.querySelectorAll(`[onclick*="openCoachingModal()"]`).forEach(el => el.classList.toggle('hidden', hidden.has(id)));
             });
-            const heroImage = typeof currentSiteSettings.heroImage === 'string' ? currentSiteSettings.heroImage : '';
+            const heroImage = siteSettingsServerResolved && typeof currentSiteSettings.heroImage === 'string' ? currentSiteSettings.heroImage : '';
             const heroWrap = document.getElementById('aerix-hero-image-wrap');
             const heroImg = document.getElementById('aerix-hero-image');
             const heroTagline = document.getElementById('aerix-hero-tagline');
@@ -7890,9 +7901,15 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
             subscribeTournament();
             db.collection('siteConfig').doc('public').onSnapshot(snapshot => {
                 currentSiteSettings = snapshot.exists ? { ...DEFAULT_SITE_SETTINGS, ...snapshot.data() } : { ...DEFAULT_SITE_SETTINGS };
+                siteSettingsServerResolved = true;
                 try { localStorage.setItem('aerixSiteSettingsCache', JSON.stringify(currentSiteSettings)); } catch(e) {}
                 applySiteSettings();
-            }, error => { console.warn('siteConfig indisponible; réglages par défaut appliqués.', error); currentSiteSettings = { ...DEFAULT_SITE_SETTINGS }; applySiteSettings(); });
+            }, error => {
+                console.warn('siteConfig indisponible; réglages par défaut appliqués.', error);
+                siteSettingsServerResolved = true;
+                currentSiteSettings = { ...DEFAULT_SITE_SETTINGS };
+                applySiteSettings();
+            });
             db.collection("events").onSnapshot((snapshot) => { globalEvents = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })); savePublicCollectionCache("events", globalEvents); renderUpcomingEvents(); renderCompetitionPage(); renderPerformancePage(); }, () => { globalEvents = []; renderUpcomingEvents(); renderCompetitionPage(); renderPerformancePage(); });
             db.collection("shop").onSnapshot((snapshot) => { globalShop = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })); savePublicCollectionCache("shop", globalShop); scheduleRender(renderShop); scheduleAdminRender(); }, (e) => console.error('shop', e));
             db.collection("effectifs").onSnapshot((snapshot) => { globalEffectifs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })); savePublicCollectionCache("effectifs", globalEffectifs); scheduleRender(renderEffectifs); renderPerformancePage(); scheduleAdminRender(); }, (e) => console.error('effectifs', e));
@@ -9086,7 +9103,9 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
             
             filtered.forEach((a, index) => {
                 const descHtml = aerixRichHtml(a.desc, a.descFormat);
-                const imgHTML = a.image ? `<button type="button" class="announcement-image-button relative w-full md:w-1/3 shrink-0 h-48 md:h-auto border-r border-white/5 overflow-hidden cursor-zoom-in group/image" onclick="event.stopPropagation(); openAnnonceImages(decodeURIComponent('${encodeURIComponent(a.id || '')}'))" aria-label="Ouvrir l'image de l'annonce"><img loading="lazy" decoding="async" src="${escapeHtml(a.image)}" loading="lazy" alt="${escapeHtml(a.title || 'Image AERIX')}" class="news-img w-full h-full object-cover transition duration-500 group-hover/image:scale-105">${aerixItemImages(a).length > 1 ? `<span style="position:absolute;right:10px;bottom:10px;padding:.25rem .7rem;border-radius:999px;font-size:.7rem;font-weight:800;color:#fff;background:rgba(0,0,0,.65);backdrop-filter:blur(6px)">${aerixItemImages(a).length} photos</span>` : ''}</button>` : '';
+                const articleImages = aerixItemImages(a);
+                const coverImage = articleImages[0] || a.image || '';
+                const imgHTML = coverImage ? `<button type="button" class="announcement-image-button relative w-full md:w-1/3 shrink-0 h-48 md:h-auto border-r border-white/5 overflow-hidden cursor-zoom-in group/image" onclick="event.stopPropagation(); openAnnonceImages(decodeURIComponent('${encodeURIComponent(a.id || '')}'))" aria-label="Ouvrir l'image de l'annonce"><img loading="lazy" decoding="async" src="${escapeHtml(coverImage)}" alt="${escapeHtml(a.title || 'Image AERIX')}" class="news-img w-full h-full object-cover transition duration-500 group-hover/image:scale-105">${articleImages.length > 1 ? `<span style="position:absolute;right:10px;bottom:10px;padding:.25rem .7rem;border-radius:999px;font-size:.7rem;font-weight:800;color:#fff;background:rgba(0,0,0,.65);backdrop-filter:blur(6px)">${articleImages.length} photos</span>` : ''}</button>` : '';
                 __html += `
                     <div id="annonce-${escapeHtml(a.id || '')}" class="news-card-animated group cursor-pointer glass-panel rounded-3xl overflow-hidden reveal delay-${(index%3)*100} flex flex-col md:flex-row border-l-2 border-l-aerix-purple/50 hover:border-l-aerix-purple transition-colors">
                         ${imgHTML}
@@ -9150,13 +9169,14 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
             // Aucun texte de secours : on attend les vrais logos Firebase.
             // Cela évite d'afficher d'abord les noms puis les images au chargement.
             if (!partners.length) {
+                wrap.classList.remove('is-ready');
                 wrap.classList.add('hidden');
                 track.innerHTML = '';
                 return;
             }
             const itemHTML = p => {
                 const inner = p.image
-                    ? `<img loading="lazy" decoding="async" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name || 'Partenaire AERIX')}">`
+                    ? `<img loading="eager" decoding="async" fetchpriority="high" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name || 'Partenaire AERIX')}">`
                     : `<span>${escapeHtml(p.name || '')}</span>`;
                 return (p.url && safeUrl(p.url) !== '#')
                     ? `<a class="partners-marquee-item" href="${escapeHtml(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer">${inner}</a>`
@@ -9168,9 +9188,30 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
              * sans gros trous, tout en gardant une boucle parfaitement fluide.
              */
             const once = partners.map(itemHTML).join('');
+            const renderToken = (wrap.__aerixRenderToken || 0) + 1;
+            wrap.__aerixRenderToken = renderToken;
+            wrap.classList.remove('is-ready');
+            wrap.classList.add('hidden');
             track.innerHTML = once + once + once + once;
 
-            wrap.classList.remove('hidden');
+            // Décode les logos avant d'afficher le bandeau : aucune largeur provisoire,
+            // donc pas de saut de mise en page pendant la première seconde.
+            const images = Array.from(track.querySelectorAll('img'));
+            Promise.all(images.map(img => {
+                if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+                if (typeof img.decode === 'function') return img.decode().catch(() => undefined);
+                return new Promise(resolve => {
+                    img.addEventListener('load', resolve, { once: true });
+                    img.addEventListener('error', resolve, { once: true });
+                });
+            })).then(() => {
+                if (wrap.__aerixRenderToken !== renderToken) return;
+                wrap.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    if (wrap.__aerixRenderToken !== renderToken) return;
+                    wrap.classList.add('is-ready');
+                });
+            });
         }
 
         function renderPartners() {
