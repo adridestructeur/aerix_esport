@@ -76,6 +76,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+    <link rel="preload" as="image" href="transparent-blanc.png" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
@@ -5118,13 +5121,10 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
         <main id="page-home" class="page-view active px-6 max-w-7xl mx-auto mt-12">
             <div class="aerix-home-hero text-center min-h-[50vh] flex flex-col justify-center mb-20">
                 <div class="aerix-hero-eyebrow animate-fade-up" data-i18n="hero_eyebrow">STRUCTURE ESPORT FRANÇAISE · ROCKET LEAGUE &amp; SIM RACING</div>
-                <h1 class="aerix-hero-title aerix-home-slogan text-4xl sm:text-5xl md:text-7xl font-black text-white tracking-tighter mb-4 leading-[1.12] animate-fade-up flex flex-col justify-center items-center gap-y-1">
-                    <span class="aerix-home-slogan-line" data-i18n="hero_title_1">Une nouvelle</span>
-                    <span class="aerix-home-slogan-line aerix-title-accent" data-i18n="hero_title_4">ère approche</span>
-                </h1>
-                <div id="aerix-hero-tagline" class="text-lg sm:text-xl md:text-2xl font-semibold text-gray-300 mb-6 animate-fade-up delay-75" data-i18n="hero_tagline">L'avenir de la Compétition.</div>
-                <div id="aerix-hero-image-wrap" class="hidden w-full max-w-2xl mx-auto mb-7 animate-fade-up delay-75">
-                    <img id="aerix-hero-image" src="" alt="AERIX Esport" class="aerix-hero-custom-image">
+                <h1 class="sr-only aerix-hero-title">AERIX Esport</h1>
+                <div id="aerix-hero-tagline" class="aerix-hero-pending text-lg sm:text-xl md:text-2xl font-semibold text-gray-300 mb-6 animate-fade-up delay-75" data-i18n="hero_tagline">L'avenir de la Compétition.</div>
+                <div id="aerix-hero-image-wrap" class="aerix-hero-pending w-full max-w-2xl mx-auto mb-7 animate-fade-up delay-75">
+                    <img id="aerix-hero-image" src="transparent-blanc.png" alt="AERIX Esport" class="aerix-hero-custom-image" decoding="async" fetchpriority="high">
                 </div>
                 <p class="mt-2 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto font-light leading-relaxed mb-12 animate-fade-up delay-100" data-i18n="hero_desc">
                     Découvrez AERIX Esport, une structure française compétitive sur Rocket League et sim racing : équipes, résultats, tournois, endurance, iRacing et Le Mans Ultimate.
@@ -5297,43 +5297,48 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
 
         <!-- 7. HISTOIRE -->
         <main id="page-histoire" class="page-view px-6 max-w-5xl mx-auto">
-            <div class="text-center mb-20 animate-fade-up">
+            <div class="text-center mb-14 md:mb-20 animate-fade-up hist-head">
                 <h2 class="text-sm font-bold text-aerix-purple uppercase tracking-widest mb-2" data-i18n="history_subtitle">L'Héritage</h2>
                 <h3 class="text-4xl font-black text-white mb-6 inline-block" data-i18n="history_title">L'Histoire d'AERIX</h3>
                 <p class="text-gray-400 text-lg max-w-2xl mx-auto font-light" data-i18n="history_desc">Née d'une passion commune pour le sport automobile virtuel et l'esport, AERIX n'a cessé d'évoluer.</p>
             </div>
-            <div class="relative border-l border-white/10 ml-4 md:ml-1/2 space-y-24 py-10">
-                <div class="relative pl-8 md:pl-12 reveal">
-                    <div class="absolute w-4 h-4 bg-aerix-purple rounded-full -left-[8.5px] top-1.5 shadow-[0_0_15px_#8B5CF6]"></div>
-                    <div class="text-aerix-purple font-bold text-xl mb-2" data-i18n="history_date_1">Décembre 2025</div>
-                    <h4 class="text-2xl font-bold text-white mb-4" data-i18n="history_title_1">La Genèse sur les circuits</h4>
-                    <div class="glass-panel p-8 rounded-3xl"><p class="text-gray-400 text-sm leading-relaxed" data-i18n="history_text_1">Lancement officiel d'un championnat sur <strong class="text-white">Assetto Corsa Competizione (ACC)</strong>.</p></div>
-                </div>
-                <div class="relative pl-8 md:pl-12 reveal delay-100">
-                    <div class="absolute w-4 h-4 bg-aerix-purple rounded-full -left-[8.5px] top-1.5 shadow-[0_0_15px_#8B5CF6]"></div>
-                    <div class="text-aerix-purple font-bold text-xl mb-2" data-i18n="history_date_2">Février 2026</div>
-                    <h4 class="text-2xl font-bold text-white mb-4" data-i18n="history_title_2">L'ère de l'Endurance</h4>
-                    <div class="glass-panel p-8 rounded-3xl"><p class="text-gray-400 text-sm leading-relaxed" data-i18n="history_text_2">Débuts remarqués sur <strong class="text-white">Le Mans Ultimate</strong>. La stratégie devient le cœur de notre pôle Motorsport.</p></div>
-                </div>
-                <div class="relative pl-8 md:pl-12 reveal delay-200">
-                    <div class="absolute w-4 h-4 bg-aerix-purple rounded-full -left-[8.5px] top-1.5 shadow-[0_0_15px_#8B5CF6]"></div>
-                    <div class="text-aerix-purple font-bold text-xl mb-2" data-i18n="history_date_3">Mai 2026</div>
-                    <h4 class="text-2xl font-bold text-white mb-4" data-i18n="history_title_3">L'expansion Esport</h4>
-                    <div class="glass-panel p-8 rounded-3xl"><p class="text-gray-400 text-sm leading-relaxed" data-i18n="history_text_3">Entrée officielle sur <strong class="text-white">Rocket League</strong> avec des joueurs allant de Grand Champion 2 à SSL.</p></div>
-                </div>
-                <div class="relative pl-8 md:pl-12 reveal delay-300">
-                    <div class="absolute w-4 h-4 bg-aerix-purple rounded-full -left-[8.5px] top-1.5 shadow-[0_0_15px_#8B5CF6]"></div>
-                    <div class="text-aerix-purple font-bold text-xl mb-2" data-i18n="history_date_4">Juin 2026</div>
-                    <h4 class="text-2xl font-bold text-white mb-4" data-i18n="history_title_4">L'arrivée d'iRacing</h4>
-                    <div class="glass-panel p-8 rounded-3xl"><p class="text-gray-400 text-sm leading-relaxed" data-i18n="history_text_4">AERIX étend son pôle Motorsport avec l'arrivée d'<strong class="text-white">iRacing</strong>, renforçant sa présence sur la scène sim-racing.</p></div>
-                </div>
-                <div class="relative pl-8 md:pl-12 reveal delay-400">
-                    <div class="absolute w-4 h-4 bg-aerix-purple rounded-full -left-[8.5px] top-1.5 shadow-[0_0_15px_#8B5CF6]"></div>
-                    <div class="text-aerix-purple font-bold text-xl mb-2" data-i18n="history_date_5">Août 2026</div>
-                    <h4 class="text-2xl font-bold text-white mb-4" data-i18n="history_title_5">L'arrivée de RBR</h4>
-                    <div class="glass-panel p-8 rounded-3xl"><p class="text-gray-400 text-sm leading-relaxed" data-i18n="history_text_5">Nouvelle division sur <strong class="text-white">Richard Burns Rally</strong>, confirmant l'ambition d'AERIX sur le rallye virtuel.</p></div>
-                </div>
-            </div>
+            <ol class="hist-timeline" aria-label="Chronologie AERIX"><li class="hist-item reveal">
+  <span class="hist-node" aria-hidden="true"><b>01</b></span>
+  <article class="hist-card glass-panel">
+    <div class="hist-meta"><time class="hist-date" data-i18n="history_date_1">Décembre 2025</time><span class="hist-chip">Assetto Corsa Competizione</span></div>
+    <h4 class="hist-title" data-i18n="history_title_1">La Genèse sur les circuits</h4>
+    <p class="hist-text" data-i18n="history_text_1">Lancement officiel d'un championnat sur <strong class="text-white">Assetto Corsa Competizione (ACC)</strong>.</p>
+  </article>
+</li><li class="hist-item reveal delay-100">
+  <span class="hist-node" aria-hidden="true"><b>02</b></span>
+  <article class="hist-card glass-panel">
+    <div class="hist-meta"><time class="hist-date" data-i18n="history_date_2">Février 2026</time><span class="hist-chip">Le Mans Ultimate</span></div>
+    <h4 class="hist-title" data-i18n="history_title_2">L'ère de l'Endurance</h4>
+    <p class="hist-text" data-i18n="history_text_2">Débuts remarqués sur <strong class="text-white">Le Mans Ultimate</strong>. La stratégie devient le cœur de notre pôle Motorsport.</p>
+  </article>
+</li><li class="hist-item reveal delay-200">
+  <span class="hist-node" aria-hidden="true"><b>03</b></span>
+  <article class="hist-card glass-panel">
+    <div class="hist-meta"><time class="hist-date" data-i18n="history_date_3">Mai 2026</time><span class="hist-chip">Rocket League</span></div>
+    <h4 class="hist-title" data-i18n="history_title_3">L'expansion Esport</h4>
+    <p class="hist-text" data-i18n="history_text_3">Entrée officielle sur <strong class="text-white">Rocket League</strong> avec des joueurs allant de Grand Champion 2 à SSL.</p>
+  </article>
+</li><li class="hist-item reveal delay-300">
+  <span class="hist-node" aria-hidden="true"><b>04</b></span>
+  <article class="hist-card glass-panel">
+    <div class="hist-meta"><time class="hist-date" data-i18n="history_date_4">Juin 2026</time><span class="hist-chip">iRacing</span></div>
+    <h4 class="hist-title" data-i18n="history_title_4">L'arrivée d'iRacing</h4>
+    <p class="hist-text" data-i18n="history_text_4">AERIX étend son pôle Motorsport avec l'arrivée d'<strong class="text-white">iRacing</strong>, renforçant sa présence sur la scène sim-racing.</p>
+  </article>
+</li><li class="hist-item reveal delay-400">
+  <span class="hist-node" aria-hidden="true"><b>05</b></span>
+  <article class="hist-card glass-panel">
+    <div class="hist-meta"><time class="hist-date" data-i18n="history_date_5">Août 2026</time><span class="hist-chip">Richard Burns Rally</span></div>
+    <h4 class="hist-title" data-i18n="history_title_5">L'arrivée de RBR</h4>
+    <p class="hist-text" data-i18n="history_text_5">Nouvelle division sur <strong class="text-white">Richard Burns Rally</strong>, confirmant l'ambition d'AERIX sur le rallye virtuel.</p>
+  </article>
+</li></ol>
+<div class="hist-cta reveal"><p>Envie d’écrire la suite avec nous&nbsp;?</p><button type="button" onclick="openRecruitmentModal()" class="hist-cta-btn">Rejoindre AERIX</button></div>
         </main>
 
         <!-- 5. BOUTIQUE -->
@@ -5416,23 +5421,25 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
     </div>
 
     <!-- FOOTER LÉGAL -->
-    <footer class="py-8 border-t border-white/5 relative z-10 w-full mt-auto bg-[#030303]">
+    <footer class="aerix-footer py-8 border-t border-white/5 relative z-10 w-full mt-auto">
+        <!-- AUDIT LÉGAL (à valider par l'éditeur) : identité de l'éditeur/directeur de publication, coordonnées de contact, hébergeur complet, durées de conservation, mention Giveaway/Avent/Discord/Twitch dans la politique de confidentialité. Voir le rapport d'audit. -->
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
                 <p class="text-xs text-gray-600">© 2026 AERIX Esport. Tous droits réservés.</p>
-                <div class="flex space-x-6 text-xs text-gray-500">
-                    <button onclick="openLegal('mentions')" class="hover:text-white transition">Mentions légales</button>
-                    <button onclick="openLegal('confidentialite')" class="hover:text-white transition">Confidentialité</button>
-                    <button onclick="openLegal('cgu')" class="hover:text-white transition">CGU</button>
-                    <button onclick="openLegal('cookies')" class="hover:text-white transition">Politique cookies</button>
-                    <button onclick="openContactModal()" class="hover:text-white transition" data-i18n="contact_form">Contact</button>
-                    <button onclick="openCookieSettings()" class="hover:text-white transition">Gérer les cookies</button>
-                </div>
+                <nav class="aerix-footer-links" aria-label="Informations légales et contact">
+                    <button type="button" onclick="openLegal('mentions')">Mentions légales</button>
+                    <button type="button" onclick="openLegal('confidentialite')">Confidentialité</button>
+                    <button type="button" onclick="openLegal('cgu')">CGU</button>
+                    <button type="button" onclick="openLegal('cookies')">Politique cookies</button>
+                    <button type="button" onclick="openContactModal()" data-i18n="contact_form">Contact</button>
+                    <button type="button" onclick="openCookieSettings()">Gérer les cookies</button>
+                </nav>
             </div>
             <div class="flex items-center gap-4">
-                <a href="https://www.twitch.tv/aerix_esport" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-aerix-purple transition hover:-translate-y-1"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.64 5.93h1.61v4.81h-1.61V5.93m3.48 0h1.61v4.81h-1.61V5.93M4.43 0L1.61 2.82v16.11h5.65V24l3.23-3.23h4.84l8.06-8.06V0H4.43m17.74 11.29l-3.23 3.23h-4.84l-2.42 2.42v-2.42H6.45V1.61h15.72v9.68z"/></svg></a>
-                <a href="https://x.com/aerix_esport" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-aerix-purple transition hover:-translate-y-1"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                <a href="https://www.instagram.com/aerix_esport" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-aerix-purple transition hover:-translate-y-1"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                <a aria-label="Twitch" href="https://www.twitch.tv/aerix_esport" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-aerix-purple transition hover:-translate-y-1"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.64 5.93h1.61v4.81h-1.61V5.93m3.48 0h1.61v4.81h-1.61V5.93M4.43 0L1.61 2.82v16.11h5.65V24l3.23-3.23h4.84l8.06-8.06V0H4.43m17.74 11.29l-3.23 3.23h-4.84l-2.42 2.42v-2.42H6.45V1.61h15.72v9.68z"/></svg></a>
+                <a aria-label="X (Twitter)" href="https://x.com/aerix_esport" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-aerix-purple transition hover:-translate-y-1"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                <a aria-label="Instagram" href="https://www.instagram.com/aerix_esport" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-aerix-purple transition hover:-translate-y-1"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                <a aria-label="Discord" href="https://discord.gg/dJcHwYT4HY" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-aerix-purple transition hover:-translate-y-1"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
             </div>
         </div>
     </footer>
@@ -6594,21 +6601,34 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
     </div>
 
     <!-- MODAL : REJOINDRE AERIX -->
-    <div id="recruitment-modal" class="fixed inset-0 z-[210] hidden flex items-center justify-center p-4 bg-black/95 backdrop-blur-xl">
-        <div class="glass-panel w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[2rem] p-7 md:p-9 shadow-2xl">
-            <div class="flex items-center justify-between mb-7">
-                <div><div class="text-xs font-bold text-aerix-purple uppercase tracking-widest">AERIX Esport</div><h3 class="text-3xl font-black text-white mt-1">Rejoindre AERIX</h3><p class="text-xs text-gray-400 mt-2">Candidature pour rejoindre l’équipe AERIX.</p></div>
-                <button type="button" onclick="closeRecruitmentModal()" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white">✕</button>
+    <div id="recruitment-modal" class="rc-modal fixed inset-0 z-[210] hidden flex items-center justify-center p-4 bg-black/95 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="rc-title" onclick="if(event.target===this)closeRecruitmentModal()">
+        <div class="rc-card glass-panel w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[2rem] p-6 md:p-9 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 mb-6">
+                <div><div class="text-xs font-bold text-aerix-purple uppercase tracking-widest">AERIX Esport</div><h3 id="rc-title" class="text-2xl md:text-3xl font-black text-white mt-1">Rejoindre AERIX</h3><p class="text-xs text-gray-400 mt-2">Candidature pour rejoindre l’équipe AERIX.</p></div>
+                <button type="button" onclick="closeRecruitmentModal()" aria-label="Fermer" class="shrink-0 w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white">✕</button>
             </div>
+            <ol class="rc-steps" aria-label="Déroulement">
+                <li class="is-current"><b>1</b><span>Ta candidature</span></li><li><b>2</b><span>Étude par le staff</span></li><li><b>3</b><span>Réponse via tes tickets</span></li>
+            </ol>
+            <div id="rc-login-note" class="rc-note hidden" role="status"><span>Connecte-toi à ton compte AERIX pour envoyer ta candidature.</span><button type="button" onclick="rcOpenLogin()">Se connecter</button></div>
             <form id="recruitment-form" onsubmit="submitRecruitment(event)" class="space-y-4">
-                <select id="recruitment-division" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-aerix-purple">
-                    <option value="">Choisir une division</option><option>Rocket League</option><option>Le Mans Ultimate</option><option>iRacing</option><option>RBR</option>
-                </select>
-                <input id="recruitment-pseudo" required placeholder="Pseudo / nom en jeu" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-aerix-purple">
-                <input id="recruitment-rank" placeholder="Rang / niveau / catégorie" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-aerix-purple">
-                <textarea id="recruitment-message" required placeholder="Présente-toi et explique ta candidature..." class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm h-32 outline-none focus:border-aerix-purple"></textarea>
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-aerix-purple text-white font-bold hover:bg-purple-500 transition">Envoyer ma candidature</button>
+                <fieldset class="rc-field"><legend>1. Division</legend>
+                    <div id="rc-division-chips" class="rc-chips" role="radiogroup" aria-label="Division"></div>
+                    <select id="recruitment-division" required class="rc-select-hidden" tabindex="-1" aria-hidden="true">
+                        <option value="">Choisir une division</option><option>Rocket League</option><option>Le Mans Ultimate</option><option>iRacing</option><option>RBR</option>
+                    </select>
+                </fieldset>
+                <div class="rc-field"><label for="recruitment-pseudo">2. Pseudo / nom en jeu</label><input id="recruitment-pseudo" required maxlength="40" autocomplete="nickname" placeholder="Ton pseudo en jeu" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-aerix-purple"></div>
+                <div class="rc-field"><label for="recruitment-rank">Rang / niveau / catégorie <em>(facultatif)</em></label><input id="recruitment-rank" maxlength="60" placeholder="Ex. Grand Champion, Gold…" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-aerix-purple"></div>
+                <div class="rc-field"><label for="recruitment-message">3. Présentation</label><textarea id="recruitment-message" required maxlength="1500" placeholder="Présente-toi et explique ta candidature..." class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm h-32 outline-none focus:border-aerix-purple"></textarea><div class="rc-count"><span id="rc-count">0</span> / 1500</div></div>
+                <button id="rc-submit" type="submit" class="w-full py-3.5 rounded-xl bg-aerix-purple text-white font-bold hover:bg-purple-500 transition">Envoyer ma candidature</button>
             </form>
+            <div id="rc-success" class="rc-success hidden" role="status" aria-live="polite">
+                <div class="rc-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+                <h4>Candidature envoyée</h4>
+                <p>Le staff va l’étudier. Tu seras recontacté via tes tickets.</p>
+                <button type="button" onclick="closeRecruitmentModal()">Fermer</button>
+            </div>
         </div>
     </div>
 
@@ -7005,6 +7025,7 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
         function translateStaticUI() {
             const en = currentLang === 'en';
             const pairs = {
+                'CGU':'Terms','Politique cookies':'Cookie policy','Contact':'Contact','Envie d’écrire la suite avec nous\u00a0?':'Want to write what comes next with us?','Ta candidature':'Your application','Étude par le staff':'Staff review','Réponse via tes tickets':'Reply via your tickets','Se connecter':'Sign in','Envoyer ma candidature':'Send my application','Candidature envoyée':'Application sent','Le staff va l’étudier. Tu seras recontacté via tes tickets.':'The staff will review it. You will be contacted through your tickets.','Fermer':'Close','1. Division':'1. Division','2. Pseudo / nom en jeu':'2. In-game name','3. Présentation':'3. Introduction','Ton pseudo en jeu':'Your in-game name','Connecte-toi à ton compte AERIX pour envoyer ta candidature.':'Sign in to your AERIX account to send your application.',
                 'Accueil':'Home','Effectifs':'Rosters','Palmarès':'Results','Histoire':'History','Boutique':'Shop','Partenaires':'Partners','Annonces':'News',
                 'Découvrir les équipes':'Discover Rosters','Notre Palmarès':'Our Achievements','Performance & Élite':'Elite Performance',"Esprit d'équipe":'Team Spirit',
                 "Cohésion, communication stratégique et la force d'un collectif uni pour surmonter tous les défis.":'Cohesion, strategic communication, and the strength of a united team to overcome every challenge.',
@@ -7430,13 +7451,13 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
             if (heroWrap && heroImg && heroTagline) {
                 if (heroImage) {
                     if (heroImg.getAttribute('src') !== heroImage) heroImg.src = heroImage;
-                    heroWrap.classList.remove('hidden');
+                    heroWrap.classList.remove('hidden', 'aerix-hero-pending');
                     heroTagline.classList.add('hidden');
                     if (heroTitle) heroTitle.classList.add('hidden');
-                } else {
-                    heroImg.removeAttribute('src');
-                    heroWrap.classList.add('hidden');
-                    heroTagline.classList.remove('hidden');
+                } else if (siteSettingsServerResolved) {
+                    if (heroImg.getAttribute('src') !== 'transparent-blanc.png') heroImg.src = 'transparent-blanc.png';
+                    heroWrap.classList.remove('hidden', 'aerix-hero-pending');
+                    heroTagline.classList.remove('hidden', 'aerix-hero-pending');
                     if (heroTitle) heroTitle.classList.remove('hidden');
                 }
             }
@@ -7737,12 +7758,26 @@ body.ab-motion-off .animate-tab-change{animation:none!important}
           <div class="grid grid-cols-[1fr_auto_1fr] gap-3 md:gap-10 items-center mb-10 p-4 md:p-8 rounded-2xl bg-black/30 border border-white/5">${col(r.a,m.a)}<div class="w-20 md:w-40 text-center text-3xl md:text-5xl font-black text-white">${started?`${escapeHtml(String(A))}<span class="text-gray-600 mx-1">-</span>${escapeHtml(String(B))}`:'<span class="text-gray-500">VS</span>'}</div>${col(r.b,m.b)}</div>
           <h4 class="text-sm font-black uppercase tracking-widest text-gray-400 mb-4">Détail des matchs</h4><div class="space-y-3">${rows}</div>${r.a&&r.b?'':'<p class="text-xs text-gray-500 italic mt-5">En attente de la qualification des deux équipes.</p>'}`;
         }
+        /* ===== TOURNOI : blocs repliables (fermés par défaut, état conservé entre deux synchronisations) ===== */
+        function tnLbl(open){const en=typeof currentLang!=='undefined'&&currentLang==='en';return open?(en?'Hide':'Replier'):(en?'Show bracket':'Afficher le tableau');}
+        function tnCollapse(id,title,sub,inner){
+          const open=!!(window.__tnOpen&&window.__tnOpen[id]);
+          return `<div class="tn-card${open?' is-open':''}" data-tn="${id}"><button type="button" class="tn-toggle" aria-expanded="${open}" aria-controls="tn-panel-${id}" onclick="tnToggle('${id}')"><span class="tn-toggle-txt"><b>${title}</b><small>${sub}</small></span><span class="tn-toggle-act"><span class="tn-toggle-lbl">${tnLbl(open)}</span><svg class="tn-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="tn-collapse" id="tn-panel-${id}" role="region"><div class="tn-collapse-in"${open?'':' inert'}>${inner}</div></div></div>`;
+        }
+        function tnToggle(id){
+          const c=document.querySelector('.tn-card[data-tn="'+id+'"]');if(!c)return;
+          const o=!c.classList.contains('is-open');c.classList.toggle('is-open',o);
+          (window.__tnOpen=window.__tnOpen||{})[id]=o;
+          const b=c.querySelector('.tn-toggle');b.setAttribute('aria-expanded',String(o));
+          b.querySelector('.tn-toggle-lbl').textContent=tnLbl(o);
+          const inner=c.querySelector('.tn-collapse-in');if(inner)inner.toggleAttribute('inert',!o);
+        }
         function renderTournamentBracket(){
           const gRoot=document.getElementById('tournament-groups'),pRoot=document.getElementById('tournament-playoffs');
           if(!gRoot||!pRoot)return;
           const data=tnNormalize(),defs=tournamentMatchMap();
-          gRoot.innerHTML=[defs.A,defs.B].map((g,i)=>`<div class="tn-group"><div class="tn-group-head"><h5>${g.title}</h5><span>8 équipes · double élimination</span></div>${tnGroupHtml(g,i,defs,data)}</div>`).join('');
-          pRoot.innerHTML=tnPlayoffsHtml(defs,data);
+          gRoot.innerHTML=[defs.A,defs.B].map((g,i)=>tnCollapse('g'+i,g.title,'8 équipes · double élimination',tnGroupHtml(g,i,defs,data))).join('');
+          pRoot.innerHTML=tnCollapse('p','Playoffs','Quarterfinals · Semifinals · Grand Final',tnPlayoffsHtml(defs,data));
           const st=document.getElementById('tournament-status');if(st)st.textContent='Tableau synchronisé en temps réel.'+(tnUpdatedText()?' '+tnUpdatedText()+'.':'');
           renderTournamentMatchModal();
         }
@@ -9876,23 +9911,50 @@ function checkAdminSessionTimeout() {
             },delay);
         }
 
-        function openRecruitmentModal() {
-            document.getElementById('recruitment-modal')?.classList.remove('hidden');
+        let rcLastFocus = null;
+        function rcSyncDivision(v) {
+            const sel = document.getElementById('recruitment-division'); if (sel) sel.value = v || '';
+            document.querySelectorAll('#rc-division-chips .rc-chip').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', String(on)); });
+        }
+        function rcBuildChips() {
+            const sel = document.getElementById('recruitment-division'), box = document.getElementById('rc-division-chips');
+            if (!sel || !box || box.dataset.ready) return;
+            box.dataset.ready = '1';
+            box.innerHTML = [...sel.options].filter(o => o.value || o.text !== 'Choisir une division').map(o => o.text).filter(t => t !== 'Choisir une division')
+                .map(t => `<button type="button" class="rc-chip" role="radio" aria-checked="false" data-v="${t.replace(/"/g,'&quot;')}">${t}</button>`).join('');
+            box.addEventListener('click', e => { const b = e.target.closest('.rc-chip'); if (b) rcSyncDivision(b.dataset.v); });
+        }
+        function rcOpenLogin() { closeRecruitmentModal(); openAccountModal(); if (typeof showAccountLogin === 'function') showAccountLogin(); }
+        function openRecruitmentModal(division) {
+            const m = document.getElementById('recruitment-modal'); if (!m) return;
+            rcBuildChips(); rcLastFocus = document.activeElement;
+            document.getElementById('rc-success')?.classList.add('hidden');
+            document.getElementById('recruitment-form')?.classList.remove('hidden');
+            document.getElementById('rc-login-note')?.classList.toggle('hidden', !!(currentUser && currentAccount));
+            if (typeof division === 'string') rcSyncDivision(division);
+            m.classList.remove('hidden');
+            requestAnimationFrame(() => m.classList.add('is-open'));
+            document.documentElement.style.overflow = 'hidden';
+            setTimeout(() => (m.querySelector('.rc-chip.is-on') || m.querySelector('.rc-chip') || m).focus?.(), 60);
         }
         function closeRecruitmentModal() {
-            document.getElementById('recruitment-modal')?.classList.add('hidden');
+            const m = document.getElementById('recruitment-modal'); if (!m || m.classList.contains('hidden')) return;
+            m.classList.remove('is-open');
+            const done = () => { m.classList.add('hidden'); document.documentElement.style.overflow = ''; };
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) done(); else setTimeout(done, 180);
+            try { rcLastFocus && rcLastFocus.focus && rcLastFocus.focus(); } catch (e) {}
         }
         async function submitRecruitment(event) {
             event.preventDefault();
             if (!currentUser || !currentAccount) {
-                closeRecruitmentModal();
-                openContactModal();
-                openContactForm();
-                document.getElementById('contact-category').value = 'Recrutement';
-                document.getElementById('contact-subject').value = 'Candidature AERIX — Connexion requise';
-                document.getElementById('contact-message').value = 'Connecte-toi à ton compte pour envoyer ta candidature.';
+                document.getElementById('rc-login-note')?.classList.remove('hidden');
+                document.getElementById('rc-login-note')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                showToast('Connecte-toi pour envoyer ta candidature.', 'error');
                 return;
             }
+            if (!document.getElementById('recruitment-division').value) { showToast('Choisis une division.', 'error'); return; }
+            const rcBtn = document.getElementById('rc-submit'); const rcTxt = rcBtn ? rcBtn.textContent : '';
+            if (rcBtn) { rcBtn.disabled = true; rcBtn.textContent = 'Envoi en cours…'; }
             const division = document.getElementById('recruitment-division').value;
             const pseudo = document.getElementById('recruitment-pseudo').value.trim();
             const rank = document.getElementById('recruitment-rank').value.trim();
@@ -9910,9 +9972,12 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
                     createdAt:firebase.firestore.FieldValue.serverTimestamp(), updatedAt:firebase.firestore.FieldValue.serverTimestamp()
                 });
                 document.getElementById('recruitment-form').reset();
-                closeRecruitmentModal();
+                rcSyncDivision(''); const rcc = document.getElementById('rc-count'); if (rcc) rcc.textContent = '0';
+                document.getElementById('recruitment-form').classList.add('hidden');
+                document.getElementById('rc-success')?.classList.remove('hidden');
                 showToast('Candidature envoyée. Elle sera traitée via les tickets.');
             } catch(e) { console.error(e); showToast('Impossible d’envoyer la candidature.', 'error'); }
+            finally { if (rcBtn) { rcBtn.disabled = false; rcBtn.textContent = rcTxt; } }
         }
 
         function renderUpcomingEvents() {
@@ -12845,16 +12910,16 @@ Division : ${division}\nPseudo : ${pseudo}\nNiveau : ${rank || 'Non précisé'}\
         // MODAL LEGAL & COOKIES
         const legalTexts = {
             fr: {
-                mentions: `<p class="text-xs text-gray-500 mb-6">Dernière mise à jour : septembre 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Éditeur et responsable du site</h4><p class="mb-5">Le présent site présente et exploite le projet esport AERIX Esport. Il est géré par son responsable et ne doit pas être interprété comme le site d'une association ou d'une société juridiquement constituée sous ce nom tant qu'aucune telle structure n'a été officiellement créée.</p><h4 class="font-bold text-white mb-2 text-lg">2. Responsable de publication</h4><p class="mb-6">Le responsable de publication est le responsable du projet AERIX Esport. Les coordonnées nécessaires à l'identification de l'éditeur et du responsable de publication doivent être renseignées dans la version définitive des présentes mentions légales.</p><h4 class="font-bold text-white mb-2 text-lg">3. Hébergement</h4><p class="mb-6">Le site est hébergé par GitHub Pages. Les données applicatives utilisées par le site sont gérées via les services Firebase de Google.</p><h4 class="font-bold text-white mb-2 text-lg">4. Propriété intellectuelle</h4><p class="mb-6">Les contenus, textes, visuels, logos, éléments graphiques et code présents sur le site sont protégés par les règles applicables en matière de propriété intellectuelle, sauf mention contraire. Toute réutilisation non autorisée est susceptible d'être interdite par la loi.</p><h4 class="font-bold text-white mb-2 text-lg">5. Comptes et contenus utilisateurs</h4><p class="mb-6">Le site peut permettre la création de comptes, l'envoi de demandes et la publication d'avis. Les utilisateurs sont responsables des contenus qu'ils transmettent et doivent respecter les présentes conditions d'utilisation.</p><h4 class="font-bold text-white mb-2 text-lg">6. Services tiers</h4><p class="mb-6">Le site utilise notamment GitHub Pages, Firebase et peut intégrer des services tiers tels que Twitch, Google Fonts ou FlagCDN. Ces services disposent de leurs propres conditions et politiques.</p><h4 class="font-bold text-white mb-2 text-lg">7. Droit applicable</h4><p>Le site est exploité dans le respect du droit français applicable. Les informations présentées peuvent être corrigées ou mises à jour lorsque cela est nécessaire.</p>`,
-                confidentialite: `<p class="text-xs text-gray-500 mb-6">Dernière mise à jour : septembre 2026</p><h4 class="font-bold text-white mb-2 text-lg">Responsable du traitement</h4><p class="mb-6">Les traitements liés au site sont réalisés dans le cadre du projet AERIX Esport par son responsable. Le site ne doit pas être présenté comme étant exploité par une association ou une société portant ce nom tant qu'une telle structure n'a pas été officiellement constituée.</p><h4 class="font-bold text-white mb-2 text-lg">Données traitées</h4><p class="mb-2">Selon les fonctionnalités utilisées, le site peut traiter :</p><p class="mb-1">— Données de compte : pseudo et adresse e-mail nécessaires à la création et à la gestion du compte.</p><p class="mb-1">— Demandes de coaching, tickets de contact et échanges associés : informations transmises volontairement pour traiter la demande.</p><p class="mb-1">— Avis publiés : contenu et informations nécessaires à leur affichage et à leur modération.</p><p class="mb-6">— Mesure d'audience : Google Analytics uniquement après consentement lorsque cet outil est activé.</p><h4 class="font-bold text-white mb-2 text-lg">Finalités</h4><p class="mb-6">Les données sont utilisées pour gérer les comptes, répondre aux demandes, gérer les avis et assurer le fonctionnement des fonctionnalités proposées sur le site.</p><h4 class="font-bold text-white mb-2 text-lg">Durées de conservation</h4><p class="mb-6">Les données sont conservées pendant la durée nécessaire aux finalités pour lesquelles elles sont traitées, conformément aux obligations légales applicables et aux règles de conservation définies par le responsable du traitement.</p><h4 class="font-bold text-white mb-2 text-lg">Vos droits</h4><p class="mb-6">Vous disposez, selon les conditions prévues par la réglementation, de droits d'accès, de rectification, d'effacement, de limitation, d'opposition et, lorsque applicable, de portabilité. Pour exercer vos droits, utilisez le moyen de contact officiel indiqué sur le site. Vous pouvez également saisir la CNIL.</p><h4 class="font-bold text-white mb-2 text-lg">Services tiers</h4><p>Le site peut utiliser Firebase, Google Analytics après consentement, Google Fonts, FlagCDN et d'autres services nécessaires à certaines fonctionnalités.</p>`,
-                cgu: `<p class="text-xs text-gray-500 mb-6">Dernière mise à jour : septembre 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Objet</h4><p class="mb-5">Les présentes conditions définissent les règles d'utilisation du site et de ses fonctionnalités dans le cadre du projet esport AERIX Esport.</p><h4 class="font-bold text-white mb-2 text-lg">2. Compte utilisateur</h4><p class="mb-5">L'utilisateur doit fournir des informations exactes lors de la création de son compte et conserver ses identifiants confidentiels. Le compte est personnel et ne doit pas être utilisé pour usurper l'identité d'une autre personne.</p><h4 class="font-bold text-white mb-2 text-lg">3. Comportement et contenus</h4><p class="mb-5">Il est interdit d'utiliser le site pour publier ou transmettre des contenus illicites, frauduleux, diffamatoires, haineux, menaçants, malveillants ou portant atteinte aux droits de tiers.</p><h4 class="font-bold text-white mb-2 text-lg">4. Avis, demandes et modération</h4><p class="mb-5">Les avis et messages transmis restent sous la responsabilité de leur auteur. Le responsable du site peut modérer, masquer ou supprimer un contenu contraire aux règles applicables ou aux présentes conditions.</p><h4 class="font-bold text-white mb-2 text-lg">5. Coaching et candidatures</h4><p class="mb-5">Les formulaires de coaching, recrutement ou contact constituent des demandes. Leur envoi ne vaut pas automatiquement acceptation, réservation ou engagement définitif.</p><h4 class="font-bold text-white mb-2 text-lg">6. Disponibilité du site</h4><p class="mb-5">Le site peut être temporairement indisponible en raison de maintenance, d'un incident technique ou d'une défaillance d'un service tiers.</p><h4 class="font-bold text-white mb-2 text-lg">7. Suspension d'un compte</h4><p class="mb-5">Un compte peut être suspendu ou supprimé lorsqu'une utilisation est contraire aux présentes conditions, aux règles de sécurité ou au droit applicable.</p><h4 class="font-bold text-white mb-2 text-lg">8. Droit applicable</h4><p>Les présentes conditions sont soumises au droit français applicable.</p>`,
-                cookies: `<p class="text-xs text-gray-500 mb-6">Dernière mise à jour : septembre 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Cookies et traceurs nécessaires</h4><p class="mb-5">Certains mécanismes techniques nécessaires au fonctionnement du site, à la navigation, à la sécurité ou à la gestion des préférences peuvent être utilisés sans consentement lorsqu'ils sont strictement nécessaires à ces finalités.</p><h4 class="font-bold text-white mb-2 text-lg">2. Mesure d'audience</h4><p class="mb-5">Google Analytics n'est chargé que lorsque l'utilisateur a donné son consentement à la mesure d'audience. Le choix peut être modifié depuis « Gérer les cookies ».</p><h4 class="font-bold text-white mb-2 text-lg">3. Gestion du consentement</h4><p class="mb-5">Le bandeau permet d'accepter, de refuser ou de personnaliser les catégories de cookies concernées. Les préférences sont enregistrées afin d'éviter de redemander le choix à chaque visite lorsque le navigateur autorise le stockage local et les cookies.</p><h4 class="font-bold text-white mb-2 text-lg">4. Services tiers</h4><p>Des services tiers peuvent déposer ou utiliser leurs propres mécanismes techniques lorsqu'une fonctionnalité correspondante est activée, notamment Firebase, Twitch ou les services de contenu externes.</p>`,
+                mentions: `<p class="text-xs text-gray-500 mb-6">Dernière mise à jour : décembre 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Éditeur du site</h4><p class="mb-5">Le site aerix-esport.com présente AERIX Esport, un projet esport français actif sur Le Mans Ultimate, Rocket League, Richard Burns Rally et d’autres titres. Il est édité par <strong class="text-white">Adrien U</strong>, fondateur d’AERIX Esport. Le site ne doit pas être présenté comme celui d’une association ou d’une société tant qu’une telle structure n’a pas été officiellement constituée.</p><h4 class="font-bold text-white mb-2 text-lg">2. Responsable de publication</h4><p class="mb-5">Le responsable de publication est <strong class="text-white">Adrien U</strong>. Pour le contacter, utilisez le formulaire « Contact » accessible depuis le pied de page du site.</p><h4 class="font-bold text-white mb-2 text-lg">3. Hébergement</h4><p class="mb-5">Le site est hébergé par GitHub Pages (GitHub, Inc.). Les données applicatives (comptes, demandes, avis, résultats, etc.) sont gérées via les services Firebase de Google.</p><h4 class="font-bold text-white mb-2 text-lg">4. Propriété intellectuelle</h4><p class="mb-5">Les contenus, textes, visuels, logos, éléments graphiques et le code du site sont protégés par les règles applicables en matière de propriété intellectuelle, sauf mention contraire. Les marques, logos et noms de jeux, d’éditeurs et de partenaires cités appartiennent à leurs propriétaires respectifs. Toute reproduction ou réutilisation non autorisée est interdite.</p><h4 class="font-bold text-white mb-2 text-lg">5. Comptes et contenus des utilisateurs</h4><p class="mb-5">Le site permet de créer un compte, d’envoyer des demandes (contact, coaching, candidature) et de publier des avis. Les utilisateurs sont responsables des contenus qu’ils transmettent et doivent respecter les Conditions d’utilisation (CGU).</p><h4 class="font-bold text-white mb-2 text-lg">6. Services tiers</h4><p class="mb-5">Le site s’appuie sur des services tiers : GitHub Pages, Firebase (Google), Google Analytics (uniquement après consentement), Google Fonts, FlagCDN, Twitch (lecteur intégré) et des bibliothèques servies par des réseaux de diffusion (Tailwind CSS, cdnjs). Ces services appliquent leurs propres conditions et politiques de confidentialité.</p><h4 class="font-bold text-white mb-2 text-lg">7. Responsabilité et liens externes</h4><p class="mb-5">AERIX Esport s’efforce de publier des informations exactes et à jour, sans garantie d’exhaustivité. Le site peut contenir des liens vers des sites tiers (réseaux sociaux, partenaires, plateformes de tournoi) dont le contenu n’engage pas son éditeur.</p><h4 class="font-bold text-white mb-2 text-lg">8. Droit applicable</h4><p class="mb-5">Le site est exploité dans le respect du droit français. Les informations présentées peuvent être corrigées ou mises à jour à tout moment.</p>`,
+                confidentialite: `<p class="text-xs text-gray-500 mb-6">Dernière mise à jour : décembre 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Responsable du traitement</h4><p class="mb-5">Le responsable du traitement est <strong class="text-white">Adrien U</strong>, éditeur du site AERIX Esport. Contact : formulaire « Contact » du site.</p><h4 class="font-bold text-white mb-2 text-lg">2. Données traitées</h4><p class="mb-5">Selon les fonctionnalités utilisées, le site peut traiter :<ul class="list-disc pl-5 mb-5 space-y-1"><li>Compte : pseudo, adresse e-mail et identifiants d’authentification (gérés par Firebase Authentication) ;</li><li>Contact, coaching et candidatures : les informations que vous saisissez (division, pseudo en jeu, niveau, message) et les échanges associés ;</li><li>Avis : contenu publié et informations nécessaires à l’affichage et à la modération ;</li><li>Calendrier de l’Avent et giveaways : participation liée à votre compte AERIX et contenus ouverts ;</li><li>Notifications du site ;</li><li>Profils des membres et du staff (pseudo, photo, nationalité, liens de réseaux) renseignés par l’administration du site ;</li><li>Mesure d’audience : Google Analytics, uniquement après votre consentement ;</li><li>Données techniques (adresse IP, navigateur) transmises aux services tiers nécessaires à l’affichage du site.</li></ul></p><h4 class="font-bold text-white mb-2 text-lg">3. Finalités</h4><p class="mb-5">Gérer les comptes, répondre aux demandes et candidatures, gérer et modérer les avis, organiser les opérations (Avent, giveaways, tournois), afficher les équipes et résultats, sécuriser le site et, avec votre accord, mesurer l’audience.</p><h4 class="font-bold text-white mb-2 text-lg">4. Bases légales</h4><p class="mb-5">Exécution du service demandé (compte, demandes, candidatures), intérêt légitime (sécurité, modération, fonctionnement du site) et consentement (mesure d’audience, contenus tiers non essentiels).</p><h4 class="font-bold text-white mb-2 text-lg">5. Destinataires et transferts</h4><p class="mb-5">Les données sont accessibles à l’éditeur et aux membres du staff habilités. Elles sont traitées par nos prestataires techniques (Google/Firebase, GitHub, Twitch, Google Analytics après consentement), dont certains peuvent traiter des données hors de l’Union européenne selon les garanties prévues par ces prestataires.</p><h4 class="font-bold text-white mb-2 text-lg">6. Durées de conservation</h4><p class="mb-5">Les données sont conservées le temps nécessaire aux finalités ci-dessus, puis supprimées ou anonymisées. Vous pouvez demander la suppression de votre compte et de vos données via le formulaire « Contact ».</p><h4 class="font-bold text-white mb-2 text-lg">7. Vos droits</h4><p class="mb-5">Vous disposez des droits d’accès, de rectification, d’effacement, de limitation, d’opposition et, lorsque applicable, de portabilité, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer, utilisez le formulaire « Contact ». Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).</p><h4 class="font-bold text-white mb-2 text-lg">8. Services tiers</h4><p class="mb-5">Firebase (Google), Google Analytics (après consentement), Google Fonts, FlagCDN, Twitch, GitHub Pages et des bibliothèques servies par des CDN (Tailwind CSS, cdnjs). Ces services peuvent recevoir votre adresse IP lors du chargement des pages ; consultez leurs politiques de confidentialité.</p>`,
+                cgu: `<p class="text-xs text-gray-500 mb-6">Dernière mise à jour : décembre 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Objet</h4><p class="mb-5">Les présentes conditions encadrent l’utilisation du site aerix-esport.com et de ses fonctionnalités, proposées par <strong class="text-white">Adrien U</strong> dans le cadre du projet esport AERIX Esport.</p><h4 class="font-bold text-white mb-2 text-lg">2. Accès au site</h4><p class="mb-5">L’accès au site est gratuit. Les frais de connexion restent à la charge de l’utilisateur. Le site peut être suspendu ou modifié à tout moment (maintenance, incident, défaillance d’un service tiers).</p><h4 class="font-bold text-white mb-2 text-lg">3. Compte utilisateur</h4><p class="mb-5">Les informations fournies doivent être exactes. Le compte est personnel ; l’utilisateur garde ses identifiants confidentiels et ne doit pas usurper l’identité d’autrui.</p><h4 class="font-bold text-white mb-2 text-lg">4. Comportement et contenus</h4><p class="mb-5">Il est interdit de publier ou transmettre des contenus illicites, frauduleux, diffamatoires, haineux, menaçants, malveillants ou portant atteinte aux droits de tiers, ainsi que de tenter de perturber ou de contourner la sécurité du site.</p><h4 class="font-bold text-white mb-2 text-lg">5. Avis, demandes et modération</h4><p class="mb-5">Les avis et messages restent sous la responsabilité de leur auteur. L’éditeur peut modérer, masquer ou supprimer tout contenu contraire aux présentes conditions ou à la loi.</p><h4 class="font-bold text-white mb-2 text-lg">6. Coaching, candidatures et contact</h4><p class="mb-5">Les formulaires de coaching, de candidature et de contact sont des demandes. Leur envoi ne vaut ni acceptation, ni réservation, ni engagement définitif.</p><h4 class="font-bold text-white mb-2 text-lg">7. Opérations spéciales</h4><p class="mb-5">Le calendrier de l’Avent, les giveaways et les tournois peuvent faire l’objet de règles spécifiques communiquées sur la page ou le canal concerné, qui complètent les présentes conditions.</p><h4 class="font-bold text-white mb-2 text-lg">8. Propriété intellectuelle</h4><p class="mb-5">Les contenus du site restent protégés (voir Mentions légales). Les contenus que vous publiez doivent vous appartenir ou être librement utilisables ; vous autorisez leur affichage sur le site dans le cadre du service.</p><h4 class="font-bold text-white mb-2 text-lg">9. Suspension d’un compte</h4><p class="mb-5">Un compte peut être suspendu ou supprimé en cas d’usage contraire aux présentes conditions, aux règles de sécurité ou au droit applicable.</p><h4 class="font-bold text-white mb-2 text-lg">10. Droit applicable</h4><p class="mb-5">Les présentes conditions sont soumises au droit français.</p>`,
+                cookies: `<p class="text-xs text-gray-500 mb-6">Dernière mise à jour : décembre 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Cookies et traceurs nécessaires</h4><p class="mb-5">Certains mécanismes techniques sont indispensables et utilisés sans consentement : stockage local du navigateur pour vos préférences (langue, thème, affichage), session de connexion et mémorisation de votre choix de cookies (conservé jusqu’à 12 mois).</p><h4 class="font-bold text-white mb-2 text-lg">2. Mesure d’audience</h4><p class="mb-5">Google Analytics n’est chargé qu’après votre consentement, avec les signaux publicitaires de Google désactivés. Vous pouvez modifier ou retirer votre choix à tout moment via « Gérer les cookies » en bas de page.</p><h4 class="font-bold text-white mb-2 text-lg">3. Gestion du consentement</h4><p class="mb-5">Le bandeau permet d’accepter, de refuser ou de personnaliser les catégories. Le refus est aussi simple que l’acceptation, et votre choix est enregistré pour ne pas vous le redemander à chaque visite.</p><h4 class="font-bold text-white mb-2 text-lg">4. Services tiers</h4><p class="mb-5">Des services tiers peuvent utiliser leurs propres mécanismes techniques lorsqu’ils sont chargés : Firebase (connexion et données), Twitch (lecteur intégré sur la page d’accueil), Google Fonts et FlagCDN (polices et drapeaux). Consultez leurs politiques respectives.</p><h4 class="font-bold text-white mb-2 text-lg">5. Vos choix dans le navigateur</h4><p class="mb-5">Vous pouvez aussi supprimer ou bloquer les cookies depuis les réglages de votre navigateur ; certaines fonctions (connexion, préférences) pourraient alors ne plus fonctionner.</p>`,
             },
             en: {
-                mentions: `<p class="text-xs text-gray-500 mb-6">Last updated: September 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Website operator</h4><p class="mb-5">This website presents and operates the AERIX Esport esports project. It is managed by its responsible person and must not be presented as the website of an association or company legally incorporated under this name unless such an entity has been officially created.</p><h4 class="font-bold text-white mb-2 text-lg">2. Publication responsibility</h4><p class="mb-6">Publication responsibility lies with the person responsible for the AERIX Esport project. The final legal notice must include the information required to identify the publisher and publication director.</p><h4 class="font-bold text-white mb-2 text-lg">3. Hosting</h4><p class="mb-6">The website is hosted by GitHub Pages. Application data is managed through Google's Firebase services.</p><h4 class="font-bold text-white mb-2 text-lg">4. Intellectual property</h4><p class="mb-6">Website content, text, visuals, logos, graphics and code are protected by applicable intellectual property rules unless otherwise stated.</p><h4 class="font-bold text-white mb-2 text-lg">5. Accounts and user content</h4><p class="mb-6">The website may allow users to create accounts, submit requests and publish reviews. Users are responsible for the content they submit and must comply with these terms.</p><h4 class="font-bold text-white mb-2 text-lg">6. Third-party services</h4><p class="mb-6">The website uses GitHub Pages, Firebase and may integrate third-party services such as Twitch, Google Fonts or FlagCDN.</p><h4 class="font-bold text-white mb-2 text-lg">7. Applicable law</h4><p>The website is operated in accordance with applicable French law.</p>`,
-                confidentialite: `<p class="text-xs text-gray-500 mb-6">Last updated: September 2026</p><h4 class="font-bold text-white mb-2 text-lg">Data controller</h4><p class="mb-6">Processing activities related to this website are carried out within the AERIX Esport project by its responsible person. The website must not be presented as being operated by an association or company under this name unless such an entity has been officially incorporated.</p><h4 class="font-bold text-white mb-2 text-lg">Data processed</h4><p class="mb-2">Depending on the features used, the website may process:</p><p class="mb-1">— Account data: username and email address required to create and manage an account.</p><p class="mb-1">— Coaching requests, contact tickets and related exchanges: information voluntarily submitted to process the request.</p><p class="mb-1">— Published reviews: content and information required for display and moderation.</p><p class="mb-6">— Analytics: Google Analytics only after consent when enabled.</p><h4 class="font-bold text-white mb-2 text-lg">Purposes</h4><p class="mb-6">Data is used to manage accounts, respond to requests, manage reviews and operate website features.</p><h4 class="font-bold text-white mb-2 text-lg">Retention</h4><p class="mb-6">Data is retained for as long as necessary for the purposes for which it is processed, subject to applicable legal obligations and the retention rules defined by the controller.</p><h4 class="font-bold text-white mb-2 text-lg">Your rights</h4><p class="mb-6">Subject to applicable law, you may have rights of access, rectification, erasure, restriction, objection and, where applicable, data portability. You may exercise these rights through the official contact method indicated on the website. You may also contact the CNIL.</p><h4 class="font-bold text-white mb-2 text-lg">Third-party services</h4><p>The website may use Firebase, Google Analytics after consent, Google Fonts, FlagCDN and other services required for certain features.</p>`,
-                cgu: `<p class="text-xs text-gray-500 mb-6">Last updated: September 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Purpose</h4><p class="mb-5">These terms define the rules for using the website and its features within the AERIX Esport esports project.</p><h4 class="font-bold text-white mb-2 text-lg">2. User accounts</h4><p class="mb-5">Users must provide accurate information when creating an account and keep their credentials confidential. Accounts are personal and must not be used to impersonate another person.</p><h4 class="font-bold text-white mb-2 text-lg">3. Conduct and content</h4><p class="mb-5">Users must not use the website to publish or transmit unlawful, fraudulent, defamatory, hateful, threatening or malicious content, or content that infringes third-party rights.</p><h4 class="font-bold text-white mb-2 text-lg">4. Reviews, requests and moderation</h4><p class="mb-5">Users are responsible for the reviews and messages they submit. The site operator may moderate, hide or remove content that breaches these terms or applicable law.</p><h4 class="font-bold text-white mb-2 text-lg">5. Coaching and applications</h4><p class="mb-5">Coaching, recruitment and contact forms are requests. Submitting a form does not automatically constitute acceptance, a booking or a final commitment.</p><h4 class="font-bold text-white mb-2 text-lg">6. Availability</h4><p class="mb-5">The website may be temporarily unavailable due to maintenance, technical incidents or failures of third-party services.</p><h4 class="font-bold text-white mb-2 text-lg">7. Account suspension</h4><p class="mb-5">An account may be suspended or deleted when its use breaches these terms, security rules or applicable law.</p><h4 class="font-bold text-white mb-2 text-lg">8. Applicable law</h4><p>These terms are governed by applicable French law.</p>`,
-                cookies: `<p class="text-xs text-gray-500 mb-6">Last updated: September 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Necessary cookies and trackers</h4><p class="mb-5">Technical mechanisms necessary for website operation, navigation, security or preference management may be used without consent where they are strictly necessary for these purposes.</p><h4 class="font-bold text-white mb-2 text-lg">2. Analytics</h4><p class="mb-5">Google Analytics is loaded only when the user has consented to analytics. This choice can be changed through “Manage cookies”.</p><h4 class="font-bold text-white mb-2 text-lg">3. Consent management</h4><p class="mb-5">The banner allows users to accept, refuse or customize relevant cookie categories. Preferences are stored to avoid requesting the choice on every visit when local storage and cookies are available.</p><h4 class="font-bold text-white mb-2 text-lg">4. Third-party services</h4><p>Third-party services may use their own technical mechanisms when a corresponding feature is enabled, including Firebase, Twitch or external content services.</p>`
+                mentions: `<p class="text-xs text-gray-500 mb-6">Last updated: December 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Website publisher</h4><p class="mb-5">The aerix-esport.com website presents AERIX Esport, a French esports project. It is published by <strong class="text-white">Adrien U</strong>, founder of AERIX Esport. The website must not be presented as that of an association or company unless such an entity has been officially created.</p><h4 class="font-bold text-white mb-2 text-lg">2. Publication director</h4><p class="mb-5">The publication director is <strong class="text-white">Adrien U</strong>. To get in touch, use the “Contact” form available in the website footer.</p><h4 class="font-bold text-white mb-2 text-lg">3. Hosting</h4><p class="mb-5">The website is hosted by GitHub Pages (GitHub, Inc.). Application data (accounts, requests, reviews, results, etc.) is managed through Google’s Firebase services.</p><h4 class="font-bold text-white mb-2 text-lg">4. Intellectual property</h4><p class="mb-5">Website content, text, visuals, logos, graphics and code are protected by applicable intellectual property rules unless stated otherwise. Brands, logos and names of games, publishers and partners belong to their respective owners. Unauthorised reproduction or reuse is prohibited.</p><h4 class="font-bold text-white mb-2 text-lg">5. Accounts and user content</h4><p class="mb-5">The website lets you create an account, send requests (contact, coaching, applications) and publish reviews. Users are responsible for the content they submit and must comply with the Terms of use.</p><h4 class="font-bold text-white mb-2 text-lg">6. Third-party services</h4><p class="mb-5">The website relies on third-party services: GitHub Pages, Firebase (Google), Google Analytics (only after consent), Google Fonts, FlagCDN, Twitch (embedded player) and libraries delivered through CDNs (Tailwind CSS, cdnjs). These services apply their own terms and privacy policies.</p><h4 class="font-bold text-white mb-2 text-lg">7. Liability and external links</h4><p class="mb-5">AERIX Esport strives to publish accurate and up-to-date information, without any guarantee of completeness. The website may link to third-party sites (social networks, partners, tournament platforms) whose content is not the publisher’s responsibility.</p><h4 class="font-bold text-white mb-2 text-lg">8. Applicable law</h4><p class="mb-5">The website is operated in accordance with French law. Information may be corrected or updated at any time.</p>`,
+                confidentialite: `<p class="text-xs text-gray-500 mb-6">Last updated: December 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Data controller</h4><p class="mb-5">The data controller is <strong class="text-white">Adrien U</strong>, publisher of the AERIX Esport website. Contact: the “Contact” form on the website.</p><h4 class="font-bold text-white mb-2 text-lg">2. Data processed</h4><p class="mb-5">Depending on the features you use, the website may process:<ul class="list-disc pl-5 mb-5 space-y-1"><li>Account: username, email address and authentication identifiers (managed by Firebase Authentication);</li><li>Contact, coaching and applications: the information you enter (division, in-game name, level, message) and related exchanges;</li><li>Reviews: published content and information needed for display and moderation;</li><li>Advent calendar and giveaways: participation linked to your AERIX account and opened content;</li><li>Website notifications;</li><li>Member and staff profiles (name, photo, nationality, social links) entered by the site administration;</li><li>Audience measurement: Google Analytics, only with your consent;</li><li>Technical data (IP address, browser) sent to third-party services needed to display the site.</li></ul></p><h4 class="font-bold text-white mb-2 text-lg">3. Purposes</h4><p class="mb-5">Managing accounts, answering requests and applications, managing and moderating reviews, running operations (Advent calendar, giveaways, tournaments), displaying teams and results, securing the site and, with your consent, measuring audience.</p><h4 class="font-bold text-white mb-2 text-lg">4. Legal bases</h4><p class="mb-5">Performance of the requested service (account, requests, applications), legitimate interest (security, moderation, site operation) and consent (audience measurement, non-essential third-party content).</p><h4 class="font-bold text-white mb-2 text-lg">5. Recipients and transfers</h4><p class="mb-5">Data is accessible to the publisher and authorised staff members. It is processed by our technical providers (Google/Firebase, GitHub, Twitch, Google Analytics after consent), some of which may process data outside the European Union under the safeguards they provide.</p><h4 class="font-bold text-white mb-2 text-lg">6. Retention</h4><p class="mb-5">Data is kept for as long as necessary for the purposes above, then deleted or anonymised. You may request deletion of your account and data through the “Contact” form.</p><h4 class="font-bold text-white mb-2 text-lg">7. Your rights</h4><p class="mb-5">You have rights of access, rectification, erasure, restriction, objection and, where applicable, portability, as well as the right to withdraw consent at any time. To exercise them, use the “Contact” form. You may also lodge a complaint with the CNIL (cnil.fr).</p><h4 class="font-bold text-white mb-2 text-lg">8. Third-party services</h4><p class="mb-5">Firebase (Google), Google Analytics (after consent), Google Fonts, FlagCDN, Twitch, GitHub Pages and libraries served by CDNs (Tailwind CSS, cdnjs). These services may receive your IP address when pages load; please see their privacy policies.</p>`,
+                cgu: `<p class="text-xs text-gray-500 mb-6">Last updated: December 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Purpose</h4><p class="mb-5">These terms govern the use of the aerix-esport.com website and its features, provided by <strong class="text-white">Adrien U</strong> as part of the AERIX Esport esports project.</p><h4 class="font-bold text-white mb-2 text-lg">2. Access</h4><p class="mb-5">Access to the website is free. Connection costs remain the user’s responsibility. The website may be suspended or modified at any time (maintenance, incident, third-party failure).</p><h4 class="font-bold text-white mb-2 text-lg">3. User account</h4><p class="mb-5">Information provided must be accurate. The account is personal; users keep their credentials confidential and must not impersonate others.</p><h4 class="font-bold text-white mb-2 text-lg">4. Conduct and content</h4><p class="mb-5">It is forbidden to publish or send unlawful, fraudulent, defamatory, hateful, threatening or malicious content, or content infringing third-party rights, and to attempt to disrupt or bypass the site’s security.</p><h4 class="font-bold text-white mb-2 text-lg">5. Reviews, requests and moderation</h4><p class="mb-5">Reviews and messages remain the responsibility of their author. The publisher may moderate, hide or delete any content contrary to these terms or to the law.</p><h4 class="font-bold text-white mb-2 text-lg">6. Coaching, applications and contact</h4><p class="mb-5">Coaching, application and contact forms are requests. Sending one does not imply acceptance, booking or a definitive commitment.</p><h4 class="font-bold text-white mb-2 text-lg">7. Special operations</h4><p class="mb-5">The Advent calendar, giveaways and tournaments may be subject to specific rules communicated on the relevant page or channel, which supplement these terms.</p><h4 class="font-bold text-white mb-2 text-lg">8. Intellectual property</h4><p class="mb-5">Website content remains protected (see Legal notice). Content you publish must belong to you or be freely usable; you allow its display on the website as part of the service.</p><h4 class="font-bold text-white mb-2 text-lg">9. Account suspension</h4><p class="mb-5">An account may be suspended or deleted in case of use contrary to these terms, security rules or applicable law.</p><h4 class="font-bold text-white mb-2 text-lg">10. Applicable law</h4><p class="mb-5">These terms are governed by French law.</p>`,
+                cookies: `<p class="text-xs text-gray-500 mb-6">Last updated: December 2026</p><h4 class="font-bold text-white mb-2 text-lg">1. Necessary cookies and trackers</h4><p class="mb-5">Some technical mechanisms are essential and used without consent: browser local storage for your preferences (language, theme, display), login session and storage of your cookie choice (kept up to 12 months).</p><h4 class="font-bold text-white mb-2 text-lg">2. Audience measurement</h4><p class="mb-5">Google Analytics loads only after your consent, with Google advertising signals disabled. You can change or withdraw your choice at any time via “Manage cookies” at the bottom of the page.</p><h4 class="font-bold text-white mb-2 text-lg">3. Consent management</h4><p class="mb-5">The banner lets you accept, refuse or customise categories. Refusing is as easy as accepting, and your choice is saved so you are not asked on every visit.</p><h4 class="font-bold text-white mb-2 text-lg">4. Third-party services</h4><p class="mb-5">Third-party services may use their own technical mechanisms when loaded: Firebase (login and data), Twitch (player embedded on the home page), Google Fonts and FlagCDN (fonts and flags). Please see their respective policies.</p><h4 class="font-bold text-white mb-2 text-lg">5. Your browser settings</h4><p class="mb-5">You can also delete or block cookies in your browser settings; some features (login, preferences) may then stop working.</p>`
             }
         };
 
@@ -14714,6 +14779,74 @@ document.addEventListener('DOMContentLoaded',applyTheme);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
+<script id="aerix-audit-2026-12-js">
+(function(){
+  'use strict';
+  var en=function(){try{return typeof currentLang!=='undefined'&&currentLang==='en';}catch(e){return false;}};
+
+  /* Accueil : si Firestore ne répond pas, on affiche quand même le logo par défaut */
+  setTimeout(function(){
+    document.querySelectorAll('#aerix-hero-image-wrap.aerix-hero-pending,#aerix-hero-tagline.aerix-hero-pending').forEach(function(el){el.classList.remove('aerix-hero-pending');});
+  },3000);
+
+  /* Images : chargement différé + décodage asynchrone pour tout ce qui est injecté dynamiquement */
+  function tune(img){
+    if(!img||img.dataset.tuned)return; img.dataset.tuned='1';
+    if(img.closest('header,nav,.transition-mark,#aerix-hero-image-wrap,.partners-marquee-wrap,#xm-lightbox'))return;
+    if(!img.hasAttribute('decoding'))img.decoding='async';
+    if(!img.hasAttribute('loading')&&!img.hasAttribute('fetchpriority'))img.loading='lazy';
+  }
+  function tuneAll(root){(root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(tune);if(root.tagName==='IMG')tune(root);}
+  tuneAll(document);
+  new MutationObserver(function(list){list.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)tuneAll(n);});});}).observe(document.body,{childList:true,subtree:true});
+
+  /* Calendrier de l'Avent : images cliquables -> modale plein écran */
+  var lb=document.createElement('div');
+  lb.id='xm-lightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label',en()?'Image preview':'Aperçu de l’image');
+  lb.innerHTML='<button type="button" class="xm-lb-x" aria-label="Fermer">✕</button><img alt="">';
+  document.body.appendChild(lb);
+  var lbImg=lb.querySelector('img'),lbFocus=null;
+  function openLb(src,alt){lbFocus=document.activeElement;lbImg.src=src;lbImg.alt=alt||'';lb.setAttribute('aria-label',en()?'Image preview':'Aperçu de l’image');lb.querySelector('.xm-lb-x').setAttribute('aria-label',en()?'Close':'Fermer');lb.classList.add('is-open');lb.querySelector('.xm-lb-x').focus();}
+  function closeLb(){if(!lb.classList.contains('is-open'))return;lb.classList.remove('is-open');lbImg.removeAttribute('src');try{lbFocus&&lbFocus.focus&&lbFocus.focus();}catch(e){}}
+  lb.addEventListener('click',closeLb);
+  function decorate(){
+    var card=document.getElementById('xm-day-card');if(!card)return;
+    card.querySelectorAll('img.xm-img').forEach(function(im){
+      if(im.dataset.zoom)return;im.dataset.zoom='1';
+      im.setAttribute('tabindex','0');im.setAttribute('role','button');
+      im.setAttribute('aria-label',en()?'Enlarge image':'Agrandir l’image');im.title=en()?'Click to enlarge':'Cliquer pour agrandir';
+    });
+  }
+  var card=document.getElementById('xm-day-card');
+  if(card)new MutationObserver(decorate).observe(card,{childList:true,subtree:true});
+  document.addEventListener('click',function(e){
+    var im=e.target.closest&&e.target.closest('#xm-day-card img.xm-img');
+    if(im){e.preventDefault();e.stopPropagation();openLb(im.currentSrc||im.src,im.alt);}
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(lb.classList.contains('is-open')&&(e.key==='Escape'||e.key==='Esc')){e.stopImmediatePropagation();e.preventDefault();closeLb();return;}
+    var im=document.activeElement;
+    if((e.key==='Enter'||e.key===' ')&&im&&im.matches&&im.matches('#xm-day-card img.xm-img')){e.preventDefault();openLb(im.currentSrc||im.src,im.alt);}
+  },true);
+
+  /* Rejoindre AERIX : Échap, compteur de caractères, piège de focus léger */
+  document.addEventListener('keydown',function(e){
+    var m=document.getElementById('recruitment-modal');
+    if(!m||m.classList.contains('hidden'))return;
+    if(e.key==='Escape'){closeRecruitmentModal();return;}
+    if(e.key==='Tab'){
+      var f=[].slice.call(m.querySelectorAll('button:not([disabled]),input,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(x){return x.offsetParent!==null&&!x.classList.contains('rc-select-hidden');});
+      if(!f.length)return;var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+    }
+  });
+  var ta=document.getElementById('recruitment-message');
+  if(ta)ta.addEventListener('input',function(){var c=document.getElementById('rc-count');if(c)c.textContent=ta.value.length;});
+
+  /* Les boutons "Rejoindre" des cartes d'équipe peuvent passer la division : openRecruitmentModal('Rocket League') */
+})();
+</script>
 </body>
 </html>
 
@@ -14736,5 +14869,166 @@ body.theme-light #page-home .aerix-home-hero button[data-i18n="nav_review"]:hove
     color:#09090b !important;
     border-color:rgba(17,24,39,.28) !important;
     transform:translateY(-2px) !important;
+}
+</style>
+
+<style id="aerix-audit-2026-12">
+/* ===== AUDIT 2026-12 ===== */
+/* Mobile : jamais de défilement horizontal de la page */
+html,body{max-width:100%;overflow-x:clip}
+img,video,canvas,svg{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---- Accueil : logo mis en valeur ---- */
+.aerix-hero-pending{visibility:hidden}
+#aerix-hero-image-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:calc(var(--aerix-hero-h,190px) * .65)}
+#aerix-hero-image-wrap::before{content:"";position:absolute;inset:-12% 8%;background:radial-gradient(closest-side,rgba(var(--ab-accent,139,92,246),.22),transparent 72%);filter:blur(18px);pointer-events:none;z-index:0}
+#aerix-hero-image{position:relative;z-index:1;object-fit:contain;border-radius:0;filter:drop-shadow(0 12px 34px rgba(0,0,0,.45))}
+body.theme-light #aerix-hero-image[src$="transparent-blanc.png"],body.theme-white-red #aerix-hero-image[src$="transparent-blanc.png"]{content:url("transparent-noir.png")}
+@media(max-width:767px){
+  #aerix-hero-image{height:min(calc(var(--aerix-hero-h,190px) * .65),34vh)!important;max-width:88vw!important}
+  #page-home .aerix-home-hero{min-height:0;margin-bottom:3rem}
+}
+
+/* ---- Histoire ---- */
+.hist-timeline{list-style:none;margin:0;padding:8px 0 0;position:relative}
+.hist-timeline::before{content:"";position:absolute;top:0;bottom:0;left:21px;width:2px;background:linear-gradient(to bottom,transparent,rgba(var(--ab-accent,139,92,246),.7) 8%,rgba(255,255,255,.14) 50%,rgba(var(--ab-accent,139,92,246),.5) 92%,transparent)}
+.hist-item{position:relative;padding:0 0 34px 62px}
+.hist-item:last-child{padding-bottom:8px}
+.hist-node{position:absolute;left:0;top:6px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0b0b0d;border:2px solid rgba(var(--ab-accent,139,92,246),.8);box-shadow:0 0 0 6px rgba(var(--ab-accent,139,92,246),.1),0 0 22px rgba(var(--ab-accent,139,92,246),.35)}
+.hist-node b{font-size:13px;font-weight:900;letter-spacing:.04em;color:#fff}
+.hist-card{padding:22px 22px 24px!important;border-radius:22px!important;border:1px solid rgba(255,255,255,.1)!important;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.hist-card:hover{transform:translateY(-3px);border-color:rgba(var(--ab-accent,139,92,246),.5)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hist-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.hist-date{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--aerix-accent,#a78bfa)}
+.hist-chip{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e5e7eb}
+.hist-title{font-size:clamp(1.3rem,3.6vw,1.75rem);line-height:1.15;font-weight:900;letter-spacing:-.02em;color:#fff;margin:0 0 12px}
+.hist-text{font-size:15px;line-height:1.75;color:#c4c8d2;margin:0}
+.hist-text strong{color:#fff}
+.hist-cta{margin-top:44px;text-align:center}
+.hist-cta p{color:#c4c8d2;margin:0 0 14px}
+.hist-cta-btn{padding:12px 28px;border-radius:999px;background:#fff;color:#0a0a0a;font-weight:800;font-size:14px;transition:transform .2s ease,box-shadow .2s ease}
+.hist-cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,255,255,.18)}
+@media(min-width:900px){
+  .hist-timeline::before{left:50%;transform:translateX(-1px)}
+  .hist-item{width:50%;padding:0 54px 46px 0;box-sizing:border-box}
+  .hist-item:nth-child(even){margin-left:50%;padding:0 0 46px 54px}
+  .hist-item .hist-node{left:auto;right:-22px}
+  .hist-item:nth-child(even) .hist-node{right:auto;left:-22px}
+}
+body.theme-light .hist-node,body.theme-white-red .hist-node{background:#fff}
+body.theme-light .hist-node b,body.theme-white-red .hist-node b,body.theme-light .hist-title,body.theme-white-red .hist-title,body.theme-light .hist-text strong,body.theme-white-red .hist-text strong{color:#111827}
+body.theme-light .hist-text,body.theme-white-red .hist-text,body.theme-light .hist-cta p,body.theme-white-red .hist-cta p{color:#374151}
+body.theme-light .hist-chip,body.theme-white-red .hist-chip{color:#1f2937;background:rgba(17,24,39,.05);border-color:rgba(17,24,39,.16)}
+body.theme-light .hist-date,body.theme-white-red .hist-date{color:#b91c1c}
+body.theme-light .hist-cta-btn,body.theme-white-red .hist-cta-btn{background:#111827;color:#fff}
+@media(prefers-reduced-motion:reduce){.hist-card,.hist-cta-btn{transition:none}.hist-card:hover{transform:none}}
+
+/* ---- Compétition : contrastes selon le thème ---- */
+#page-competition{--cmp-text:#f4f4f6;--cmp-muted:#b9bdc8;--cmp-faint:#a3a8b5;--cmp-accent:#c4b5fd;--cmp-card:rgba(14,14,18,.78);--cmp-line:rgba(255,255,255,.14)}
+body.theme-light #page-competition,body.theme-white-red #page-competition{--cmp-text:#171717;--cmp-muted:#374151;--cmp-faint:#4b5563;--cmp-accent:#b91c1c;--cmp-card:rgba(255,255,255,.9);--cmp-line:rgba(17,24,39,.16)}
+body #page-competition .text-white{color:var(--cmp-text)!important}
+body #page-competition .text-gray-300,body #page-competition .text-gray-400{color:var(--cmp-muted)!important}
+body #page-competition .text-gray-500,body #page-competition .text-gray-600{color:var(--cmp-faint)!important}
+body #page-competition .text-aerix-purple{color:var(--cmp-accent)!important}
+body #page-competition #competition-upcoming>button,body #page-competition #competition-results>.glass-panel,body #page-competition #competition-archive>button,body #page-competition #competition-empty-overview{background:var(--cmp-card)!important;border-color:var(--cmp-line)!important}
+body #page-competition #competition-archive>button *,body #page-competition #competition-results>.glass-panel *{text-shadow:none}
+body #page-competition #competition-archive .text-white{color:var(--cmp-text)!important}
+body #page-competition #competition-archive .text-gray-500{color:var(--cmp-faint)!important}
+#page-competition button:focus-visible{outline:2px solid var(--cmp-accent);outline-offset:2px}
+
+/* ---- Tournois : blocs empilés et repliables ---- */
+.tn-groups{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.tn-block+.tn-block{margin-top:26px}
+.tn-card{border:1px solid var(--tn-border);border-radius:16px;background:var(--tn-box);overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
+.tn-card.is-open{border-color:rgba(var(--tn-accent-rgb),.55);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tn-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;text-align:left;color:var(--tn-text);background:transparent;min-height:56px}
+.tn-toggle:hover{background:var(--tn-box2)}
+.tn-toggle-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tn-toggle-txt b{font-size:16px;font-weight:800;line-height:1.2}
+.tn-toggle-txt small{font-size:11px;letter-spacing:.06em;color:var(--tn-muted);overflow-wrap:anywhere}
+.tn-toggle-act{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:12px;font-weight:700;color:var(--tn-accent)}
+.tn-chev{transition:transform .3s ease}
+.tn-card.is-open .tn-chev{transform:rotate(180deg)}
+.tn-collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.tn-card.is-open .tn-collapse{grid-template-rows:1fr}
+.tn-collapse-in{overflow:hidden;min-height:0;visibility:hidden;padding:0 18px;transition:visibility 0s .35s,padding .35s ease}
+.tn-card.is-open .tn-collapse-in{visibility:visible;padding:4px 18px 18px;transition:visibility 0s,padding .35s ease}
+.tn-toggle:focus-visible{outline:2px solid var(--tn-accent);outline-offset:-2px}
+@media(max-width:560px){.tn-toggle{padding:14px}.tn-toggle-lbl{display:none}.tn-collapse-in{padding:0 12px}.tn-card.is-open .tn-collapse-in{padding:4px 12px 14px}}
+@media(prefers-reduced-motion:reduce){.tn-collapse,.tn-chev,.tn-collapse-in{transition:none!important}}
+
+/* ---- Avent : image cliquable + lightbox ---- */
+.xm-card img.xm-img{cursor:zoom-in;transition:transform .25s ease,filter .25s ease}
+.xm-card img.xm-img:hover{filter:brightness(1.07)}
+.xm-img-wrap{position:relative;display:block}
+.xm-zoom-hint{position:absolute;right:10px;bottom:22px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+#xm-lightbox{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.92);opacity:0;transition:opacity .2s ease;cursor:zoom-out}
+#xm-lightbox.is-open{display:flex;opacity:1}
+#xm-lightbox img{max-width:100%;max-height:calc(100dvh - 36px);object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#xm-lightbox .xm-lb-x{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:18px}
+
+/* ---- Rejoindre AERIX ---- */
+.rc-modal{opacity:0;transition:opacity .18s ease}
+.rc-modal.is-open{opacity:1}
+.rc-modal .rc-card{transform:translateY(14px) scale(.98);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.rc-modal.is-open .rc-card{transform:none}
+.rc-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px;padding:0}
+.rc-steps li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:700;color:#b9bdc8;line-height:1.2}
+.rc-steps li b{flex-shrink:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:11px}
+.rc-steps li.is-current{border-color:rgba(var(--ab-accent,139,92,246),.6);color:#fff}
+.rc-steps li.is-current b{background:var(--aerix-accent,#8B5CF6)}
+.rc-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);font-size:13px;color:#fde68a}
+.rc-note.hidden,.rc-success.hidden{display:none}
+.rc-note button{padding:8px 16px;border-radius:999px;background:#fff;color:#0a0a0a;font-weight:800;font-size:12px}
+.rc-field{border:0;margin:0;padding:0;min-width:0}
+.rc-field>label,.rc-field>legend{display:block;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#d1d5db}
+.rc-field label em{font-style:normal;font-weight:500;color:#9ca3af}
+.rc-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.rc-chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rc-chip{min-height:46px;padding:10px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#e5e7eb;font-size:13px;font-weight:700;transition:background .2s ease,border-color .2s ease,transform .15s ease}
+.rc-chip:hover{border-color:rgba(var(--ab-accent,139,92,246),.6)}
+.rc-chip:active{transform:scale(.97)}
+.rc-chip.is-on{background:var(--aerix-accent,#8B5CF6);border-color:transparent;color:#fff}
+.rc-select-hidden{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.rc-count{margin-top:4px;text-align:right;font-size:11px;color:#9ca3af}
+#rc-submit:disabled{opacity:.6;cursor:wait}
+.rc-success{text-align:center;padding:26px 8px 8px;animation:rcPop .35s cubic-bezier(.16,1,.3,1)}
+.rc-success h4{font-size:1.5rem;font-weight:900;color:#fff;margin:14px 0 6px}
+.rc-success p{color:#c4c8d2;margin:0 0 18px;font-size:14px}
+.rc-success button{padding:11px 26px;border-radius:999px;background:#fff;color:#0a0a0a;font-weight:800;font-size:14px}
+.rc-check{display:inline-grid;place-items:center;width:68px;height:68px;border-radius:50%;background:rgba(34,197,94,.16);border:2px solid rgba(34,197,94,.6);color:#4ade80}
+@keyframes rcPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+body.theme-light .rc-field>label,body.theme-white-red .rc-field>label,body.theme-light .rc-field>legend,body.theme-white-red .rc-field>legend{color:#1f2937}
+body.theme-light .rc-chip,body.theme-white-red .rc-chip{color:#1f2937;background:#fff;border-color:rgba(17,24,39,.2)}
+body.theme-light .rc-steps li,body.theme-white-red .rc-steps li{color:#374151;background:#fff;border-color:rgba(17,24,39,.14)}
+body.theme-light .rc-steps li b,body.theme-white-red .rc-steps li b{color:#111827}
+body.theme-light .rc-steps li.is-current,body.theme-white-red .rc-steps li.is-current{color:#111827}
+body.theme-light .rc-success h4,body.theme-white-red .rc-success h4{color:#111827}
+body.theme-light .rc-success p,body.theme-white-red .rc-success p{color:#374151}
+@media(max-width:480px){.rc-steps{grid-template-columns:1fr}.rc-steps li{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.rc-modal,.rc-modal .rc-card,.rc-success{transition:none;animation:none}}
+
+/* ---- Footer ---- */
+.aerix-footer{background:linear-gradient(to top,rgba(3,3,3,.82),rgba(3,3,3,.55))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.08)!important}
+.aerix-footer .text-gray-600{color:#9ca3af!important}
+.aerix-footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;font-size:12px}
+.aerix-footer-links button{padding:8px 2px;color:#a3a8b5;transition:color .2s ease}
+.aerix-footer-links button:hover{color:#fff}
+.aerix-footer a:focus-visible,.aerix-footer button:focus-visible{outline:2px solid #a78bfa;outline-offset:2px;border-radius:6px}
+body.theme-light .aerix-footer,body.theme-white-red .aerix-footer{background:linear-gradient(to top,rgba(255,255,255,.88),rgba(255,255,255,.6))!important;border-top-color:rgba(17,24,39,.12)!important}
+body.theme-light .aerix-footer .text-gray-600,body.theme-white-red .aerix-footer .text-gray-600{color:#4b5563!important}
+body.theme-light .aerix-footer-links button,body.theme-white-red .aerix-footer-links button{color:#374151}
+body.theme-light .aerix-footer-links button:hover,body.theme-white-red .aerix-footer-links button:hover{color:#111827}
+@media(max-width:767px){.aerix-footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}.aerix-footer-links{gap:0 14px}.aerix-footer-links button{min-height:44px}}
+
+/* ---- Mobile général ---- */
+@media(max-width:767px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important}
+  .xm-x{width:44px;height:44px}
+  #legal-content{overflow-wrap:anywhere}
+  .aerix-md table,#legal-content table{display:block;max-width:100%;overflow-x:auto}
+  .aerix-md pre{overflow-x:auto;max-width:100%}
+  main.page-view{padding-left:16px;padding-right:16px}
 }
 </style>
