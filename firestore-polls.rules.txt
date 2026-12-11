@@ -1,0 +1,119 @@
+// =========================================================
+// SONDAGES — À COLLER JUSTE AVANT la ligne finale
+// « // Toute collection non déclarée reste refusée par défaut. »
+// Réutilise les fonctions existantes : signedIn(), admin(), activeAccount().
+// Aucune règle existante n'est modifiée.
+// Prérequis console Firebase : Authentication > Méthode de connexion > « Anonyme » activé.
+// =========================================================
+
+function pollIds(n) {
+  return n == 2 ? ['o0','o1']
+       : n == 3 ? ['o0','o1','o2']
+       : n == 4 ? ['o0','o1','o2','o3']
+       : n == 5 ? ['o0','o1','o2','o3','o4']
+       : ['o0','o1','o2','o3','o4','o5'];
+}
+
+function pollOptOk(o, id) {
+  return o is map
+    && o.keys().hasOnly(['id', 'label'])
+    && o.id == id
+    && o.label is string && o.label.size() >= 1 && o.label.size() <= 80;
+}
+
+function pollOptionsOk(o) {
+  return o is list && o.size() >= 2 && o.size() <= 6
+    && pollOptOk(o[0], 'o0') && pollOptOk(o[1], 'o1')
+    && (o.size() < 3 || pollOptOk(o[2], 'o2'))
+    && (o.size() < 4 || pollOptOk(o[3], 'o3'))
+    && (o.size() < 5 || pollOptOk(o[4], 'o4'))
+    && (o.size() < 6 || pollOptOk(o[5], 'o5'));
+}
+
+function pollOpen(p) {
+  return p.published == true && p.status == 'open' && (p.endAt == null || p.endAt > request.time);
+}
+
+function pollBump(b, a, ch, k) {
+  return a[k] == b[k] + (k in ch ? 1 : 0);
+}
+
+function pollCountsOk(b, a, ch) {
+  return a.keys().hasOnly(['o0','o1','o2','o3','o4','o5'])
+    && pollBump(b, a, ch, 'o0') && pollBump(b, a, ch, 'o1') && pollBump(b, a, ch, 'o2')
+    && pollBump(b, a, ch, 'o3') && pollBump(b, a, ch, 'o4') && pollBump(b, a, ch, 'o5');
+}
+
+function pollContentOk(d) {
+  return d.question is string && d.question.size() >= 3 && d.question.size() <= 200
+    && pollOptionsOk(d.options)
+    && d.multiple is bool
+    && d.accountsOnly is bool
+    && (d.endAt == null || d.endAt is timestamp)
+    && d.status in ['open', 'closed']
+    && d.published is bool;
+}
+
+match /polls/{pid} {
+  // Visiteurs : sondages publiés. Admin/Owner : tous.
+  allow read: if resource.data.published == true || admin();
+
+  allow create: if admin()
+    && request.resource.data.keys().hasOnly([
+      'question', 'options', 'multiple', 'accountsOnly', 'endAt', 'status', 'published',
+      'counts', 'total', 'createdAt', 'createdBy', 'updatedAt', 'updatedBy'
+    ])
+    && pollContentOk(request.resource.data)
+    && request.resource.data.counts == {'o0': 0, 'o1': 0, 'o2': 0, 'o3': 0, 'o4': 0, 'o5': 0}
+    && request.resource.data.total == 0
+    && request.resource.data.createdAt == request.time
+    && request.resource.data.createdBy == request.auth.uid
+    && request.resource.data.updatedAt == request.time
+    && request.resource.data.updatedBy == request.auth.uid;
+
+  // Admin/Owner : contenu et état (jamais les compteurs). Les options sont figées dès le premier vote.
+  allow update: if admin()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+      'question', 'options', 'multiple', 'accountsOnly', 'endAt', 'status', 'published',
+      'updatedAt', 'updatedBy'
+    ])
+    && pollContentOk(request.resource.data)
+    && (resource.data.total == 0 || request.resource.data.options == resource.data.options)
+    && request.resource.data.updatedAt == request.time
+    && request.resource.data.updatedBy == request.auth.uid;
+
+  // Vote : +1 votant et +1 par option choisie, UNIQUEMENT dans le même batch/transaction
+  // que la création du vote du demandeur (qui n'existait pas avant).
+  allow update: if signedIn()
+    && pollOpen(resource.data)
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['counts', 'total'])
+    && request.resource.data.total == resource.data.total + 1
+    && !exists(/databases/$(database)/documents/polls/$(pid)/votes/$(request.auth.uid))
+    && existsAfter(/databases/$(database)/documents/polls/$(pid)/votes/$(request.auth.uid))
+    && pollCountsOk(resource.data.counts, request.resource.data.counts,
+         getAfter(/databases/$(database)/documents/polls/$(pid)/votes/$(request.auth.uid)).data.choices);
+
+  // Suppression possible seulement tant qu'aucun vote n'a été enregistré.
+  allow delete: if admin() && resource.data.total == 0;
+
+  // Un document par votant (UID anonyme ou compte). Lecture : uniquement le sien.
+  // Création unique, jamais modifiable ni supprimable : un seul vote par identifiant.
+  match /votes/{uid} {
+    allow get: if signedIn() && request.auth.uid == uid;
+    allow list: if false;
+    allow create: if signedIn()
+      && request.auth.uid == uid
+      && request.resource.data.keys().hasOnly(['choices', 'at'])
+      && request.resource.data.at == request.time
+      && request.resource.data.choices is list
+      && request.resource.data.choices.size() >= 1
+      && request.resource.data.choices.size() <= (get(/databases/$(database)/documents/polls/$(pid)).data.multiple ? 6 : 1)
+      && request.resource.data.choices.hasOnly(pollIds(get(/databases/$(database)/documents/polls/$(pid)).data.options.size()))
+      && pollOpen(get(/databases/$(database)/documents/polls/$(pid)).data)
+      && (get(/databases/$(database)/documents/polls/$(pid)).data.accountsOnly == false
+          || (activeAccount() && request.auth.token.firebase.sign_in_provider != 'anonymous'))
+      && getAfter(/databases/$(database)/documents/polls/$(pid)).data.total
+         == get(/databases/$(database)/documents/polls/$(pid)).data.total + 1;
+    allow update, delete: if false;
+  }
+}
