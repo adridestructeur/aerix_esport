@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-aerix-version="18">
+<html lang="fr" data-aerix-version="19">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -69,20 +69,17 @@
     <meta name="twitter:title" content="AERIX Esport | Équipe esport française – Rocket League & Sim Racing">
     <meta name="twitter:description" content="Découvrez AERIX Esport, une structure française compétitive sur Rocket League et sim racing : équipes, résultats, tournois, endurance, iRacing et Le Mans Ultimate.">
     <meta name="twitter:image" content="https://aerix-esport.com/transparent-blanc.png">
-    <link rel="icon" type="image/png" sizes="256x256" href="aerix-favicon-final.png?v=2">
-    <link rel="shortcut icon" type="image/png" sizes="256x256" href="aerix-favicon-final.png?v=2">
-    <link rel="apple-touch-icon" sizes="256x256" href="aerix-favicon-final.png?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="aerix-favicon-final.png?v=3">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="aerix-favicon-final.png?v=3">
+    <link rel="apple-touch-icon" sizes="192x192" href="aerix-favicon-final.png?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-    <link rel="preload" as="image" href="logo-aerix.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="aerix-hero.webp" type="image/webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Cropper.js -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" media="print" onload="this.media='all'" />
@@ -97,22 +94,9 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js" defer></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: { aerix: { purple: '#8B5CF6', dark: '#050505', rl: '#0EA5E9', lmu: '#F97316', win: '#10B981', loss: '#EF4444' } },
-                    animation: { 'fade-up': 'fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards', 'toast': 'slideIn 0.3s ease-out forwards' },
-                    keyframes: { 
-                        fadeUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-                        slideIn: { '0%': { transform: 'translateX(100%)', opacity: '0' }, '100%': { transform: 'translateX(0)', opacity: '1' } }
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="css/main.css?v=eca5d9e2">
+    <link rel="stylesheet" href="css/main.css?v=cac29ca8">
+    <!-- Tailwind CSS compilé localement (remplace le CDN cdn.tailwindcss.com) -->
+    <link rel="stylesheet" href="tailwind.css?v=8419e78d">
 
 
 
@@ -236,7 +220,7 @@
     </div>
 
 
-    <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-[90] glass-panel-no-hover text-white p-4 rounded-full opacity-0 pointer-events-none transition-all duration-500 hover:bg-aerix-purple/20 hover:border-aerix-purple shadow-lg">
+    <button id="scrollTopBtn" type="button" aria-label="Revenir en haut de la page" title="Revenir en haut" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-[90] glass-panel-no-hover text-white p-4 rounded-full opacity-0 pointer-events-none transition-all duration-500 hover:bg-aerix-purple/20 hover:border-aerix-purple shadow-lg">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
     </button>
 
@@ -247,7 +231,7 @@
     <nav class="fixed w-full z-50 border-b border-white/5 bg-[#080808]/82 backdrop-blur-xl">
         <div class="max-w-[94rem] mx-auto px-4 md:px-5 py-2 md:py-2.5 flex justify-between items-center gap-3 md:gap-4">
             <div class="aerix-logo-wrap cursor-pointer flex items-center shrink-0" onclick="handleLogoClick()">
-                <img src="transparent-blanc.png" alt="AERIX Logo" class="aerix-logo h-14 md:h-16 w-auto object-contain transition-transform duration-300 hover:scale-105">
+                <img src="transparent-blanc.webp" alt="AERIX Logo" width="96" height="64" class="aerix-logo h-14 md:h-16 w-auto object-contain transition-transform duration-300 hover:scale-105">
             </div>
             
             <!-- Menu Desktop -->
@@ -349,7 +333,7 @@
     <!-- Transition globale entre les vues -->
     <div id="page-transition-overlay" aria-hidden="true">
         <div class="transition-core">
-            <div class="transition-mark"><img src="transparent-blanc.png" alt="AERIX"></div>
+            <div class="transition-mark"><img src="transparent-blanc.webp" alt="AERIX" width="240" height="160"></div>
             <div id="transition-label" class="transition-label">AERIX</div>
             <div id="transition-sub" class="transition-sub">Language</div>
         </div>
@@ -365,7 +349,7 @@
                 <h1 class="sr-only aerix-hero-title">AERIX Esport</h1>
                 <div id="aerix-hero-tagline" class="aerix-hero-pending text-lg sm:text-xl md:text-2xl font-semibold text-gray-300 mb-6 animate-fade-up delay-75" data-i18n="hero_tagline">L'avenir de la Compétition.</div>
                 <div id="aerix-hero-image-wrap" class="aerix-hero-pending w-full max-w-2xl mx-auto mb-7 animate-fade-up delay-75">
-                    <img id="aerix-hero-image" src="logo-aerix.webp" alt="AERIX Esport" class="aerix-hero-custom-image" decoding="async" fetchpriority="high">
+                    <img id="aerix-hero-image" src="aerix-hero.webp" width="600" height="600" alt="AERIX Esport" class="aerix-hero-custom-image" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='logo-aerix.webp'">
                 </div>
                 <p class="mt-2 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto font-light leading-relaxed mb-12 animate-fade-up delay-100" data-i18n="hero_desc">
                     Découvrez AERIX Esport, une structure française compétitive sur Rocket League et sim racing : équipes, résultats, tournois, endurance, iRacing et Le Mans Ultimate.
@@ -418,8 +402,12 @@
                         </div>
                         <span class="text-xs text-gray-400">aerix_esport</span>
                     </div>
-                    <div class="aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black">
-                        <iframe src="https://player.twitch.tv/?channel=aerix_esport&parent=aerix-esport.com&parent=www.aerix-esport.com" class="w-full h-full" allowfullscreen title="Twitch AERIX Esport"></iframe>
+                    <div id="twitch-player" class="aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black relative">
+                        <button type="button" id="twitch-load-btn" onclick="loadAerixTwitch()" class="w-full h-full flex flex-col items-center justify-center gap-3 text-white transition hover:bg-white/5" aria-label="Charger le player Twitch AERIX Esport">
+                            <span class="w-16 h-16 rounded-full bg-aerix-purple/20 border border-aerix-purple/50 flex items-center justify-center text-aerix-purple text-2xl" aria-hidden="true">▶</span>
+                            <span class="text-sm font-bold">Lancer le direct Twitch</span>
+                            <span class="text-xs text-gray-500">aerix_esport · Le player se charge au clic</span>
+                        </button>
                     </div>
                 </section>
             </div>
@@ -1879,7 +1867,7 @@
     </div>
 
     <!-- SCRIPTS CORE -->
-    <script src="js/01-app.js?v=7b0ccb02" defer></script>
+    <script src="js/01-app.js?v=0ec07185" defer></script>
     <script src="js/02-app.js?v=1a7c3fe5" defer></script>
     <link rel="stylesheet" href="css/late.css?v=183417f8">
     <div id="site-maintenance-overlay" class="hidden fixed inset-0 z-[99999] items-center justify-center p-6 bg-[#050505] text-center" role="status" aria-live="polite">
@@ -1913,17 +1901,16 @@
   </div>
  </div>
 </div>
-<script src="js/03-app.js?v=b47fef19" defer></script>
+<script src="js/03-app.js?v=3b98a7a0" defer></script>
 <!-- AERIX V17: hero image replacement, pilot photo crop, compact clickable pilot cards, restored roster member removal, manager panel removed. -->
 
 <script src="js/04-aerix-notifications.js?v=e99e746a" defer></script>
 <div id="xm-day-modal" class="xm-modal" role="dialog" aria-modal="true" aria-labelledby="xm-day-title"><div class="xm-card" id="xm-day-card"></div></div>
 <div id="xm-gw-modal" class="xm-modal" role="dialog" aria-modal="true" aria-labelledby="xm-gwm-title"><div class="xm-card" id="xm-gw-card"></div></div>
-<script src="js/05-aerix-xmas-2026-js.js?v=4add4755" defer></script>
-<script src="js/06-aerix-appearance-js.js?v=5434b7ea" defer></script>
+<script src="js/05-aerix-xmas-2026-js.js?v=25b97481" defer></script>
+<script src="js/06-aerix-appearance-js.js?v=27d72a05" defer></script>
 <script src="js/07-aerix-polls-js.js?v=a2577fc7" defer></script>
-<script src="js/08-aerix-i18n-extra.js?v=50418f4c" defer></script>
-<script src="js/09-aerix-audit-2026-12-js.js?v=fb7ffb90" defer></script>
+<script src="js/08-aerix-audit-2026-12-js.js?v=a05f7f7c" defer></script>
 </body>
 </html>
 
